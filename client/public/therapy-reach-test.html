@@ -1,0 +1,1213 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Tinnitus Perde ve Erişim Testi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  /* HearWell's own surface: warm cream, deep brown ink, a single amber. */
+  :root {
+    --bg: #fdfaf3;
+    --surface: #fffdf8;
+    --ink: #2b2318;
+    --ink-soft: #5f5446;
+    /* Hints sit at 11-13px; anything lighter stops clearing AA at that size. */
+    --ink-faint: #75695a;
+    --line: #ebe2d1;
+    --line-strong: #ddd0b8;
+    --accent: #93671b;
+    --accent-fill: #f3c56b;
+    --accent-soft: #fbf1dc;
+    --good: #3f6b4c;
+    --bad: #97402c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16130e; --surface: #1d1913; --ink: #f0e9dc;
+      --ink-soft: #b3a795; --ink-faint: #8a7f6e;
+      --line: #2e2820; --line-strong: #40382c;
+      --accent: #e5b45c; --accent-fill: #e5b45c; --accent-soft: #2a2318;
+      --good: #6fa87f; --bad: #d4826a;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 40px 20px 96px; }
+
+  .eyebrow {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600; margin-bottom: 10px;
+  }
+  h1 {
+    font-family: Manrope, Inter, sans-serif; font-weight: 700;
+    font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 10px;
+  }
+  .lede { color: var(--ink-soft); font-size: 15px; line-height: 1.6; margin: 0; }
+  header { margin-bottom: 32px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 24px;
+  }
+
+  .note {
+    font-size: 13.5px; line-height: 1.6; color: var(--ink-soft);
+    border-top: 1px solid var(--line); padding-top: 16px; margin-top: 22px;
+  }
+  .note strong { color: var(--ink); font-weight: 600; }
+
+  .field { margin-bottom: 22px; }
+  .field-label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 13px; color: var(--ink-soft); margin-bottom: 8px;
+  }
+  .field-label .val { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hint { font-size: 12.5px; color: var(--ink-faint); margin-top: 7px; line-height: 1.5; }
+
+  input[type=number] {
+    width: 100%; background: transparent; border: none;
+    border-bottom: 2px solid var(--line-strong); color: var(--ink);
+    font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 28px;
+    padding: 4px 0 8px; letter-spacing: -.01em;
+  }
+  input[type=number]:focus { outline: none; border-bottom-color: var(--accent); }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+
+  .seg { display: flex; gap: 8px; }
+  .seg button {
+    flex: 1; background: transparent; border: 1px solid var(--line-strong);
+    color: var(--ink-soft); padding: 10px; border-radius: 9px;
+    cursor: pointer; font-size: 13.5px; font-family: inherit;
+    transition: border-color .15s, color .15s;
+  }
+  .seg button:hover { border-color: var(--accent); color: var(--ink); }
+  .seg button.on {
+    background: var(--accent-soft); border-color: var(--accent);
+    color: var(--accent); font-weight: 600;
+  }
+
+  .readout { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .readout .eyebrow { margin-bottom: 8px; }
+  .readout .tones {
+    font-family: Manrope, Inter, sans-serif; font-weight: 700;
+    font-size: 22px; letter-spacing: -.01em; color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .readout .unit { color: var(--ink-faint); font-weight: 600; font-size: 15px; }
+
+  .primary {
+    width: 100%; margin-top: 22px; background: var(--accent-fill);
+    color: #2b2318; border: none; font-family: inherit;
+    font-weight: 700; font-size: 16px; padding: 17px; border-radius: 11px;
+    cursor: pointer; transition: filter .15s;
+  }
+  .primary:hover { filter: brightness(.96); }
+  .secondary {
+    width: 100%; margin-top: 10px; background: transparent;
+    border: 1px solid var(--line-strong); color: var(--ink);
+    font-family: inherit; font-weight: 600; font-size: 15px;
+    padding: 15px; border-radius: 11px; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  .trial-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .trial-head .phase {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+  }
+  .progress { height: 2px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .3s ease; }
+
+  .stage { min-height: 250px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; }
+
+  .status { font-size: 13px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .status.playing {
+    font-family: Manrope, Inter, sans-serif; font-size: 19px; font-weight: 700;
+    color: var(--accent); display: flex; align-items: center; gap: 10px;
+  }
+  .status.playing::before {
+    content: ''; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent); animation: pulse 1.1s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); }
+                     50% { opacity: .35; transform: scale(.72); } }
+  @media (prefers-reduced-motion: reduce) {
+    .status.playing::before { animation: none; }
+    .progress > div { transition: none; }
+    .fadein { animation: none; }
+  }
+
+  .question {
+    font-family: Manrope, Inter, sans-serif; font-weight: 700;
+    font-size: 21px; letter-spacing: -.01em; margin: 0 0 20px; color: var(--ink);
+    line-height: 1.3;
+  }
+  /* Every choice carries identical visual weight. A prettier option would bias
+     the answers, and the whole point is an unbiased measurement. */
+  .answers { display: flex; gap: 10px; width: 100%; }
+  .answers.stack { flex-direction: column; }
+  .answers button {
+    flex: 1; padding: 19px 12px; font-size: 15.5px; font-weight: 600;
+    border-radius: 11px; border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--ink);
+    cursor: pointer; font-family: inherit; transition: border-color .15s, background .15s;
+  }
+  .answers button:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .answers .quiet { border-style: dashed; color: var(--ink-soft); font-weight: 500; }
+  /* İkincil seçenekler: gerçek ama nadir durumlar. Hepsi görünür olmalı,
+     ama iki ana seçenekle görsel olarak yarışmamalı. */
+  .answers.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .answers.grid2 button { padding: 13px 10px; font-size: 13px; font-weight: 500; }
+  @media (max-width: 420px) { .answers.grid2 { grid-template-columns: 1fr; } }
+  .answers button b { font-weight: 700; }
+  .answers button .sub {
+    display: block; margin-top: 5px; font-size: 12.5px;
+    font-weight: 400; color: var(--ink-faint); line-height: 1.4;
+  }
+
+  .linkbtn {
+    background: none; border: none; color: var(--ink-faint);
+    font-family: inherit; font-size: 13px; cursor: pointer;
+    padding: 10px; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .linkbtn:hover { color: var(--ink); }
+  .linkbtn.danger { color: var(--bad); }
+  .fadein { animation: fade .22s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .level { font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; }
+  .level b { font-family: Manrope, Inter, sans-serif; color: var(--accent); font-size: 17px; font-weight: 700; }
+
+  .warn {
+    background: var(--accent-soft); border: 1px solid var(--line-strong);
+    color: var(--ink-soft); padding: 12px 14px; border-radius: 10px;
+    font-size: 13px; line-height: 1.55; margin: 14px 0;
+  }
+
+  .verdict {
+    font-family: Manrope, Inter, sans-serif; font-weight: 700;
+    font-size: 19px; line-height: 1.45; letter-spacing: -.01em;
+    margin: 0 0 22px; color: var(--ink);
+  }
+  .bigresult {
+    font-family: Manrope, Inter, sans-serif; font-weight: 700;
+    font-size: 44px; letter-spacing: -.03em; color: var(--accent);
+    font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 6px;
+  }
+  .bigresult .unit { font-size: 20px; color: var(--ink-faint); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--ink-faint); font-weight: 500; font-size: 11px;
+       letter-spacing: .1em; text-transform: uppercase; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  td.verdictcell { text-align: right; color: var(--ink-soft); font-size: 13px; }
+  td.verdictcell .dot { display: inline-block; width: 7px; height: 7px;
+    border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+  .dot.ok { background: var(--good); }
+  .dot.miss { background: var(--bad); }
+  .dot.warnt { background: var(--accent); }
+
+  .save {
+    width: 100%; margin-top: 20px; background: transparent;
+    border: 1px solid var(--good); color: var(--good);
+    font-family: inherit; font-weight: 600; font-size: 14.5px;
+    padding: 15px; border-radius: 11px; cursor: pointer;
+  }
+  .save:hover { background: rgba(63,107,76,.08); }
+
+  details { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 16px; }
+  summary { font-size: 13px; color: var(--ink-faint); cursor: pointer; }
+  summary:hover { color: var(--ink); }
+  textarea {
+    width: 100%; min-height: 190px; margin-top: 12px; background: var(--bg);
+    color: var(--ink-soft); border: 1px solid var(--line); border-radius: 9px;
+    padding: 12px; font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11.5px; line-height: 1.6; resize: vertical;
+  }
+  .rowbtns { display: flex; gap: 8px; margin-top: 12px; }
+  .rowbtns .linkbtn { flex: 1; text-align: center; }
+  .hidden { display: none; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">HearWell</div>
+    <h1>Tinnitus perde ve erişim testi</h1>
+    <p class="lede">
+      Önce çınlamanın perdesini birlikte buluruz, sonra her terapi tonu için
+      <b>duyabildiğin en kısık seviyeyi</b> ölçeriz. Odyometrideki yöntemin
+      aynısı: sabit bir seviyede değil, eşiği arayarak. Böylece sonuç ses
+      ayarından bağımsız çıkar. Her adımda tek bir soruya cevap verirsin.
+    </p>
+  </header>
+
+  <!-- SETUP -->
+  <div class="card" id="setup">
+    <!-- İlk ve en belirleyici soru. İki kulak farklı duyar; yanlış kulaktan
+         yapılan ölçüm başka bir kulağı tarif eder ve sonuç anlamını kaybeder. -->
+    <div class="field">
+      <div class="field-label"><span>Çınlaman hangi kulakta?</span></div>
+      <!-- Varsayılan YOK. "İki kulak" varsayılan olunca ölçüm sessizce iyi
+           kulağı tarif ediyor: beyin hangisi daha iyi duyuyorsa onu kullanır.
+           Tek taraflı tinnitusta bu tamamen yanlış kulağı ölçmek demek. -->
+      <div class="seg" id="ear">
+        <button data-ear="right">Sağ</button>
+        <button data-ear="left">Sol</button>
+        <button data-ear="both">İkisinde de</button>
+      </div>
+      <div class="hint" id="earHint">
+        Seçim yapman gerekiyor, varsayılanı yok. Tinnitus tek kulaktaysa
+        <b>mutlaka o kulağı seç</b>: iki kulak birden seçersen ölçüm iyi kulağını
+        tarif eder, tedavi ettiğin kulağı değil.
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Tinnitus frekansın</span>
+        <span class="val" id="ftVal">4000 Hz</span>
+      </div>
+      <input type="number" id="ft" min="100" max="16000" step="10" value="4000" />
+      <div class="hint">Biliyorsan gir. Bilmiyorsan aşağıdaki düğmeyle birlikte bulalım.</div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Frekans yayılımı</span>
+        <span class="val" id="spreadVal">25%</span>
+      </div>
+      <input type="range" id="spread" min="1" max="50" step="1" value="25" />
+      <div class="hint">Ton Maskesi'nde kullandığın değerle aynı olmalı.</div>
+    </div>
+
+    <!-- Bu artık testin seviyesi DEĞİL. Test kendi seviyesini eşiği arayarak
+         kendi bulur. Bu değer yalnızca "terapin bu tonları yeterince duyulur
+         çalıyor mu" karşılaştırması için referans çizgisi. -->
+    <div class="field">
+      <div class="field-label">
+        <span>Terapide kullandığın ana ses</span>
+        <span class="val" id="volVal">30%</span>
+      </div>
+      <input type="range" id="vol" min="1" max="100" step="1" value="30" />
+      <div class="hint" id="volHint">
+        Ton Maskesi'ndeki ses seviyesiyle aynı olmalı. Test bunu çalmaz;
+        eşiğini kendi arar ve sonunda terapinin bu seviyede yeterli olup
+        olmadığını söyler.
+      </div>
+    </div>
+
+    <div class="readout">
+      <div class="eyebrow">Test edilecek tonlar</div>
+      <div class="tones" id="preview"></div>
+    </div>
+
+    <button class="primary" id="startFind">Perdemi bilmiyorum, birlikte bulalım</button>
+    <button class="secondary" id="start">Perdemi biliyorum, erişim testine geç</button>
+
+    <div class="note">
+      <strong>Kulaklık tak</strong>, sessiz bir ortamda ol ve test boyunca ses seviyesini değiştirme.
+      Erişim bölümünde bazı denemelerde bilerek hiç ses çalmaz; onlarda "Hayır" demen doğru cevaptır.
+      Esc her an durdurur. Tamamı yaklaşık 6 ile 10 dakika.
+    </div>
+  </div>
+
+  <!-- TEST -->
+  <div class="card hidden" id="test">
+    <div class="trial-head"><span class="phase" id="phaseLabel">1. bölüm</span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="warn hidden" id="audioWarn"></div>
+
+    <div class="stage">
+      <div class="level hidden" id="levelBox"></div>
+      <div class="status" id="status">Hazırlanıyor</div>
+
+      <!-- duydun mu -->
+      <div id="answerBox" class="hidden" style="width:100%;margin-top:20px">
+        <p class="question">Bir ses duydun mu?</p>
+        <div class="answers">
+          <button id="yes">Evet, duydum</button>
+          <button id="no">Hayır, duymadım</button>
+        </div>
+        <button class="linkbtn" id="replay" style="margin-top:6px">Tekrar çal</button>
+      </div>
+
+      <!-- perde karsilastirmasi: iki gercek sesi kiyaslamak, tek sesi hayalet
+           sesle kiyaslayip yon soylemekten belirgin sekilde kolaydir. Ayrica
+           "ayni" ve "duyamadim" secenekleri olmadan kullanici tam eslesmede
+           dogru cevap veremiyordu. -->
+      <div id="pitchBox" class="hidden" style="width:100%;margin-top:20px">
+        <p class="question">Hangisi çınlamana daha yakın?</p>
+        <div class="answers">
+          <button id="pitchA">Birinci ses</button>
+          <button id="pitchB">İkinci ses</button>
+        </div>
+        <!-- Kenarı kuşatan çiftlerde biri duyulur biri duyulmaz. O durumda
+             "yakın olan" diye cevap vermek, aslında sadece duyulabilirlik
+             bildirir ve aramayı sistematik olarak aşağı kaydırır. -->
+        <div class="answers grid2" style="margin-top:10px">
+          <button class="quiet" id="pitchSame">İkisi de aynı yakınlıkta</button>
+          <button class="quiet" id="pitchNone">İkisini de duyamadım</button>
+          <button class="quiet" id="pitchOnlyA">Sadece birinciyi duydum</button>
+          <button class="quiet" id="pitchOnlyB">Sadece ikinciyi duydum</button>
+        </div>
+        <button class="linkbtn" id="replayPitch" style="margin-top:6px">İkisini tekrar çal</button>
+      </div>
+
+      <!-- baslangicta kelimeleri yere oturtan kisa ornek -->
+      <div id="orientBox" class="hidden" style="width:100%;margin-top:20px">
+        <p class="question" id="orientText"></p>
+        <div class="answers">
+          <button id="orientNext">Anladım, devam</button>
+        </div>
+      </div>
+
+      <!-- bulunan perdenin dogrulanmasi -->
+      <div id="confirmBox" class="hidden" style="width:100%;margin-top:20px">
+        <p class="question">Bu ses çınlamana benziyor mu?</p>
+        <div class="answers stack">
+          <button id="confirmYes">Evet, buna benziyor</button>
+          <button id="confirmNo">Hayır, hiç benzemiyor</button>
+        </div>
+        <button class="linkbtn" id="replayConfirm" style="margin-top:6px">Tekrar çal</button>
+      </div>
+
+      <!-- birinci mi ikinci mi -->
+      <div id="abBox" class="hidden" style="width:100%;margin-top:20px">
+        <p class="question">Hangisi çınlamana daha yakın?</p>
+        <div class="answers">
+          <button id="pickA">Birinci ses</button>
+          <button id="pickB">İkinci ses</button>
+        </div>
+        <button class="linkbtn" id="replayAB" style="margin-top:6px">İkisini tekrar çal</button>
+      </div>
+    </div>
+
+    <button class="linkbtn danger hidden" id="abort" style="width:100%">
+      Durdur ve sonucu göster
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card hidden" id="results">
+    <div class="eyebrow">Sonuç</div>
+    <!-- Hangi kulak ve hangi seviye: bu ikisi olmadan sayılar yorumlanamaz -->
+    <div class="hint" id="resultContext" style="margin:-4px 0 16px"></div>
+    <div id="pitchResult" class="hidden">
+      <div class="bigresult" id="pitchBig"></div>
+      <div class="hint" style="margin-bottom:20px">Bulunan tinnitus perdesi</div>
+    </div>
+    <p class="verdict" id="headline"></p>
+    <table id="resultTable"></table>
+
+    <div id="saveBox" class="hidden">
+      <button class="save" id="saveCeiling"></button>
+      <div class="hint" id="saveHint"></div>
+    </div>
+
+    <details>
+      <summary>Ham veri</summary>
+      <textarea id="summary" readonly></textarea>
+      <div class="rowbtns">
+        <button class="linkbtn" id="copy">Panoya kopyala</button>
+        <button class="linkbtn" id="restart">Testi baştan yap</button>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Tek ve nihai çıkış tavanı. Testin bunun altında kalması, terapinin daha
+  // yüksek çaldığı tonlarda "duyulmadı" sonucunu anlamsız kılıyordu: test o
+  // seviyeye hiç çıkmamış oluyordu. Tek bir tavan var, hepsi buna uyuyor.
+  const HARD_CAP_GAIN = 0.7;
+  const REPEATS = 3, CATCH = 3;
+  const LEVEL_STEPS = [1, 1.5, 2, 3, 4];
+  const BISECT_STEPS = 5;
+  const EDGE_TOLERANCE = 1.03;
+  const TONE_MS = 200, GAP_MS = 100, BURSTS = 3;
+
+  // Perde arama: 500 Hz - 12 kHz, log ekseninde ikiye bölerek
+  const PITCH_LO = 500, PITCH_HI = 12000, PITCH_STEPS = 8, PITCH_TOLERANCE = 1.04;
+  const MATCH_MS = 900;   // perde eşleştirmede tek uzun ton, kıyaslaması kolay
+
+  const S = {
+    ctx: null, audioError: null,
+    ft: 4000, spread: 25, vol: 0.30, ear: null,
+    phase: 'a', trials: [], index: 0, plays: 0, nodes: [],
+    tones: [],
+    lo: null, hi: null, bisect: 0, probeFreq: null, edgeLog: [],
+    ladder: [], ladderIdx: 0, stepIdx: 0,
+    // perde eşleştirme
+    didPitch: false, pLo: PITCH_LO, pHi: PITCH_HI, pStep: 0, pFreq: null,
+    pLog: [], octRound: 0, octA: null, octB: null, octLog: [],
+    inaudibleAbove: null,
+    finished: false,
+  };
+
+  const $ = id => document.getElementById(id);
+  const hide = id => $(id).classList.add('hidden');
+  const show = id => $(id).classList.remove('hidden');
+
+  const crTones = (base, spreadPercent) => {
+    const s = (base * spreadPercent) / 100;
+    return [base - s * 1.5, base - s * 0.5, base + s * 0.5, base + s * 1.5]
+      .map(f => Math.round(Math.max(50, Math.min(20000, f))));
+  };
+
+  const aWeightingDb = f => {
+    const f2 = f * f;
+    const ra = (12194 ** 2 * f2 * f2) /
+      ((f2 + 20.6 ** 2) * Math.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2));
+    return 20 * Math.log10(ra) + 2;
+  };
+  const balance = f => Math.max(0.5, Math.min(2, 10 ** ((aWeightingDb(S.ft) - aWeightingDb(f)) / 20)));
+  const crPeak = f => Math.min(1, S.vol * balance(f));
+
+  // ---------- audio ----------
+  const ensureCtx = async () => {
+    try {
+      if (!S.ctx) S.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (S.ctx.state === 'suspended') {
+        await Promise.race([S.ctx.resume(), new Promise(r => setTimeout(r, 1500))]);
+      }
+      S.audioError = S.ctx.state === 'running' ? null : 'Ses motoru askıda (sekme öne değilken olur)';
+    } catch (e) { S.audioError = (e && e.message) || String(e); }
+    return S.ctx;
+  };
+
+  const showAudioProblem = () => {
+    if (!S.audioError) return;
+    const el = $('audioWarn');
+    el.classList.remove('hidden');
+    el.textContent = S.audioError + '. Sayfaya bir kez tıklayıp tekrar dene.';
+  };
+
+  const panFor = e => (e === 'left' ? -1 : e === 'right' ? 1 : 0);
+
+  // Kapı süresi ve şekli. Sesi sert açıp kapatmak, o frekansın DIŞINA da enerji
+  // saçar; dinleyici tonu duymasa bile bu saçılmayı "cızırtı" olarak duyabilir
+  // ve eşik ölçümü tonun değil, geçici gürültünün eşiğini ölçmüş olur.
+  // Klinik odyometrelerin kullandığı 20-50 ms yumuşak kosinüs kapısı bunu keser.
+  const GATE_MS = 25;
+  const GATE_POINTS = 64;
+
+  const raisedCosine = (peak, rising) => {
+    const a = new Float32Array(GATE_POINTS);
+    for (let i = 0; i < GATE_POINTS; i++) {
+      const t = i / (GATE_POINTS - 1);
+      const w = 0.5 * (1 - Math.cos(Math.PI * t));
+      a[i] = peak * (rising ? w : 1 - w);
+    }
+    return a;
+  };
+
+  // Tek bir tonu yumuşak kapıyla planla
+  const scheduleGatedTone = (ctx, freq, start, durationSec, peak, dest) => {
+    const gate = Math.min(GATE_MS / 1000, durationSec / 3);
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, start);
+    g.gain.setValueCurveAtTime(raisedCosine(peak, true), start, gate);
+    g.gain.setValueCurveAtTime(
+      raisedCosine(peak, false), start + durationSec - gate, gate
+    );
+    const p = ctx.createStereoPanner();
+    p.pan.value = panFor(S.ear);
+    osc.connect(g); g.connect(p); p.connect(dest);
+    osc.start(start);
+    osc.stop(start + durationSec + 0.02);
+    S.nodes.push(osc);
+    osc.onended = () => { osc.disconnect(); g.disconnect(); p.disconnect(); };
+  };
+
+  // Tek sürekli ton: perde kıyaslaması için kesik biplerden daha kolay
+  const playTone = async (freq, durationMs, peakOverride) => {
+    const ctx = await ensureCtx();
+    if (!ctx) { showAudioProblem(); return new Promise(r => setTimeout(r, 500)); }
+    showAudioProblem();
+    const start = ctx.currentTime + 0.06;
+    const dur = durationMs / 1000;
+    const peak = Math.min(peakOverride != null ? peakOverride : crPeak(freq), HARD_CAP_GAIN);
+    scheduleGatedTone(ctx, freq, start, dur, peak, ctx.destination);
+    return new Promise(r => setTimeout(r, (dur + 0.12) * 1000));
+  };
+
+  // Kesik bip dizisi: erişim testinde CR ritmini taklit eder
+  const playBursts = async (freq, peakOverride) => {
+    const ctx = await ensureCtx();
+    if (!ctx) { showAudioProblem(); return new Promise(r => setTimeout(r, 600)); }
+    showAudioProblem();
+    const t0 = ctx.currentTime + 0.08;
+    const tone = TONE_MS / 1000, gap = GAP_MS / 1000;
+    const peak = freq ? Math.min(peakOverride != null ? peakOverride : crPeak(freq), HARD_CAP_GAIN) : 0;
+    if (freq) {
+      for (let i = 0; i < BURSTS; i++) {
+        scheduleGatedTone(ctx, freq, t0 + i * (tone + gap), tone, peak, ctx.destination);
+      }
+    }
+    return new Promise(r => setTimeout(r, (BURSTS * (tone + gap) + 0.1) * 1000));
+  };
+
+  const panic = () => {
+    S.nodes.forEach(n => { try { n.onended = null; n.stop(); } catch {} try { n.disconnect(); } catch {} });
+    S.nodes = [];
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { panic(); finish(); } });
+
+  // ---------- sunum ----------
+  const beforePlay = (label, progress) => {
+    hide('answerBox'); hide('pitchBox'); hide('abBox');
+    hide('orientBox'); hide('confirmBox');
+    $('status').textContent = label || 'Dinle';
+    $('status').classList.add('playing');
+    $('bar').style.width = Math.round(progress * 100) + '%';
+  };
+  const afterPlay = (boxId, label) => {
+    $('status').classList.remove('playing');
+    $('status').textContent = label;
+    show(boxId);
+    $(boxId).classList.remove('fadein');
+    void $(boxId).offsetWidth;
+    $(boxId).classList.add('fadein');
+  };
+
+  // ---------- P: perde eşleştirme ----------
+  // Önce "kalın" ve "ince" kelimelerini gerçek seslere bağlıyoruz. Bu iki kelime
+  // karışırsa cevaplar sistematik olarak ters döner ve arama sınıra kadar kaçar,
+  // üstelik sonuç kendinden emin görünür.
+  const startPitch = async () => {
+    S.phase = 'orient'; S.didPitch = true;
+    S.pLo = PITCH_LO; S.pHi = PITCH_HI; S.pStep = 0; S.pLog = [];
+    S.pitchAttempt = (S.pitchAttempt || 0) + 1;
+    $('phaseLabel').textContent = 'örnek sesler';
+    show('abort');
+    await ensureCtx(); showAudioProblem();
+
+    hide('answerBox'); hide('pitchBox'); hide('abBox'); hide('confirmBox'); hide('orientBox');
+    $('bar').style.width = '0%';
+
+    const demoPeak = Math.min(S.vol * 1.3, HARD_CAP_GAIN);
+    $('status').classList.add('playing');
+    $('status').textContent = 'Birinci ses';
+    await playTone(1200, 1000, demoPeak);
+    await new Promise(r => setTimeout(r, 350));
+    $('status').textContent = 'İkinci ses';
+    await playTone(5000, 1000, demoPeak);
+    $('status').classList.remove('playing');
+    $('status').textContent = '';
+
+    $('orientText').innerHTML =
+      'Test boyunca hep böyle <b>ikişer ses</b> duyacaksın.<br /><br />' +
+      'Tek yapman gereken, <b>hangisinin çınlamana daha yakın</b> olduğunu seçmek. ' +
+      'Emin olman gerekmiyor. Ayıramazsan ya da ikisini de duyamazsan onların da düğmesi var.';
+    show('orientBox');
+    $('orientBox').classList.add('fadein');
+  };
+
+  // İki aday, log ekseninde çeyrek ve dörtte üç noktalarında. Kullanıcı yön
+  // değil yakınlık söyler: iki gerçek sesi kıyaslamak, tek sesi hafızadaki
+  // hayalet sesle kıyaslayıp yukarı mı aşağı mı demekten belirgin daha kolay.
+  const nextPitchProbe = async () => {
+    if (S.pStep >= PITCH_STEPS || S.pHi / S.pLo <= PITCH_TOLERANCE) return startOctaveCheck();
+    const lo = Math.log(S.pLo), hi = Math.log(S.pHi);
+    S.pA = Math.round(Math.exp(lo + (hi - lo) * 0.25));
+    S.pB = Math.round(Math.exp(lo + (hi - lo) * 0.75));
+    await playPitchPair();
+  };
+
+  const playPitchPair = async () => {
+    beforePlay('Birinci ses', S.pStep / (PITCH_STEPS + 2));
+    await playTone(S.pA, MATCH_MS);
+    await new Promise(r => setTimeout(r, 350));
+    beforePlay('İkinci ses', S.pStep / (PITCH_STEPS + 2));
+    await playTone(S.pB, MATCH_MS);
+    afterPlay('pitchBox', `Adım ${S.pStep + 1} / ${PITCH_STEPS}`);
+  };
+
+  const pitchAnswer = kind => {
+    const mid = Math.sqrt(S.pLo * S.pHi);
+    S.pLog.push({ a: S.pA, b: S.pB, answer: kind });
+    if (kind === 'a') S.pHi = mid;
+    else if (kind === 'b') S.pLo = mid;
+    else if (kind === 'same') {
+      // Ayırt edemiyorsa çınlama büyük olasılıkla ikisinin arasında kalıyor
+      S.pLo = S.pA; S.pHi = S.pB;
+    } else if (kind === 'onlyA') {
+      // Üstteki duyulmuyor. Arama oraya çıkamaz, ama alttakinin "daha yakın"
+      // olduğunu da iddia edemeyiz: duyulabilirlik yakınlık demek değil.
+      // Bu yüzden sadece üst sınırı indiriyoruz, alt sınıra dokunmuyoruz.
+      S.inaudibleAbove = S.inaudibleAbove ? Math.min(S.inaudibleAbove, S.pB) : S.pB;
+      S.pHi = S.pB;
+    } else if (kind === 'onlyB') {
+      // Alttaki duyulmuyor: alt sınırı yukarı çekiyoruz
+      S.pLo = S.pA;
+    } else {
+      // İkisi de duyulmuyorsa aramayı aşağıya taşı
+      S.inaudibleAbove = S.inaudibleAbove ? Math.min(S.inaudibleAbove, S.pA) : S.pA;
+      S.pHi = S.pA;
+    }
+    S.pStep++;
+    nextPitchProbe();
+  };
+
+  // Oktav karışması, tinnitus perde eşleştirmesinin en bilinen hata kaynağıdır:
+  // insanlar sesi sık sık tam bir oktav şaşırarak eşleştirir. Bulunan perdeyi
+  // bir alt ve bir üst oktavıyla ikili karşılaştırıp düzeltiyoruz.
+  // Oktav turnuvası. Adaylar bir kez, SABİT bir listeden üretilir. Adayları her
+  // turda kazanandan yeniden türetmek, cevabın bir değerle oktavı arasında
+  // gidip gelip hiç oturmamasına yol açıyordu.
+  const startOctaveCheck = () => {
+    S.phase = 'oct'; S.octIdx = 1; S.octLog = [];
+    const base = Math.round(Math.sqrt(S.pLo * S.pHi));
+    S.octCandidates = [base, base * 2, base / 2]
+      .map(f => Math.round(f))
+      .filter(f => f >= 100 && f <= 16000)
+      .filter(f => !S.inaudibleAbove || f < S.inaudibleAbove);
+    S.octWinner = S.octCandidates[0] || base;
+    $('phaseLabel').textContent = 'oktav kontrolü';
+    runOctave();
+  };
+
+  const runOctave = async () => {
+    if (S.octIdx >= S.octCandidates.length) return startConfirm();
+    S.octA = S.octWinner;
+    S.octB = S.octCandidates[S.octIdx];
+    await playPair();
+  };
+
+  const playPair = async () => {
+    beforePlay('Birinci ses', (PITCH_STEPS + S.octRound) / (PITCH_STEPS + 2));
+    await playTone(S.octA, MATCH_MS);
+    await new Promise(r => setTimeout(r, 350));
+    beforePlay('İkinci ses', (PITCH_STEPS + S.octRound) / (PITCH_STEPS + 2));
+    await playTone(S.octB, MATCH_MS);
+    afterPlay('abBox', `Karşılaştırma ${S.octRound + 1} / 2`);
+  };
+
+  const octaveAnswer = pick => {
+    const chosen = pick === 'a' ? S.octA : S.octB;
+    S.octLog.push({ a: S.octA, b: S.octB, chosen });
+    S.octWinner = chosen;
+    S.octIdx++;
+    runOctave();
+  };
+
+  // Doğrulama. Bir perde eşleştirici, bulduğunu dinletip onaylatmazsa yanlış bir
+  // sayıyı kendinden emin biçimde raporlar. Tam olarak bu oldu.
+  const startConfirm = async () => {
+    S.phase = 'confirm';
+    S.ft = Math.round(S.octWinner);
+    $('phaseLabel').textContent = 'doğrulama';
+    beforePlay('Dinle', 1);
+    await playTone(S.ft, 1500);
+    afterPlay('confirmBox', `Bulunan perde: ${S.ft} Hz`);
+  };
+
+  const finishPitch = () => {
+    S.ft = Math.round(S.ft);
+    $('ft').value = S.ft; $('ftVal').textContent = S.ft + ' Hz';
+    // Sınıra dayanmış bir sonucu kaydetmek, kullanıcının doğru bildiği değeri
+    // uydurma bir sayıyla ezmek demek. Şüpheliyse dokunma.
+    const railed = S.ft <= PITCH_LO * 1.05 || S.ft >= PITCH_HI * 0.95;
+    // Aynı sebeple o sayının etrafında eşik ölçmek de anlamsız: kullanıcıyı
+    // dakikalarca uydurma bir perdenin tonlarıyla bekletir. Doğrudan sonuca geç.
+    if (railed) return finish();
+    try { localStorage.setItem('tinnitus-frequency', String(S.ft)); } catch {}
+    S.tones = crTones(S.ft, S.spread);
+    refreshPreview();
+    beginReach();
+  };
+
+  // ---------- Eşik ölçümü (Hughson-Westlake) ----------
+  // Sabit bir seviyede "duydun mu" diye sormak, seçilen SEVİYENİN özelliğini
+  // ölçer, kulağın özelliğini değil. Sesi açınca sonuç değişir. Odyometri bu
+  // yüzden eşiği arar: duyduysa 10 dB in, duymadıysa 5 dB çık; yukarı doğru
+  // gelen sunumların 3'te 2'sinde duyulan en kısık seviye eşiktir. Böyle
+  // ölçülen eşik, ses ayarından bağımsız bir kulak özelliğidir.
+  // Testin tavanı terapinin çaldığı seviyeden AŞAĞIDA olamaz. Aşağıda olursa
+  // "en yüksek seviyede bile duyulmadı" cümlesi hiçbir şey kanıtlamaz: test
+  // terapinin çıktığı yere hiç çıkmamıştır. Tavan bu yüzden terapi seviyesinden
+  // türetiliyor, sabit değil.
+  const DB_FLOOR = -66;
+  const DB_START = -21;
+  const DB_DOWN = 10, DB_UP = 5;
+  const MAX_TRIALS_PER_FREQ = 16;
+  const CATCH_RATE = 0.15;
+  const MIN_CATCHES = 3;        // güvenilirlik için en az bu kadar sessiz deneme
+  const MARGIN_MIN = 5;         // terapi tonu eşiğin bu kadar üstünde olmalı
+
+  const dbToGain = db => Math.min(10 ** (db / 20), HARD_CAP_GAIN);
+  const gainToDb = g => 20 * Math.log10(g);
+
+  const beginReach = () => {
+    // Tavanı terapinin en yüksek ton seviyesine göre belirle, 3 dB pay bırak.
+    const therapyMaxDb = Math.max(...S.tones.map(f => gainToDb(crPeak(f))));
+    S.dbCeiling = Math.min(gainToDb(HARD_CAP_GAIN), Math.max(-9, therapyMaxDb + 3));
+    S.therapyAboveCap = therapyMaxDb > gainToDb(HARD_CAP_GAIN);
+
+    // Düşükten yükseğe: kolay olanla başlamak cevapları oturtuyor
+    S.stairs = [...S.tones].sort((a, b) => a - b).map(freq => ({
+      freq, db: DB_START, dir: 'down',
+      ascHeard: {}, n: 0, log: [], threshold: null,
+      noResponse: false, floored: false,
+    }));
+    S.stairIdx = 0; S.catchTotal = 0; S.falseAlarms = 0;
+    S.catchThisFreq = 0; S.isCatch = false;
+    S.phase = 't';
+    $('phaseLabel').textContent = 'eşik ölçümü';
+    show('abort');
+    nextThresholdTrial();
+  };
+
+  const thresholdProgress = () => {
+    const done = S.stairs.filter(s => s.threshold !== null || s.noResponse).length;
+    const st = S.stairs[S.stairIdx];
+    const partial = st ? Math.min(1, st.n / MAX_TRIALS_PER_FREQ) : 0;
+    return Math.min(1, (done + partial) / S.stairs.length);
+  };
+
+  const nextThresholdTrial = async () => {
+    const st = S.stairs[S.stairIdx];
+    if (!st) return finish();
+
+    // Sessiz tuzaklar rastgele araya giriyor ve merdiveni ilerletmiyorlar.
+    // Her ton için en az bir tuzak düşsün diye olasılık deneme sayısıyla artıyor;
+    // yoksa kısa merdivenlerde hiç tuzak çıkmayabiliyor.
+    const boost = S.catchThisFreq === 0 ? st.n * 0.05 : 0;
+    S.isCatch = Math.random() < CATCH_RATE + boost;
+    if (S.isCatch) { S.catchTotal++; S.catchThisFreq++; }
+
+    S.curFreq = S.isCatch ? null : st.freq;
+    S.curDb = st.db;
+
+    await presentThreshold();
+  };
+
+  // Aynı uyaranı durumu değiştirmeden tekrar çalar. Tuzak denemesinde yine
+  // sessiz kalmalı, yoksa hangi denemenin tuzak olduğu ele verilir.
+  const presentThreshold = async () => {
+    hide('answerBox');
+    $('status').classList.remove('playing');
+    $('status').textContent = 'Hazır ol';
+    // Ritimden tahmin edilmesin diye sunum öncesi bekleme rastgele
+    await new Promise(r => setTimeout(r, 300 + Math.random() * 900));
+
+    beforePlay('Dinle', thresholdProgress());
+    await playBursts(S.curFreq, dbToGain(S.curDb));
+    afterPlay('answerBox', S.phase === 'e'
+      ? `Kenar arama ${S.edge.step + 1} / ${BISECT_STEPS}`
+      : `${S.stairIdx + 1}. ton / ${S.stairs.length}`);
+  };
+
+  const advanceFrequency = () => {
+    S.stairIdx++;
+    S.catchThisFreq = 0;
+    if (S.stairIdx >= S.stairs.length) {
+      // Toplam tuzak sayısı düşük kaldıysa güvenilirlik yargısı zayıf olur
+      if (S.catchTotal < MIN_CATCHES) S.weakCatchEvidence = true;
+      return startEdge();
+    }
+    nextThresholdTrial();
+  };
+
+  const stairMargins = () => (S.stairs || []).map(s => {
+    const therapyDb = gainToDb(crPeak(s.freq));
+    const margin = s.noResponse || s.threshold === null ? null : therapyDb - s.threshold;
+    return { freq: s.freq, threshold: s.threshold, noResponse: s.noResponse,
+             floored: s.floored, therapyDb, margin };
+  });
+
+  // ---------- Kenar arama ----------
+  // Dört ton kenarı ancak kaba bir aralığa sıkıştırır: biri duyuluyor, bir
+  // üstteki duyulmuyor, kenar arada bir yerde. Aralığın ortasını tahmin etmek
+  // sanal dinleyici testinde tavanı gerçek kenarın 400 Hz altına, perdenin
+  // bile altına koydu. Onun yerine aralığı birkaç kısa soruyla ikiye bölerek
+  // kenarı doğrudan buluyoruz. Ses, terapinin o frekansı çalacağı seviyenin
+  // 5 dB altında: orada duyuluyorsa terapi tonu da orada güvenle duyulur.
+  const isOk = m => m.margin !== null && m.margin >= MARGIN_MIN;
+
+  const startEdge = () => {
+    const m = stairMargins();
+    const ok = m.filter(isOk);
+    if (!ok.length || ok.length === m.length) return finish();
+    const last = ok[ok.length - 1];
+    const above = m.find(x => x.freq > last.freq && !isOk(x));
+    if (!above) return finish();
+    S.edge = { lo: last.freq, hi: above.freq, step: 0, log: [], done: false };
+    S.phase = 'e';
+    S.catchThisFreq = 0;
+    $('phaseLabel').textContent = 'kenar arama';
+    nextEdgeTrial();
+  };
+
+  const nextEdgeTrial = async () => {
+    const e = S.edge;
+    if (e.step >= BISECT_STEPS || e.hi / e.lo <= EDGE_TOLERANCE) {
+      e.done = true;
+      S.weakCatchEvidence = S.catchTotal < MIN_CATCHES;
+      return finish();
+    }
+    e.freq = Math.round(Math.sqrt(e.lo * e.hi));
+    const boost = S.catchThisFreq === 0 ? e.step * 0.1 : 0;
+    S.isCatch = Math.random() < CATCH_RATE + boost;
+    if (S.isCatch) { S.catchTotal++; S.catchThisFreq++; }
+    S.curFreq = S.isCatch ? null : e.freq;
+    S.curDb = gainToDb(crPeak(e.freq)) - MARGIN_MIN;
+    await presentThreshold();
+  };
+
+  const edgeAnswer = heard => {
+    if (S.isCatch) {
+      if (heard) S.falseAlarms++;
+      return nextEdgeTrial();
+    }
+    const e = S.edge;
+    e.log.push({ freq: e.freq, heard });
+    if (heard) e.lo = e.freq; else e.hi = e.freq;
+    e.step++;
+    nextEdgeTrial();
+  };
+
+  // ---------- cevaplar ----------
+  const answerYesNo = heard => {
+    if (S.isCatch) {                       // sessiz deneme: sadece güvenilirlik
+      if (heard) S.falseAlarms++;
+      return nextThresholdTrial();
+    }
+
+    const st = S.stairs[S.stairIdx];
+    st.n++;
+    const ascending = st.dir === 'up';
+    st.log.push({ db: st.db, heard, ascending });
+
+    if (heard) {
+      if (ascending) {
+        st.ascHeard[st.db] = (st.ascHeard[st.db] || 0) + 1;
+        if (st.ascHeard[st.db] >= 2) { st.threshold = st.db; return advanceFrequency(); }
+      }
+      if (st.db <= DB_FLOOR) {
+        // Zemine indik ve hâlâ duyuluyor: gerçek eşik daha aşağıda. Ölçtüğümüz
+        // şey eşik değil, bizim alt sınırımız. Bunu böyle işaretle.
+        st.threshold = DB_FLOOR; st.floored = true;
+        return advanceFrequency();
+      }
+      st.db = Math.max(DB_FLOOR, st.db - DB_DOWN);
+      st.dir = 'down';
+    } else {
+      if (st.db >= S.dbCeiling) { st.noResponse = true; return advanceFrequency(); }
+      st.db = Math.min(S.dbCeiling, st.db + DB_UP);
+      st.dir = 'up';
+    }
+
+    if (st.n >= MAX_TRIALS_PER_FREQ) {
+      // Kural tamamlanmadı: yukarı doğru duyulan en kısık seviyeyi al
+      const levels = Object.keys(st.ascHeard).map(Number);
+      if (levels.length) st.threshold = Math.min(...levels);
+      else st.noResponse = true;
+      return advanceFrequency();
+    }
+
+    nextThresholdTrial();
+  };
+
+  $('yes').addEventListener('click', () => (S.phase === 'e' ? edgeAnswer : answerYesNo)(true));
+  $('no').addEventListener('click', () => (S.phase === 'e' ? edgeAnswer : answerYesNo)(false));
+  $('pitchA').addEventListener('click', () => pitchAnswer('a'));
+  $('pitchB').addEventListener('click', () => pitchAnswer('b'));
+  $('pitchSame').addEventListener('click', () => pitchAnswer('same'));
+  $('pitchNone').addEventListener('click', () => pitchAnswer('inaudible'));
+  $('pitchOnlyA').addEventListener('click', () => pitchAnswer('onlyA'));
+  $('pitchOnlyB').addEventListener('click', () => pitchAnswer('onlyB'));
+  $('pickA').addEventListener('click', () => octaveAnswer('a'));
+  $('pickB').addEventListener('click', () => octaveAnswer('b'));
+  $('abort').addEventListener('click', () => { panic(); finish(); });
+
+  $('orientNext').addEventListener('click', () => {
+    hide('orientBox');
+    S.phase = 'p';
+    $('phaseLabel').textContent = 'perde arama';
+    nextPitchProbe();
+  });
+
+  $('confirmYes').addEventListener('click', () => { hide('confirmBox'); finishPitch(); });
+  $('confirmNo').addEventListener('click', () => {
+    hide('confirmBox');
+    if ((S.pitchAttempt || 1) < 2) {
+      startPitch();                 // bir kez daha, örneklerden başlayarak
+    } else {
+      S.pitchFailed = true;         // ikinci kez de tutmadı, zorlamanın anlamı yok
+      finish();
+    }
+  });
+  $('replayConfirm').addEventListener('click', async () => {
+    beforePlay('Dinle', 1);
+    await playTone(S.ft, 1500);
+    afterPlay('confirmBox', `Bulunan perde: ${S.ft} Hz`);
+  });
+
+  // Eşik fazında tekrar çal: aynı uyaranı aynı seviyede yeniden sunar,
+  // merdiveni ilerletmez. (Eski hâli silinmiş faz adlarına bakıyordu.)
+  $('replay').addEventListener('click', () => presentThreshold());
+  $('replayPitch').addEventListener('click', () => playPitchPair());
+  $('replayAB').addEventListener('click', () => playPair());
+
+  // ---------- sonuç ----------
+  const finish = () => {
+    if (S.finished) return;
+    S.finished = true;
+    panic();
+    hide('test'); show('results');
+
+    if (S.didPitch) {
+      show('pitchResult');
+      $('pitchBig').innerHTML = S.ft + ' <span class="unit">Hz</span>';
+    }
+
+    // Eşik ile terapinin o tonu çaldığı seviye arasındaki fark. Karar artık
+    // sabit seviyede geçti/kaldı değil, iki ölçülmüş sayının farkı.
+    const measured = stairMargins();
+
+    const earWord = S.ear === 'right' ? 'Sağ kulak'
+      : S.ear === 'left' ? 'Sol kulak' : 'İki kulak birden';
+    $('resultContext').textContent =
+      `${earWord} · terapi ana ses %${Math.round(S.vol * 100)}` +
+      (S.dbCeiling != null ? ` · test tavanı ${Math.round(S.dbCeiling)} dB` : '');
+
+    const ok = measured.filter(m => m.margin !== null && m.margin >= MARGIN_MIN);
+    const notReached = measured.length - ok.length;
+    const falseAlarms = S.falseAlarms || 0;
+    const catchTotal = S.catchTotal || 0;
+
+    let html = '';
+    if (measured.length) {
+      html += '<tr><th>Ton</th><th>Eşik</th><th>Terapi seviyesi</th></tr>';
+      measured.forEach(m => {
+        const cls = m.margin === null ? 'miss'
+          : m.margin >= MARGIN_MIN ? 'ok' : m.margin >= 0 ? 'warnt' : 'miss';
+        // Zemine çarpmış eşik bir ölçüm değil, alt sınırımız. "En az" diye
+        // yazılmalı, yoksa olduğundan kesin görünür.
+        const atLeast = m.floored ? 'en az ' : '';
+        const word = m.margin === null ? 'test tavanında bile duyulmadı'
+          : m.margin >= MARGIN_MIN ? `eşiğin ${atLeast}${Math.round(m.margin)} dB üstünde`
+          : m.margin >= 0 ? 'tam sınırda'
+          : `eşiğin ${Math.round(-m.margin)} dB altında`;
+        const th = m.margin === null ? '—'
+          : m.floored ? `≤ ${Math.round(m.threshold)} dB` : `${Math.round(m.threshold)} dB`;
+        html += `<tr><td class="num">${m.freq} Hz</td><td class="num">${th}</td>` +
+                `<td class="verdictcell"><span class="dot ${cls}"></span>${word}</td></tr>`;
+      });
+      html += `<tr><td>Sessiz tuzak</td><td class="num">${falseAlarms}/${catchTotal}</td>` +
+              `<td class="verdictcell"><span class="dot ${falseAlarms === 0 ? 'ok' : 'warnt'}"></span>` +
+              `${falseAlarms === 0 ? 'temiz' : 'yanlış alarm'}</td></tr>`;
+    }
+    $('resultTable').innerHTML = html;
+
+    // Tavan: eşik eğrisinin terapi seviyesini kestiği frekans, iki ölçülmüş
+    // nokta arasında log-frekansta ara değerle bulunuyor.
+    // Kenar arandıysa doğrudan onu kullan: alt sınır her zaman terapi
+    // seviyesinin 5 dB altında duyulmuş bir frekans. Arama yarıda kesildiyse
+    // bile bu sınır geçerli, sadece daha temkinli.
+    let suggested = null;
+    if (S.edge) {
+      suggested = Math.max(200, Math.floor(S.edge.lo / 50) * 50);
+    } else if (ok.length && notReached) {
+      const last = ok[ok.length - 1];
+      const first = measured.find(m => m.freq > last.freq && !ok.includes(m));
+      if (first) {
+        // Tavanda bile duyulmadıysa eşik tavanın üstünde bir yerde. Tavanın
+        // 10 dB üstünü varsayıyoruz; bu, tahmini temkinli tarafa çeker.
+        const mHi = first.margin === null ? first.therapyDb - S.dbCeiling - 10 : first.margin;
+        const t = Math.max(0, Math.min(1, (last.margin - MARGIN_MIN) / (last.margin - mHi)));
+        const f = Math.exp(Math.log(last.freq) + (Math.log(first.freq) - Math.log(last.freq)) * t);
+        suggested = Math.max(200, Math.floor(f / 50) * 50);
+      } else {
+        suggested = Math.floor(last.freq / 50) * 50;
+      }
+    }
+
+    // Arama alt veya üst sınıra dayandıysa cevaplar tek yöne kaçmış demektir.
+    const railed = S.didPitch &&
+      (S.ft <= PITCH_LO * 1.05 || S.ft >= PITCH_HI * 0.95);
+
+    let headline;
+    if (S.pitchFailed) {
+      headline = 'Perde eşleştirmesi tutmadı. Bu testin sende işe yaramadığı anlamına gelir, ' +
+        'senin bir hatan değil. Perdeni biliyorsan doğrudan girip ölçümü yapabilirsin.';
+    } else if (railed) {
+      headline = `Arama ${S.ft} Hz'de sınıra dayandı ve tüm cevaplar aynı yöne gitti. ` +
+        'Bu genelde soruların ters anlaşıldığını gösterir, gerçek bir perde değil. Testi tekrarla.';
+    } else if (!measured.length) {
+      headline = `Perden ${S.ft} Hz olarak bulundu. Eşik ölçümünü istersen sonra yapabilirsin.`;
+    } else if (falseAlarms > 1) {
+      headline = 'Sessiz denemelerde de ses duyduğun için ölçüm güvenilir değil. Daha sessiz bir ortamda tekrarla.';
+    } else if (!notReached) {
+      headline = 'Dört tonun dördü de eşiğinin belirgin üstünde. Terapin eksiksiz çalışıyor, ' +
+        'bir sınır ayarlamana gerek yok.';
+    } else {
+      const dead = measured.filter(m => m.margin === null).map(m => m.freq + ' Hz');
+      headline = `Dört tondan ${ok.length} tanesi eşiğinin üstünde, ${notReached} tanesi değil. ` +
+        (dead.length ? `${dead.join(', ')} en yüksek seviyede bile duyulmadı. ` : '') +
+        (suggested ? `İşitme tavanını ${suggested} Hz yaparsan dört ton da duyduğun bölgeye iner.` : '');
+    }
+    // Ölçümün ne kadar güvenilir olduğunu sonucun yanında söylemek gerekiyor,
+    // yoksa zayıf kanıt kesin sonuç gibi okunuyor.
+    const caveats = [];
+    if (S.weakCatchEvidence) {
+      caveats.push(`Yalnızca ${catchTotal} sessiz deneme düştü, bu güvenilirlik ` +
+        'kontrolü için az. Sonucu tek başına kesin sayma.');
+    }
+    if (S.therapyAboveCap) {
+      caveats.push('Terapi seviyen, testin güvenli sayıp çıkabildiği tavanın üstünde. ' +
+        'Duyulmayan tonlar için sonuç kesin değil, ve bu seviye kendi başına gözden geçirmeye değer.');
+    }
+    if (measured.some(m => m.floored)) {
+      caveats.push('Bazı eşikler ölçüm alt sınırımıza dayandı; o tonlarda gerçek eşiğin ' +
+        'daha da aşağıda, yani fark yazılandan büyük.');
+    }
+    $('headline').textContent = headline + (caveats.length ? ' — ' + caveats.join(' ') : '');
+
+    if (suggested && notReached && falseAlarms <= 1) {
+      show('saveBox');
+      $('saveCeiling').textContent = `İşitme tavanını ${suggested} Hz olarak kaydet`;
+      $('saveHint').textContent = 'Perden zaten kaydedildi. Tavanı da kaydedersen Ton Maskesi ikisini birden kullanır.';
+      $('saveCeiling').addEventListener('click', () => {
+        try { localStorage.setItem('hearing-ceiling', String(suggested)); } catch {}
+        $('saveCeiling').textContent = 'Kaydedildi';
+      });
+    }
+
+    const lines = ['TINNITUS PERDE VE ERISIM TESTI'];
+    if (S.didPitch) {
+      lines.push('', 'PERDE ARAMA',
+        ...S.pLog.map(p => {
+          const label = p.answer === 'a' ? `birinci (${p.a} Hz) daha yakin`
+            : p.answer === 'b' ? `ikinci (${p.b} Hz) daha yakin`
+            : p.answer === 'same' ? 'ikisi de ayni yakinlikta'
+            : p.answer === 'onlyA' ? `sadece birinciyi duydu (${p.b} Hz duyulmadi)`
+            : p.answer === 'onlyB' ? `sadece ikinciyi duydu (${p.a} Hz duyulmadi)`
+            : 'ikisini de duyamadim';
+          return `${p.a} vs ${p.b} Hz  ->  ${label}`;
+        }),
+        ...S.octLog.map(o => `oktav: ${o.a} vs ${o.b} Hz  ->  secilen ${o.chosen} Hz`),
+        `Bulunan perde: ${S.ft} Hz`);
+    }
+    const earTr = S.ear === 'right' ? 'SAG' : S.ear === 'left' ? 'SOL' : 'IKI KULAK';
+    lines.push('', `KULAK: ${earTr}`,
+      `Ayarlar: yayilim %${S.spread} | terapi ana ses %${Math.round(S.vol * 100)}` +
+      (S.dbCeiling != null ? ` | test tavani ${Math.round(S.dbCeiling)} dB` : ''));
+    if (measured.length) {
+      lines.push('', 'ESIK OLCUMU (Hughson-Westlake: duyduysa -10 dB, duymadiysa +5 dB, 3te 2 kurali)',
+        'dB degerleri tam olcege gore GORELIDIR, mutlak dB HL degil.',
+        `Test edilen tonlar: ${S.tones.join(' / ')} Hz`,
+        ...measured.map(m => {
+          if (m.margin === null) {
+            return `${m.freq} Hz  ->  test tavaninda (${Math.round(S.dbCeiling)} dB) bile duyulmadi`;
+          }
+          const sign = m.margin >= 0 ? '+' : '';
+          const pre = m.floored ? '<=' : '';
+          const note = m.floored ? ' (olcum alt sinirina dayandi, gercek esik daha asagida)' : '';
+          return `${m.freq} Hz  ->  esik ${pre}${Math.round(m.threshold)} dB | terapi ` +
+                 `${Math.round(m.therapyDb)} dB | fark ${sign}${Math.round(m.margin)} dB${note}`;
+        }),
+        `Sessiz tuzak: ${falseAlarms}/${catchTotal} yanlis alarm`);
+      (S.stairs || []).forEach(s => {
+        if (!s.log.length) return;
+        lines.push('', `${s.freq} Hz merdiveni:`,
+          s.log.map(l => `${Math.round(l.db)}dB${l.ascending ? '^' : 'v'}${l.heard ? 'E' : 'H'}`).join(' '));
+      });
+    }
+    if (S.edge && S.edge.log.length) {
+      lines.push('', `KENAR ARAMA (terapi seviyesinin ${MARGIN_MIN} dB altinda)`,
+        ...S.edge.log.map(x => `${x.freq} Hz: ${x.heard ? 'duydu' : 'duymadi'}`),
+        `Kenar ${S.edge.lo} ile ${S.edge.hi} Hz arasinda`);
+    }
+    lines.push('', 'Sonuc: ' + headline);
+    $('summary').value = lines.join('\n');
+  };
+
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('summary').value); $('copy').textContent = 'Kopyalandı';
+      setTimeout(() => ($('copy').textContent = 'Panoya kopyala'), 1500); }
+    catch { $('summary').select(); }
+  });
+  $('restart').addEventListener('click', () => location.reload());
+
+  // ---------- setup ----------
+  const refreshPreview = () => {
+    $('preview').innerHTML = crTones(S.ft, S.spread).join(' · ') + ' <span class="unit">Hz</span>';
+  };
+  $('ft').addEventListener('input', e => {
+    const v = +e.target.value;
+    if (v >= 100 && v <= 16000) { S.ft = v; $('ftVal').textContent = v + ' Hz'; refreshPreview(); }
+  });
+  $('spread').addEventListener('input', e => {
+    S.spread = +e.target.value; $('spreadVal').textContent = S.spread + '%'; refreshPreview();
+  });
+  $('vol').addEventListener('input', e => { S.vol = +e.target.value / 100; $('volVal').textContent = e.target.value + '%'; });
+  $('ear').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...$('ear').children].forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); S.ear = b.dataset.ear;
+  });
+
+  const enterTest = () => { hide('setup'); show('test'); S.finished = false; };
+
+  // Kulak seçilmeden başlatılamaz. Sessizce "iki kulak" varsaymak, yanlış
+  // kulağı ölçüp sonucu doğruymuş gibi sunmak demekti.
+  const earChosen = () => {
+    if (S.ear) return true;
+    const hint = $('earHint');
+    hint.style.color = 'var(--bad)';
+    hint.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return false;
+  };
+
+  $('startFind').addEventListener('click', () => {
+    if (!earChosen()) return;
+    enterTest(); startPitch();
+  });
+  $('start').addEventListener('click', () => {
+    if (!earChosen()) return;
+    S.tones = crTones(S.ft, S.spread);
+    enterTest();
+    ensureCtx().then(() => { showAudioProblem(); beginReach(); });
+  });
+
+  const saved = parseInt(localStorage.getItem('tinnitus-frequency') || '', 10);
+  if (saved >= 100 && saved <= 16000) {
+    S.ft = saved; $('ft').value = saved; $('ftVal').textContent = saved + ' Hz';
+  }
+
+  // Terapi seviyesini Ton Maskesi'nden oku. Elle eşitlemeye bırakıldığında
+  // üst üste yanlış girildi ve karşılaştırmalar kullanılmayan bir seviyeye
+  // göre yapıldı.
+  const savedVol = parseInt(localStorage.getItem('tonal-masker-volume') || '', 10);
+  if (savedVol >= 1 && savedVol <= 100) {
+    S.vol = savedVol / 100;
+    $('vol').value = savedVol;
+    $('volVal').textContent = savedVol + '%';
+    $('volHint').innerHTML =
+      '<b>Ton Maskesi\'nden okundu.</b> Orada değiştirirsen burası da değişir; ' +
+      'elle eşitlemen gerekmez.';
+  }
+
+  refreshPreview();
+})();
+</script>

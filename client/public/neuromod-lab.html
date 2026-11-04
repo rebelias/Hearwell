@@ -1,0 +1,670 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>HearWell · Neuromod Lab</title>
+<style>
+  :root {
+    --bg: #0c0e12;
+    --panel: #14171d;
+    --panel-2: #1b1f27;
+    --line: #262b34;
+    --text: #e7ebf0;
+    --muted: #9aa4b2;
+    --accent: #f5b942;      /* HearWell warm amber */
+    --accent-dim: #7a5f22;
+    --good: #4ade80;
+    --bad: #f87171;
+    --info: #60a5fa;
+    --radius: 12px;
+    font-synthesis: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 80px; }
+  header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+  header h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  header .tag { color: var(--accent); font-weight: 700; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  .warn { background: #2a1d0a; border: 1px solid var(--accent-dim); color: #f7d79a;
+    padding: 10px 12px; border-radius: var(--radius); font-size: 13px; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 320px 1fr; align-items: start; } }
+  .panel { background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px; }
+  .panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+  .row { margin-bottom: 14px; }
+  .row:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  label .val { color: var(--text); font-variant-numeric: tabular-nums; float: right; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  input[type=number], select, input[type=file] {
+    width: 100%; background: var(--panel-2); border: 1px solid var(--line);
+    color: var(--text); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+  .seg { display: flex; gap: 6px; }
+  .seg button { flex: 1; background: var(--panel-2); border: 1px solid var(--line);
+    color: var(--muted); padding: 8px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+  .seg button.on { background: var(--accent); color: #1a1205; border-color: var(--accent); font-weight: 600; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tabs button { background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+    padding: 8px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; }
+  .tabs button.on { background: var(--panel-2); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .mode { display: none; }
+  .mode.on { display: block; }
+  .mode p.desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0 0 16px;
+    background: var(--panel-2); padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--accent-dim); }
+  .transport { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+  .play { flex: 1; background: var(--accent); color: #1a1205; border: none; font-weight: 700;
+    font-size: 15px; padding: 14px; border-radius: 10px; cursor: pointer; }
+  .play.playing { background: var(--bad); color: #fff; }
+  .ghost { background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+    padding: 14px 16px; border-radius: 10px; cursor: pointer; font-size: 14px; }
+  .readout { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted);
+    background: var(--panel-2); border-radius: 8px; padding: 10px 12px; margin-top: 12px;
+    line-height: 1.6; white-space: pre-wrap; }
+  .readout b { color: var(--accent); }
+  canvas { width: 100%; height: 90px; background: var(--panel-2); border-radius: 8px; display: block; margin-top: 12px; }
+  .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-dim); color: #f7d79a; margin-left: 8px; vertical-align: middle; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .ritimer { font-size: 28px; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 30px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1><span class="tag">HearWell</span> · Neuromod Lab</h1>
+    <span class="sub">İzole test ortamı — üretim uygulamasına dokunmaz</span>
+  </header>
+
+  <div class="warn">
+    ⚠️ <b>Kulaklık kullan, sesi düşük başlat.</b> Çıkış seviyesi güvenlik için 0.5 gain'de sınırlı.
+    Bu bir deney aracıdır; tıbbi cihaz değildir. Rahatsızlık hissedersen hemen durdur (Esc).
+  </div>
+
+  <div class="grid">
+    <!-- ============ GLOBAL PANEL ============ -->
+    <div class="panel">
+      <h2>Global</h2>
+      <div class="row">
+        <label>Tinnitus frekansı f<sub>T</sub> <span class="val" id="ftVal">4000 Hz</span></label>
+        <input type="range" id="ft" min="50" max="14000" step="10" value="4000" />
+        <input type="number" id="ftNum" min="50" max="14000" step="10" value="4000" style="margin-top:6px" />
+        <div class="hint">Frequency Finder'da bulduğun frekansı gir. Tüm modlar bunu merkez alır.</div>
+      </div>
+      <div class="row">
+        <label>Çıkış seviyesi <span class="val" id="volVal">15%</span></label>
+        <input type="range" id="vol" min="0" max="100" step="1" value="15" />
+      </div>
+      <div class="row">
+        <label>Kulak</label>
+        <div class="seg" id="ear">
+          <button data-ear="both" class="on">İki</button>
+          <button data-ear="left">Sol</button>
+          <button data-ear="right">Sağ</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="transport">
+          <button class="play" id="play">▶ Çal</button>
+          <button class="ghost" id="panic" title="Esc">■</button>
+        </div>
+      </div>
+      <canvas id="scope" width="600" height="90"></canvas>
+    </div>
+
+    <!-- ============ MODE PANEL ============ -->
+    <div class="panel">
+      <div class="tabs" id="tabs">
+        <button data-mode="decorr" class="on">De-correlation masker</button>
+        <button data-mode="am">AM · Residual Inhibition</button>
+        <button data-mode="cr">ERB Coordinated Reset</button>
+        <button data-mode="notch">Notched sound</button>
+      </div>
+
+      <!-- MODE 1: DE-CORRELATION -->
+      <div class="mode on" id="mode-decorr">
+        <p class="desc">Geniş bant gürültüyü f<sub>T</sub> çevresinde ERB bantlarına böler; her bant
+          <b>bağımsız/de-korele AM + yavaş FM</b> alır → komşu kanallar eşzamanlı ateşlenmekten çıkar.
+          (Newcastle/Sedley 2025 RCT'nin mekanizması.) <b>Plasebo kontrolü:</b> modülasyonu f<sub>T</sub>'den
+          uzağa taşı → etki kaybolmalı. Kendi kör-testin.</p>
+        <div class="row">
+          <label>Bant sayısı <span class="val" id="dcBandsVal">14</span></label>
+          <input type="range" id="dcBands" min="6" max="28" step="1" value="14" />
+        </div>
+        <div class="row">
+          <label>AM hız aralığı (Hz, banttan banta rastgele) <span class="val" id="dcAmVal">2–9</span></label>
+          <input type="range" id="dcAm" min="1" max="16" step="1" value="9" />
+        </div>
+        <div class="row">
+          <label>FM (bant merkezi kaydırma) derinliği <span class="val" id="dcFmVal">%25</span></label>
+          <input type="range" id="dcFm" min="0" max="60" step="1" value="25" />
+        </div>
+        <div class="row">
+          <label>Modülasyon odağı</label>
+          <div class="seg" id="dcFocus">
+            <button data-focus="around" class="on">f_T çevresi (aktif)</button>
+            <button data-focus="away">f_T uzağı (plasebo)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 2: AM RESIDUAL INHIBITION -->
+      <div class="mode" id="mode-am">
+        <p class="desc">f<sub>T</sub>'de taşıyıcı ton, <b>%100 derinlikte</b> genlik modülasyonu.
+          Kanıt: 10 Hz (alfa bandı) en güçlü kısa-vadeli bastırma; 40 Hz düz gürültüye kıyasla ~1.9× loudness düşüşü.
+          3 dk çal, dur, ve aşağıdaki <b>RI zamanlayıcısı</b> ile bastırmanın ne kadar sürdüğünü ölç.</p>
+        <div class="row">
+          <label>Taşıyıcı</label>
+          <div class="seg" id="amCarrier">
+            <button data-carrier="tone" class="on">Ton (f_T)</button>
+            <button data-carrier="noise">Dar bant gürültü</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>AM hızı</label>
+          <div class="seg" id="amRate">
+            <button data-rate="10" class="on">10 Hz</button>
+            <button data-rate="40">40 Hz</button>
+            <button data-rate="custom">Özel</button>
+          </div>
+          <input type="range" id="amRateCustom" min="1" max="60" step="1" value="10" style="margin-top:8px; display:none" />
+        </div>
+        <div class="row">
+          <label>Modülasyon derinliği <span class="val" id="amDepthVal">%100</span></label>
+          <input type="range" id="amDepth" min="0" max="100" step="1" value="100" />
+        </div>
+        <div class="row">
+          <button class="ghost" id="amBurst" style="width:100%">⏱ 3 dakikalık seans başlat</button>
+        </div>
+        <div class="row" id="riBox" style="display:none">
+          <label>Residual Inhibition — ses durdu, tinnitus'un durumu?</label>
+          <div class="ritimer" id="riTimer">0.0 sn</div>
+          <div class="transport" style="margin-top:8px">
+            <button class="ghost" id="riGone" style="flex:1">Kayboldu / normale döndü</button>
+          </div>
+          <div class="hint">Ses bitince sayaç başlar; tinnitus'un eski haline dönünce "Kayboldu"ya bas. Süre kaydedilir.</div>
+        </div>
+      </div>
+
+      <!-- MODE 3: ERB COORDINATED RESET -->
+      <div class="mode" id="mode-cr">
+        <p class="desc">f<sub>T</sub> etrafında ERB-ölçekli aralanmış tonlar, karıştırılmış sırayla, kısa darbeler halinde.
+          Sabit oran yerine <b>psikoakustik aralama</b> + audiogram'dan işitme-kaybı düzeltmesi
+          (ERB(h)=ERB_N·(1+h/50)). Timing: 150 ms ton, 3 uyarım / 2 sessiz döngü, ~1.5 Hz.</p>
+        <div class="row">
+          <label>Ton sayısı <span class="val" id="crNVal">4</span></label>
+          <input type="range" id="crN" min="3" max="6" step="1" value="4" />
+        </div>
+        <div class="row">
+          <label>Aralama (ERB katı) <span class="val" id="crSpaceVal">1.0×</span></label>
+          <input type="range" id="crSpace" min="5" max="25" step="1" value="10" />
+          <div class="hint">Kanıt: daha geniş aralama ("gap index") akut bastırmayı artıran tek anlamlı değişken.</div>
+        </div>
+        <div class="row">
+          <label>İşitme kaybı @ f_T (dB HL) <span class="val" id="crHlVal">0 dB</span></label>
+          <input type="range" id="crHl" min="0" max="50" step="5" value="0" />
+        </div>
+        <div class="row">
+          <label>Ton süresi <span class="val" id="crDurVal">150 ms</span></label>
+          <input type="range" id="crDur" min="80" max="300" step="10" value="150" />
+        </div>
+        <div class="row">
+          <label>Döngü hızı <span class="val" id="crRateVal">1.5 Hz</span></label>
+          <input type="range" id="crRate" min="8" max="30" step="1" value="15" />
+        </div>
+        <div class="readout" id="crFreqs">Hesaplanan tonlar: —</div>
+      </div>
+
+      <!-- MODE 4: NOTCHED SOUND -->
+      <div class="mode" id="mode-notch">
+        <p class="desc">Kaynaktan f<sub>T</sub> etrafındaki bandı <b>çentikler</b> (lateral inhibisyon).
+          TMNMT protokolü asıl olarak <b>müzik</b> üzerinde çalışır — kendi parçanı yükleyip dene.
+          En iyi ~8 kHz altı tinnitus'ta; fayda aylarda birikir.</p>
+        <div class="row">
+          <label>Kaynak</label>
+          <div class="seg" id="ntSource">
+            <button data-src="white" class="on">Beyaz gürültü</button>
+            <button data-src="pink">Pembe gürültü</button>
+            <button data-src="music">Kendi müziğin</button>
+          </div>
+          <input type="file" id="ntFile" accept="audio/*" style="margin-top:8px; display:none" />
+        </div>
+        <div class="row">
+          <label>Çentik genişliği <span class="val" id="ntWidthVal">1.0 oktav</span></label>
+          <input type="range" id="ntWidth" min="25" max="150" step="5" value="100" />
+        </div>
+        <div class="row">
+          <label>Çentik derinliği <span class="val" id="ntDepthVal">−40 dB</span></label>
+          <input type="range" id="ntDepth" min="12" max="60" step="2" value="40" />
+        </div>
+        <div class="readout" id="ntInfo">—</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>Nasıl çalıştırılır:</b> proje kökünde <code>npm run dev</code> → tarayıcıda
+    <code>http://localhost:5000/neuromod-lab.html</code>. Bu dosya <code>client/public/</code> altında
+    olduğu için Vite tarafından statik servis edilir; React uygulamasına ve route'lara hiç dokunmaz.<br />
+    Modlar üründe kullanılacak DSP'nin birebir aynısını (Web Audio API) kullanır, böylece burada duyduğun davranış üründe de geçerlidir.
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- State ----------
+  const S = {
+    ctx: null,
+    playing: false,
+    mode: 'decorr',
+    ft: 4000,
+    vol: 0.15,          // 0..1 UI, scaled to 0..0.5 gain
+    ear: 'both',
+    master: null,
+    panner: null,
+    analyser: null,
+    nodes: [],          // teardown list of {stop?, disconnect}
+    tickers: [],        // setInterval/timeout ids
+    musicBuffer: null,
+    // AM
+    amCarrier: 'tone', amRate: 10, amDepth: 1.0,
+    // decorr
+    dcBands: 14, dcAm: 9, dcFm: 0.25, dcFocus: 'around',
+    // cr
+    crN: 4, crSpace: 1.0, crHl: 0, crDur: 150, crRate: 1.5,
+    // notch
+    ntSource: 'white', ntWidth: 1.0, ntDepth: 40,
+    // RI timer
+    riStart: 0, riId: null,
+  };
+  const SAFE_MAX_GAIN = 0.5;
+
+  // ---------- Audio helpers ----------
+  const ensureCtx = async () => {
+    if (!S.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      S.ctx = new AC();
+    }
+    if (S.ctx.state === 'suspended') await S.ctx.resume();
+    return S.ctx;
+  };
+
+  const panFor = e => (e === 'left' ? -1 : e === 'right' ? 1 : 0);
+
+  const makeNoise = (ctx, type = 'white', seconds = 3) => {
+    const n = ctx.sampleRate * seconds;
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const out = buf.getChannelData(0);
+    if (type === 'pink') {
+      let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+      for (let i=0;i<n;i++){ const w=Math.random()*2-1;
+        b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759; b2=0.96900*b2+w*0.1538520;
+        b3=0.86650*b3+w*0.3104856; b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.0168980;
+        out[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.11; b6=w*0.115926; }
+    } else {
+      for (let i=0;i<n;i++) out[i]=Math.random()*2-1;
+    }
+    return buf;
+  };
+
+  // Equivalent Rectangular Bandwidth (Glasberg & Moore), Hz
+  const erb = (f, hlDb = 0) => 24.7 * (0.00437 * f + 1) * (1 + Math.min(hlDb, 50) / 50);
+
+  // Build ERB-spaced frequencies symmetric around center
+  const erbSpacedFreqs = (center, count, mult, hlDb) => {
+    const freqs = [];
+    // place symmetric: for count 4 -> offsets [-1.5,-0.5,0.5,1.5]
+    const half = (count - 1) / 2;
+    for (let k = 0; k < count; k++) {
+      const step = k - half;
+      // walk in ERB units from center
+      let f = center;
+      const dir = Math.sign(step);
+      const n = Math.abs(step);
+      for (let j = 0; j < Math.round(n / 0.5); j++) {
+        f = f + dir * 0.5 * mult * erb(f, hlDb);
+      }
+      // fractional remainder for .5 offsets
+      const frac = (n / 0.5) - Math.floor(n / 0.5);
+      if (frac > 0) f = f + dir * 0.5 * mult * erb(f, hlDb) * frac;
+      freqs.push(Math.max(50, Math.min(18000, Math.round(f))));
+    }
+    return freqs;
+  };
+
+  // ---------- Teardown ----------
+  const teardown = () => {
+    S.tickers.forEach(id => { clearTimeout(id); clearInterval(id); });
+    S.tickers = [];
+    S.nodes.forEach(nd => {
+      try { nd.stop && nd.stop(); } catch {}
+      try { nd.disconnect && nd.disconnect(); } catch {}
+    });
+    S.nodes = [];
+    S.master = S.panner = null;
+  };
+
+  const buildOutput = ctx => {
+    const master = ctx.createGain();
+    master.gain.value = Math.min(S.vol * SAFE_MAX_GAIN, SAFE_MAX_GAIN);
+    const panner = ctx.createStereoPanner();
+    panner.pan.value = panFor(S.ear);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    master.connect(panner);
+    panner.connect(analyser);
+    analyser.connect(ctx.destination);
+    S.master = master; S.panner = panner; S.analyser = analyser;
+    S.nodes.push(master, panner, analyser);
+    return master;
+  };
+
+  // ---------- MODE: De-correlation masker ----------
+  const startDecorr = ctx => {
+    const out = buildOutput(ctx);
+    const src = ctx.createBufferSource();
+    src.buffer = makeNoise(ctx, 'white', 3);
+    src.loop = true;
+    S.nodes.push(src);
+
+    const N = S.dcBands;
+    // band centers: around fT (0.5..2 octaves span) or away (below fT/4)
+    const centers = [];
+    for (let i = 0; i < N; i++) {
+      const t = N === 1 ? 0.5 : i / (N - 1);
+      if (S.dcFocus === 'around') {
+        // span ~ +/-1 octave around fT
+        centers.push(S.ft * Math.pow(2, (t - 0.5) * 2));
+      } else {
+        // placebo: pile bands well below fT (0.2..0.6 fT)
+        centers.push(S.ft * (0.15 + t * 0.45));
+      }
+    }
+
+    centers.forEach((fc, i) => {
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = fc;
+      bp.Q.value = Math.max(1, fc / erb(fc));
+      const g = ctx.createGain();
+      g.gain.value = 0.5 / Math.sqrt(N);
+      src.connect(bp); bp.connect(g); g.connect(out);
+      S.nodes.push(bp, g);
+
+      // independent AM LFO on gain
+      const amLfo = ctx.createOscillator();
+      amLfo.type = 'sine';
+      amLfo.frequency.value = 1 + Math.random() * (S.dcAm - 1);
+      const amDepth = ctx.createGain();
+      amDepth.gain.value = (0.5 / Math.sqrt(N)) * 0.9; // strong per-band AM
+      amLfo.connect(amDepth); amDepth.connect(g.gain);
+      amLfo.start(ctx.currentTime + Math.random() * 0.5); // random phase
+      S.nodes.push(amLfo, amDepth);
+
+      // independent slow FM LFO on band center
+      if (S.dcFm > 0) {
+        const fmLfo = ctx.createOscillator();
+        fmLfo.type = 'sine';
+        fmLfo.frequency.value = 0.1 + Math.random() * 0.6; // very slow
+        const fmDepth = ctx.createGain();
+        fmDepth.gain.value = fc * S.dcFm;
+        fmLfo.connect(fmDepth); fmDepth.connect(bp.frequency);
+        fmLfo.start(ctx.currentTime + Math.random() * 0.5);
+        S.nodes.push(fmLfo, fmDepth);
+      }
+    });
+
+    src.start();
+  };
+
+  // ---------- MODE: AM residual inhibition ----------
+  const startAM = ctx => {
+    const out = buildOutput(ctx);
+    let carrier;
+    if (S.amCarrier === 'noise') {
+      const src = ctx.createBufferSource();
+      src.buffer = makeNoise(ctx, 'white', 3); src.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = S.ft; bp.Q.value = 4;
+      src.connect(bp); carrier = bp; S.nodes.push(src, bp); src.start();
+    } else {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine'; osc.frequency.value = S.ft;
+      carrier = osc; S.nodes.push(osc); osc.start();
+    }
+    // AM: gain oscillates between (1-depth) and 1
+    const amGain = ctx.createGain();
+    const depth = S.amDepth;
+    amGain.gain.value = 1 - depth / 2;
+    const lfo = ctx.createOscillator();
+    lfo.type = 'sine'; lfo.frequency.value = S.amRate;
+    const lfoDepth = ctx.createGain();
+    lfoDepth.gain.value = depth / 2;
+    lfo.connect(lfoDepth); lfoDepth.connect(amGain.gain);
+    lfo.start();
+    carrier.connect(amGain); amGain.connect(out);
+    S.nodes.push(amGain, lfo, lfoDepth);
+  };
+
+  // ---------- MODE: ERB Coordinated Reset ----------
+  const startCR = ctx => {
+    const out = buildOutput(ctx);
+    const freqs = erbSpacedFreqs(S.ft, S.crN, S.crSpace, S.crHl);
+    document.getElementById('crFreqs').innerHTML =
+      'Hesaplanan tonlar: <b>' + freqs.join(' · ') + '</b> Hz';
+
+    const period = 1000 / S.crRate;   // ms per cycle
+    let cyc = 0;
+    const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+    let seq = shuffle(freqs), idx = 0;
+
+    const tick = () => {
+      if (!S.playing) return;
+      const inStimBlock = (cyc % 5) < 3;   // 3 on / 2 off
+      if (inStimBlock) {
+        const f = seq[idx];
+        const osc = ctx.createOscillator();
+        osc.type = 'sine'; osc.frequency.value = f;
+        const g = ctx.createGain();
+        const now = ctx.currentTime;
+        const dur = S.crDur / 1000;
+        g.gain.setValueAtTime(0, now);
+        g.gain.linearRampToValueAtTime(1, now + 0.01);
+        g.gain.setValueAtTime(1, now + dur - 0.01);
+        g.gain.linearRampToValueAtTime(0, now + dur);
+        osc.connect(g); g.connect(out);
+        osc.start(now); osc.stop(now + dur + 0.02);
+        idx++; if (idx >= seq.length) { seq = shuffle(freqs); idx = 0; }
+      }
+      cyc++;
+      S.tickers.push(setTimeout(tick, period));
+    };
+    tick();
+  };
+
+  // ---------- MODE: Notched sound ----------
+  const startNotch = ctx => {
+    const out = buildOutput(ctx);
+    let src;
+    if (S.ntSource === 'music') {
+      if (!S.musicBuffer) { setReadout('ntInfo', 'Önce bir müzik dosyası yükle.'); return; }
+      src = ctx.createBufferSource(); src.buffer = S.musicBuffer; src.loop = true;
+    } else {
+      src = ctx.createBufferSource();
+      src.buffer = makeNoise(ctx, S.ntSource, 3); src.loop = true;
+    }
+    const notch = ctx.createBiquadFilter();
+    notch.type = 'notch';
+    notch.frequency.value = S.ft;
+    // width in octaves -> Q
+    const w = S.ntWidth;
+    notch.Q.value = 1 / (Math.pow(2, w/2) - Math.pow(2, -w/2));
+    // extra depth via cascaded notch(es)
+    const stages = Math.max(1, Math.round(S.ntDepth / 20));
+    let node = src;
+    const chain = [];
+    for (let i = 0; i < stages; i++) {
+      const nf = ctx.createBiquadFilter();
+      nf.type = 'notch'; nf.frequency.value = S.ft; nf.Q.value = notch.Q.value;
+      node.connect(nf); node = nf; chain.push(nf);
+    }
+    node.connect(out);
+    S.nodes.push(src, ...chain);
+    src.start();
+    const lo = Math.round(S.ft / Math.pow(2, w/2));
+    const hi = Math.round(S.ft * Math.pow(2, w/2));
+    setReadout('ntInfo',
+      `Çentik: ${lo}–${hi} Hz (merkez ${S.ft} Hz, ${w.toFixed(2)} oktav) · ${stages} kademe ≈ −${stages*20} dB`);
+  };
+
+  // ---------- Transport ----------
+  const start = async () => {
+    const ctx = await ensureCtx();
+    teardown();
+    S.playing = true;
+    ({ decorr: startDecorr, am: startAM, cr: startCR, notch: startNotch }[S.mode])(ctx);
+    drawScope();
+  };
+  const stop = () => {
+    S.playing = false;
+    // if AM burst was running and RI box visible, start RI timer
+    teardown();
+  };
+  const setPlaying = on => {
+    const btn = document.getElementById('play');
+    btn.classList.toggle('playing', on);
+    btn.textContent = on ? '■ Durdur' : '▶ Çal';
+  };
+
+  // ---------- Scope ----------
+  const scope = document.getElementById('scope');
+  const sctx = scope.getContext('2d');
+  let rafId = null;
+  const drawScope = () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    const buf = new Uint8Array(2048);
+    const loop = () => {
+      if (!S.playing || !S.analyser) { sctx.clearRect(0,0,scope.width,scope.height); return; }
+      S.analyser.getByteTimeDomainData(buf);
+      sctx.clearRect(0,0,scope.width,scope.height);
+      sctx.lineWidth = 1.5; sctx.strokeStyle = '#f5b942'; sctx.beginPath();
+      const step = scope.width / buf.length;
+      for (let i=0;i<buf.length;i++){ const y=(buf[i]/255)*scope.height; const x=i*step;
+        i?sctx.lineTo(x,y):sctx.moveTo(x,y); }
+      sctx.stroke();
+      rafId = requestAnimationFrame(loop);
+    };
+    loop();
+  };
+
+  // ---------- UI wiring ----------
+  const $ = id => document.getElementById(id);
+  const setReadout = (id, txt) => { const el=$(id); if(el) el.textContent = txt; };
+
+  // global
+  const syncFt = v => { S.ft = +v; $('ft').value=v; $('ftNum').value=v; $('ftVal').textContent=v+' Hz';
+    if (S.playing && (S.mode==='cr'||S.mode==='notch'||S.mode==='am'||S.mode==='decorr')) restart(); };
+  $('ft').addEventListener('input', e => syncFt(e.target.value));
+  $('ftNum').addEventListener('change', e => syncFt(e.target.value));
+  $('vol').addEventListener('input', e => { S.vol=+e.target.value/100; $('volVal').textContent=e.target.value+'%';
+    if (S.master) S.master.gain.value = Math.min(S.vol*SAFE_MAX_GAIN, SAFE_MAX_GAIN); });
+  $('ear').addEventListener('click', e => { const b=e.target.closest('button'); if(!b)return;
+    [...$('ear').children].forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    S.ear=b.dataset.ear; if(S.panner) S.panner.pan.value=panFor(S.ear); });
+
+  const restart = () => { if (S.playing) start(); };
+
+  // play/panic
+  $('play').addEventListener('click', async () => {
+    if (S.playing) { stop(); setPlaying(false); }
+    else { await start(); setPlaying(true); }
+  });
+  $('panic').addEventListener('click', () => { stop(); setPlaying(false); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape'){ stop(); setPlaying(false); }});
+
+  // tabs
+  $('tabs').addEventListener('click', e => {
+    const b=e.target.closest('button'); if(!b)return;
+    S.mode=b.dataset.mode;
+    [...$('tabs').children].forEach(x=>x.classList.toggle('on', x===b));
+    document.querySelectorAll('.mode').forEach(m=>m.classList.toggle('on', m.id==='mode-'+S.mode));
+    restart();
+  });
+
+  // decorr
+  $('dcBands').addEventListener('input', e=>{S.dcBands=+e.target.value;$('dcBandsVal').textContent=e.target.value;restart();});
+  $('dcAm').addEventListener('input', e=>{S.dcAm=+e.target.value;$('dcAmVal').textContent='2–'+e.target.value;restart();});
+  $('dcFm').addEventListener('input', e=>{S.dcFm=+e.target.value/100;$('dcFmVal').textContent='%'+e.target.value;restart();});
+  $('dcFocus').addEventListener('click', e=>{const b=e.target.closest('button');if(!b)return;
+    [...$('dcFocus').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');S.dcFocus=b.dataset.focus;restart();});
+
+  // am
+  $('amCarrier').addEventListener('click', e=>{const b=e.target.closest('button');if(!b)return;
+    [...$('amCarrier').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');S.amCarrier=b.dataset.carrier;restart();});
+  $('amRate').addEventListener('click', e=>{const b=e.target.closest('button');if(!b)return;
+    [...$('amRate').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const c=$('amRateCustom'); if(b.dataset.rate==='custom'){c.style.display='block';S.amRate=+c.value;}
+    else {c.style.display='none';S.amRate=+b.dataset.rate;} restart();});
+  $('amRateCustom').addEventListener('input', e=>{S.amRate=+e.target.value;restart();});
+  $('amDepth').addEventListener('input', e=>{S.amDepth=+e.target.value/100;$('amDepthVal').textContent='%'+e.target.value;restart();});
+  $('amBurst').addEventListener('click', async () => {
+    await start(); setPlaying(true);
+    setReadout('amBurst', '● Seans çalıyor…');
+    const endId = setTimeout(() => { stop(); setPlaying(false); startRITimer(); setReadout('amBurst','⏱ 3 dakikalık seans başlat'); }, 180000);
+    S.tickers.push(endId);
+    $('riBox').style.display='none';
+  });
+  const startRITimer = () => {
+    $('riBox').style.display='block';
+    S.riStart = performance.now();
+    $('riTimer').textContent = '0.0 sn';
+    if (S.riId) clearInterval(S.riId);
+    S.riId = setInterval(() => {
+      const s = (performance.now()-S.riStart)/1000;
+      $('riTimer').textContent = s.toFixed(1)+' sn';
+    }, 100);
+  };
+  $('riGone').addEventListener('click', () => {
+    if (S.riId) { clearInterval(S.riId); S.riId=null; }
+    const s = (performance.now()-S.riStart)/1000;
+    setReadout('riTimer', 'Residual inhibition: '+s.toFixed(1)+' sn');
+  });
+
+  // cr
+  const crUpd = () => {
+    const freqs = erbSpacedFreqs(S.ft, S.crN, S.crSpace, S.crHl);
+    setReadout('crFreqs', 'Hesaplanan tonlar: '+freqs.join(' · ')+' Hz');
+  };
+  $('crN').addEventListener('input', e=>{S.crN=+e.target.value;$('crNVal').textContent=e.target.value;crUpd();restart();});
+  $('crSpace').addEventListener('input', e=>{S.crSpace=+e.target.value/10;$('crSpaceVal').textContent=S.crSpace.toFixed(1)+'×';crUpd();restart();});
+  $('crHl').addEventListener('input', e=>{S.crHl=+e.target.value;$('crHlVal').textContent=e.target.value+' dB';crUpd();restart();});
+  $('crDur').addEventListener('input', e=>{S.crDur=+e.target.value;$('crDurVal').textContent=e.target.value+' ms';restart();});
+  $('crRate').addEventListener('input', e=>{S.crRate=+e.target.value/10;$('crRateVal').textContent=S.crRate.toFixed(1)+' Hz';restart();});
+
+  // notch
+  $('ntSource').addEventListener('click', e=>{const b=e.target.closest('button');if(!b)return;
+    [...$('ntSource').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');S.ntSource=b.dataset.src;
+    $('ntFile').style.display = b.dataset.src==='music' ? 'block':'none'; restart();});
+  $('ntFile').addEventListener('change', async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    const ctx=await ensureCtx(); const ab=await f.arrayBuffer();
+    S.musicBuffer = await ctx.decodeAudioData(ab);
+    setReadout('ntInfo', 'Yüklendi: '+f.name+' — çal'); restart();
+  });
+  $('ntWidth').addEventListener('input', e=>{S.ntWidth=+e.target.value/100;$('ntWidthVal').textContent=S.ntWidth.toFixed(2)+' oktav';restart();});
+  $('ntDepth').addEventListener('input', e=>{S.ntDepth=+e.target.value;$('ntDepthVal').textContent='−'+e.target.value+' dB';restart();});
+
+  // preload fT from HearWell if the user saved one
+  try {
+    const saved = localStorage.getItem('tinnitus-frequency') || localStorage.getItem('hearwell-tinnitus-frequency');
+    if (saved && !isNaN(+saved)) syncFt(+saved);
+  } catch {}
+  crUpd();
+})();
+</script>

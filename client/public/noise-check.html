@@ -1,0 +1,223 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Gürültü Kaynağı Kontrolü</title>
+<style>
+  :root {
+    --bg: #fdfaf3; --surface: #fffdf8; --ink: #2b2318; --ink-soft: #5f5446;
+    --ink-faint: #75695a; --line: #ebe2d1; --line-strong: #ddd0b8;
+    --accent: #93671b; --accent-fill: #f3c56b; --accent-soft: #fbf1dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16130e; --surface:#1d1913; --ink:#f0e9dc; --ink-soft:#b3a795;
+            --ink-faint:#8a7f6e; --line:#2e2820; --line-strong:#40382c;
+            --accent:#e5b45c; --accent-fill:#e5b45c; --accent-soft:#2a2318; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 36px 20px 80px; }
+  h1 { font-size: 24px; margin: 0 0 8px; letter-spacing: -.02em; }
+  .lede { color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; margin: 0 0 26px; }
+  .card { background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px; margin-bottom: 14px; }
+  .eyebrow { font-size: 11px; letter-spacing:.14em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600; margin-bottom: 8px; }
+  label { display:block; font-size:13px; color:var(--ink-soft); margin-bottom:8px; }
+  label .val { float: right; color: var(--ink); font-weight: 600; }
+  input[type=range] { width:100%; accent-color: var(--accent); }
+  button { width:100%; font-family: inherit; font-size:15px; font-weight:600;
+    padding:16px; border-radius:11px; cursor:pointer; margin-top:10px;
+    background: var(--surface); border:1px solid var(--line-strong); color: var(--ink); }
+  button:hover { border-color: var(--accent); background: var(--accent-soft); }
+  button.playing { background: var(--accent-fill); color:#2b2318; border-color: var(--accent-fill); }
+  button.ear { flex:1; font-size:13.5px; font-weight:500; padding:10px; }
+  button.ear.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight:600; }
+  .hint { font-size:12.5px; color: var(--ink-faint); line-height:1.55; margin-top:8px; }
+  .q { font-size:14px; line-height:1.6; }
+  .q b { color: var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px; }
+  td { padding:9px 0; border-bottom:1px solid var(--line); vertical-align: top; }
+  td:first-child { color: var(--ink-faint); width: 40%; }
+</style>
+
+<div class="wrap">
+  <h1>Gürültü kaynağı kontrolü</h1>
+  <p class="lede">
+    Duyduğun cızırtının nereden geldiğini ayırmak için. Üç durumu tek tek dinle,
+    her birinde <b>cızırtı var mı yok mu</b> not et. Ses seviyesini test sırasında
+    değiştirme.
+  </p>
+
+  <div class="card">
+    <label>Çıkış seviyesi <span class="val" id="lvlVal">0.70</span></label>
+    <input type="range" id="lvl" min="10" max="70" step="1" value="70" />
+    <div class="hint">
+      0.70, eşik testinin çıkabildiği en yüksek seviye. Cızırtıyı orada duyuyorsan
+      önce burada bırak.
+    </div>
+
+    <!-- Gerçek test sesi tek kulağa yönlendiriyor. Bu araç iki kulaktan
+         çalarsa karşılaştırma elmayla armut olur. -->
+    <label style="margin-top:18px">Kulak</label>
+    <div style="display:flex;gap:8px">
+      <button data-ear="right" class="ear" style="margin-top:0">Sağ</button>
+      <button data-ear="left" class="ear" style="margin-top:0">Sol</button>
+      <button data-ear="both" class="ear on" style="margin-top:0">İki</button>
+    </div>
+    <div class="hint">
+      Gerçek testte hangi kulağı kullanıyorsan onu seç. Yönlendirme kendi başına
+      fark yaratabiliyor.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">A · motor açık, hiç ses yok</div>
+    <button id="a">5 saniye sessizlik çal</button>
+    <div class="hint">
+      Ses motoru açık ama hiçbir şey göndermiyoruz. Burada cızırtı varsa kaynak
+      bizim sinyalimiz değil, ses donanımının kendisi.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">B · duyduğun frekans, aynı seviye</div>
+    <button id="b">4000 Hz çal</button>
+    <div class="hint">
+      Bunu net duyman lazım. Tonun yanında ayrıca cızırtı da varsa, sorun yüksek
+      seviyede oluşan bozulma.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">C · duymadığın frekans, aynı seviye</div>
+    <button id="c">9900 Hz çal</button>
+    <div class="hint">
+      Tonu duymaman bekleniyor. Buna rağmen cızırtı geliyorsa, ya donanım gürültüsü
+      (A'da da vardır) ya da bu tonun yarattığı bozulma (A'da yoktur).
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">D · istediğin frekans</div>
+    <label>Frekans <span class="val" id="freeVal">8121 Hz</span></label>
+    <input type="number" id="freeFreq" min="100" max="16000" step="1" value="8121"
+      style="width:100%;background:transparent;border:none;border-bottom:2px solid var(--line-strong);
+             color:var(--ink);font-size:22px;font-weight:700;padding:4px 0 8px" />
+    <button id="d">Bu frekansı çal</button>
+    <div class="hint">
+      Cızırtıyı testte hangi tonda duyduysan onu buraya yaz. Testteki tonların
+      hepsi burada denenebilir.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Sonucu nasıl okuyacağız</div>
+    <table>
+      <tr><td>A'da var</td><td>Ses donanımının zemin gürültüsü. Yazılımla kaldırılamaz, ama ölçümü de bozmuyor.</td></tr>
+      <tr><td>A'da yok, C'de var</td><td>Duymadığın ton bozulma üretiyor. Bu ciddi: yüksek frekans eşiklerin sahte çıkmış olabilir.</td></tr>
+      <tr><td>B'de de var</td><td>Genel yüksek seviye bozulması. Tavanı düşürmemiz gerekir.</td></tr>
+      <tr><td>Hiçbirinde yok</td><td>Cızırtı sadece testin kendi ritminde çıkıyor demektir, oraya bakarız.</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  let ctx = null, nodes = [], current = null, ear = 'both';
+  const $ = id => document.getElementById(id);
+  const lvl = () => +$('lvl').value / 100;
+  const panFor = e => (e === 'left' ? -1 : e === 'right' ? 1 : 0);
+
+  const stop = () => {
+    nodes.forEach(n => { try { n.onended = null; n.stop(); } catch {} try { n.disconnect(); } catch {} });
+    nodes = [];
+    ['a', 'b', 'c'].forEach(id => $(id).classList.remove('playing'));
+    current = null;
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') stop(); });
+
+  const ensure = async () => {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') {
+      await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 1500))]);
+    }
+    return ctx;
+  };
+
+  // Eşik testiyle aynı yumuşak kapı, aynı süre yapısı
+  const gated = (c, freq, start, dur, peak) => {
+    const pts = 64, gate = Math.min(0.025, dur / 3);
+    const curve = rising => {
+      const a = new Float32Array(pts);
+      for (let i = 0; i < pts; i++) {
+        const w = 0.5 * (1 - Math.cos(Math.PI * i / (pts - 1)));
+        a[i] = peak * (rising ? w : 1 - w);
+      }
+      return a;
+    };
+    const osc = c.createOscillator();
+    osc.type = 'sine'; osc.frequency.value = freq;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0, start);
+    g.gain.setValueCurveAtTime(curve(true), start, gate);
+    g.gain.setValueCurveAtTime(curve(false), start + dur - gate, gate);
+    // Gerçek testteki zincirin aynısı: kazanç -> yönlendirici -> çıkış
+    const p = c.createStereoPanner();
+    p.pan.value = panFor(ear);
+    osc.connect(g); g.connect(p); p.connect(c.destination);
+    osc.start(start); osc.stop(start + dur + 0.02);
+    nodes.push(osc);
+    osc.onended = () => { osc.disconnect(); g.disconnect(); p.disconnect(); };
+  };
+
+  const run = async (id, freq) => {
+    if (current === id) return stop();
+    stop();
+    const c = await ensure();
+    current = id;
+    $(id).classList.add('playing');
+
+    if (freq === null) {
+      // Motor açık, hiçbir düğüm yok: sadece donanım açık kalıyor
+      setTimeout(() => { if (current === id) stop(); }, 5000);
+      return;
+    }
+    // Testteki ritmin aynısı: 200 ms ton, 100 ms boşluk, 5 saniye boyunca
+    const t0 = c.currentTime + 0.08;
+    for (let i = 0; i < 16; i++) gated(c, freq, t0 + i * 0.3, 0.2, lvl());
+    setTimeout(() => { if (current === id) stop(); }, 5200);
+  };
+
+  $('lvl').addEventListener('input', e => {
+    $('lvlVal').textContent = (+e.target.value / 100).toFixed(2);
+  });
+  document.querySelectorAll('button.ear').forEach(b => {
+    b.addEventListener('click', () => {
+      stop();
+      document.querySelectorAll('button.ear').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      ear = b.dataset.ear;
+    });
+  });
+
+  // ?ear=right gibi bir adresle acilirsa kulak hazir secili gelsin
+  const urlEar = new URLSearchParams(location.search).get('ear');
+  if (['right', 'left', 'both'].includes(urlEar)) {
+    const btn = document.querySelector('button.ear[data-ear="' + urlEar + '"]');
+    if (btn) btn.click();
+  }
+
+  $('a').addEventListener('click', () => run('a', null));
+  $('b').addEventListener('click', () => run('b', 4000));
+  $('c').addEventListener('click', () => run('c', 9900));
+  $('freeFreq').addEventListener('input', e => {
+    $('freeVal').textContent = e.target.value + ' Hz';
+  });
+  $('d').addEventListener('click', () => {
+    const f = +$('freeFreq').value;
+    if (f >= 100 && f <= 16000) run('d', f);
+  });
+})();
+</script>
