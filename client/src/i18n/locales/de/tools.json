@@ -18,5 +18,13 @@
   "earSelection": "Ohr-Auswahl",
   "left": "Links",
   "right": "Rechts",
-  "both": "Beide"
+  "both": "Beide",
+  "waveforms": {
+    "sine": "Sinus",
+    "square": "Rechteck",
+    "triangle": "Dreieck",
+    "sawtooth": "Sägezahn",
+    "filtered": "Gefiltert",
+    "noise": "Rauschen"
+  }
 }

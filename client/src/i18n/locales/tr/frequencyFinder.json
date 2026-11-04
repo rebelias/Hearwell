@@ -1,6 +1,6 @@
 {
-  "title": "Tinnitus Frekans Bulucu",
-  "description": "Kaydırıcıyı ayarlayarak tinnitus'unuza uyan frekansı bulun",
+  "title": "Frekans Bulucu",
+  "description": "Çınlamanın perdesini kulakla bul.",
   "instructions": "Talimatlar",
   "instructionsText": "OYUNAT'a tıklayın ve tinnitus'unuza uyan tonu bulana kadar frekans kaydırıcısını ayarlayın. Ardından tinnitus'unuzun nasıl ses çıkardığına en yakın dalga formu kalitesini seçin.",
   "frequencyControl": "Frekans Kontrolü",
@@ -22,5 +22,13 @@
   "waveform": "Dalga Formu",
   "aboutTool": "Bu Araç Hakkında",
   "aboutToolText1": "Bu frekans bulucu, tinnitus'unuzun belirli perdesini belirlemenize yardımcı olur. Çoğu insan tinnitus'u 3,000-8,000 Hz aralığında yaşar, ancak bu önemli ölçüde değişebilir.",
-  "aboutToolText2": "Frekansınızı belirledikten sonra, bu bilgiyi Çentikli Gürültü Üreticisi gibi diğer tedavi araçlarımızla kullanabilir veya sağlık hizmeti sağlayıcınızla görüşebilirsiniz."
+  "aboutToolText2": "Frekansınızı belirledikten sonra, bu bilgiyi Çentikli Gürültü Üreticisi gibi diğer tedavi araçlarımızla kullanabilir veya sağlık hizmeti sağlayıcınızla görüşebilirsiniz.",
+  "howTo": "Çal'a bas, kaydırıcıyı ses çınlamana benzeyene kadar oynat. İnce ayar düğmeleriyle bitir, sonra kaydet.",
+  "volume": "Ses",
+  "fineTune": "İnce ayar",
+  "savePitch": "Perdem olarak kaydet",
+  "savedPitch": "Kaydedildi. Ton Maskesi bu perdeyi kullanacak.",
+  "openMasker": "Ton Maskesi'ni aç",
+  "bandPitch": "Perde",
+  "guided": "Kulakla bulmak zor mu? İkişer sesi karşılaştıran rehberli testi dene."
 }

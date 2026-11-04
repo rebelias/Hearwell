@@ -1,13 +1,13 @@
 {
-  "title": "Generador de Ruido con Muesca",
-  "description": "Ruido terapéutico con tu frecuencia de tinnitus eliminada",
+  "title": "Ruido con Muesca",
+  "description": "Ruido con una banda alrededor del tono de tu tinnitus eliminada. Para escuchar mucho tiempo a bajo volumen.",
   "howItWorks": "Cómo Funciona el Ruido con Muesca",
   "howItWorksText": "La terapia de ruido con muesca reproduce ruido blanco con tu frecuencia de tinnitus \"con muesca\" (eliminada). La teoría sugiere que esto puede ayudar a reducir la percepción del tinnitus con el tiempo al reentrenar tu cerebro. Establece la frecuencia de muesca para que coincida con tu frecuencia de tinnitus.",
   "notchSettings": "Configuración de Muesca",
   "notchSettingsDesc": "Configura la muesca de frecuencia y el tipo de ruido",
-  "notchFrequency": "Frecuencia de Muesca (Tu Tinnitus)",
+  "notchFrequency": "Centro de la muesca",
   "notchFrequencyTooltip": "Establece esto para que coincida con el tono de tu tinnitus. El generador de ruido eliminará este rango de frecuencias, potencialmente ayudando a tu cerebro a \"olvidar\" el tinnitus con el tiempo.",
-  "notchWidth": "Ancho de Muesca",
+  "notchWidth": "Ancho de la muesca",
   "notchWidthTooltip": "Qué tan amplio es el rango de frecuencias a eliminar alrededor de tu frecuencia de tinnitus. Más amplio = más frecuencias eliminadas, más estrecho = objetivo más preciso.",
   "frequenciesRemoved": "Las frecuencias de {{min}}Hz a {{max}}Hz serán eliminadas",
   "baseNoiseType": "Tipo de Ruido Base",
@@ -29,5 +29,13 @@
   "usageTip1": "Usa en un ambiente tranquilo para máxima efectividad",
   "usageTip2": "Comienza con sesiones más cortas (15-30 minutos) y aumenta gradualmente",
   "usageTip3": "La consistencia es clave: las sesiones diarias funcionan mejor que el uso ocasional",
-  "usageTip4": "Rastrea tu progreso durante varias semanas"
+  "usageTip4": "Rastrea tu progreso durante varias semanas",
+  "howTo": "La muesca se sitúa en tu tono guardado. Pulsa reproducir y mantén un volumen bajo para escuchar durante mucho tiempo.",
+  "volume": "Volumen",
+  "color": "Color del ruido",
+  "eqLabel": "Ecualizador",
+  "noPitch": "Aún no hay tono guardado. Encuéntralo con el {{finder}} o escríbelo aquí.",
+  "bandNotch": "Muesca",
+  "noiseWord": "ruido",
+  "octave": "oct"
 }

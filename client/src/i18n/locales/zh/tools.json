@@ -18,5 +18,13 @@
   "earSelection": "耳朵选择",
   "left": "左",
   "right": "右",
-  "both": "两者"
+  "both": "两者",
+  "waveforms": {
+    "sine": "正弦",
+    "square": "方波",
+    "triangle": "三角波",
+    "sawtooth": "锯齿波",
+    "filtered": "滤波",
+    "noise": "噪音"
+  }
 }

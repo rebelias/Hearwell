@@ -7,22 +7,39 @@
   "disclaimerText": "Un test auditif en ligne effectué dans un environnement non contrôlé ne peut pas remplacer les tests calibrés effectués dans une cabine insonorisée avec un audiologiste professionnel. Ces informations ne doivent pas être considérées comme des conseils médicaux. Si vous avez un problème médical, veuillez contacter votre médecin local pour un diagnostic et un traitement.",
   "frequencyFinder": {
     "title": "Détecteur de Fréquence",
-    "description": "Trouvez la fréquence de vos acouphènes à l'aide d'un curseur interactif avec plusieurs options de forme d'onde"
+    "description": "Trouvez la tonalité de votre acouphène. Les autres outils utilisent ce chiffre."
   },
   "audiometer": {
     "title": "Audiomètre en Ligne",
-    "description": "Test auditif complet avec graphique d'audiogramme interactif pour évaluations professionnelles"
+    "description": "Mesurez à quel niveau vous entendez chaque fréquence. Téléchargez le résultat sous forme de fichier."
   },
   "tonalMasker": {
     "title": "Masqueur Tonal d'Acouphènes",
-    "description": "Outil de neuromodulation acoustique utilisant la modulation d'amplitude et de fréquence pour la thérapie des acouphènes"
+    "description": "Jouez un son autour de la tonalité de votre acouphène. Quatre façons de le jouer."
   },
   "noiseGenerator": {
     "title": "Générateur de Bruit",
-    "description": "Créez un bruit blanc personnalisé avec égaliseur 8 bandes et sons d'ambiance"
+    "description": "Bruit blanc, rose et brun, et sons de la nature. Réglez vous-même les aigus et les graves."
   },
   "notchedNoise": {
     "title": "Bruit Entaillé",
-    "description": "Génère un bruit blanc thérapeutique entaillé pour le traitement des acouphènes"
-  }
+    "description": "Un bruit dont la tonalité de votre acouphène est retirée. Pour une écoute longue et discrète en fond."
+  },
+  "tagline": "Des outils sonores contre l'acouphène, qui fonctionnent dans votre navigateur.",
+  "steps": {
+    "find": "Trouver la tonalité",
+    "measure": "Mesurer l'audition",
+    "play": "Jouer le son de thérapie",
+    "rest": "Se reposer avec du bruit"
+  },
+  "ctaFind": "Trouver la tonalité",
+  "ctaTools": "Tous les outils",
+  "openSource": "Open source",
+  "free": "Gratuit",
+  "noAccount": "Sans compte",
+  "dataStays": "Les données restent sur l'appareil",
+  "toolsLabel": "Outils",
+  "open": "Ouvrir",
+  "startHint": "Vous ne connaissez pas votre tonalité ? Commencez par 01.",
+  "startHere": "Commencez ici"
 }

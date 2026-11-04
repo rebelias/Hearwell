@@ -1,8 +1,8 @@
 {
-  "title": "Audiomètre en Ligne",
-  "description": "Test auditif professionnel avec audiogramme interactif et interprétation",
+  "title": "Audiomètre",
+  "description": "Mesurez à quel niveau vous entendez chaque fréquence. Un son et une question à la fois.",
   "instructions": "Instructions",
-  "instructionsText": "Cliquez sur le bouton ▶ d'une cellule pour jouer un ton. Après l'avoir entendu, marquez-le comme ✓ (entendu) ou ✗ (non entendu). Travaillez des volumes les plus silencieux aux plus forts pour trouver votre seuil auditif.",
+  "instructionsText": "Cliquez sur le bouton ▶ d'une cellule pour jouer un ton. Après l'avoir entendu, marquez-le comme (entendu) ou (non entendu). Travaillez des volumes les plus silencieux aux plus forts pour trouver votre seuil auditif.",
   "testingBoard": "Grille de Test Auditif",
   "hearingLevel": "Niveau Auditif (dB)",
   "playSound": "Jouer le son",
@@ -26,7 +26,7 @@
   "pure": "Ton Pur",
   "warble": "Ton Modulé",
   "noResultsYet": "Aucun résultat pour le moment",
-  "startTestingInstructions": "Commencez le test en cliquant sur le bouton ▶ Lecture sur les cellules. Lorsque vous entendez un son, cliquez sur le bouton ✓ Entendu pour le marquer. Votre seuil d'audition apparaîtra ici automatiquement.",
+  "startTestingInstructions": "Commencez le test en cliquant sur le bouton ▶ Lecture sur les cellules. Lorsque vous entendez un son, cliquez sur le bouton Entendu pour le marquer. Votre seuil d'audition apparaîtra ici automatiquement.",
   "threshold": "Seuil",
   "hearingThreshold": "Seuil d'Audition",
   "frequencyHz": "Fréquence (Hz)",
@@ -39,8 +39,8 @@
   "calibrate": "Calibrer",
   "testResultsDesc": "Complétez le test auditif ci-dessus pour voir vos résultats",
   "howToUse": "Comment Utiliser",
-  "testingBoardDesc": "Utilisez les boutons Lecture (▶), Entendu (✓) et Non Entendu (✗)",
-  "startTestingPrompt": "Commencez le test en cliquant sur le bouton ▶ dans les cellules ci-dessus. Marquez les cellules comme ✓ (entendu) ou ✗ (non entendu) après chaque son.",
+  "testingBoardDesc": "Utilisez les boutons Lecture (▶), Entendu () et Non Entendu ()",
+  "startTestingPrompt": "Commencez le test en cliquant sur le bouton ▶ dans les cellules ci-dessus. Marquez les cellules comme (entendu) ou (non entendu) après chaque son.",
   "interp": {
     "title": "Interprétation de l'Audiogramme",
     "completeTest": "Complétez votre test auditif pour voir une interprétation et des conseils personnalisés.",
@@ -66,5 +66,19 @@
     "variableProfile": "Variation significative entre les fréquences - une évaluation audiologique complète est recommandée",
     "important": "Important",
     "disclaimer": "Cet outil en ligne est uniquement destiné au dépistage et ne peut pas remplacer les tests audiologiques professionnels. Les résultats peuvent être affectés par le bruit de fond, la qualité des écouteurs et l'étalonnage. Pour un diagnostic médical ou une adaptation d'aides auditives, veuillez consulter un audiologiste agréé."
-  }
+  },
+  "guidePrompt": "Jouez le son, puis dites si vous l'avez entendu.",
+  "heard": "Entendu",
+  "notHeard": "Pas entendu",
+  "replay": "Rejouer",
+  "levelLabel": "Niveau",
+  "frequencyLabel": "Fréquence",
+  "progressLabel": "Progression",
+  "stepHint": "Si vous l'avez entendu, le son suivant est plus faible. Sinon, plus fort.",
+  "doneFreq": "Cette fréquence est terminée : seuil {{level}} dB.",
+  "allDone": "Les huit fréquences sont terminées. Les résultats sont plus bas.",
+  "overview": "Tous les essais",
+  "playFirst": "Jouez d'abord le son",
+  "question": "Avez-vous entendu un son ?",
+  "calibration": "Étalonnage"
 }

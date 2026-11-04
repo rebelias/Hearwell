@@ -1,6 +1,6 @@
 {
   "title": "Noise Generator",
-  "description": "Create custom colored noise with 8-band equalizer",
+  "description": "Colored noise for background listening. Shape the lows and highs yourself.",
   "howToUse": "How to Use",
   "howToUseText": "Click PLAY and adjust the equalizer sliders to create a pleasing noise. Use presets for standard colored noise types like white, pink, brown, violet, blue, or grey noise.",
   "equalizerSettings": "Equalizer Settings",
@@ -22,5 +22,11 @@
   "downloadFailedDesc": "Unable to export audio. Please try again.",
   "aboutColoredNoise": "About Colored Noise",
   "aboutColoredNoiseText1": "Different colored noises emphasize different frequency ranges. White noise has equal energy across all frequencies, while pink noise emphasizes lower frequencies for a softer sound.",
-  "aboutColoredNoiseText2": "Experiment with the equalizer to find the most pleasing and effective masking sound for your tinnitus."
+  "aboutColoredNoiseText2": "Experiment with the equalizer to find the most pleasing and effective masking sound for your tinnitus.",
+  "howTo": "Press play and pick a color. Drag the columns above up or down to shape the lows and highs.",
+  "volume": "Volume",
+  "color": "Color",
+  "eqLabel": "Equalizer",
+  "custom": "Custom",
+  "noiseWord": "noise"
 }

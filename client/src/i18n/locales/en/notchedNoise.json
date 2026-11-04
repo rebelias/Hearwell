@@ -1,14 +1,14 @@
 {
-  "title": "Notched Noise Generator",
-  "description": "Therapeutic noise with frequency notches in each band",
+  "title": "Notched Noise",
+  "description": "Noise with a band around your tinnitus pitch removed. For long, quiet listening.",
   "howItWorks": "How Notched Noise Works",
   "howItWorksText": "Notched noise introduces a strong frequency dip (notch) in the middle of each frequency band. Use Peak Noise tool first to match your tinnitus frequency, then replicate those slider settings here.",
   "equalizerTitle": "10-Band Notched Noise Equalizer",
   "notchSettings": "Notch Settings",
   "notchSettingsDesc": "Configure the frequency notch and noise type",
-  "notchFrequency": "Notch Frequency (Your Tinnitus)",
+  "notchFrequency": "Notch center",
   "notchFrequencyTooltip": "Set this to match the pitch of your tinnitus ringing. The noise generator will remove this frequency range, potentially helping your brain \"forget\" the tinnitus over time.",
-  "notchWidth": "Notch Width",
+  "notchWidth": "Notch width",
   "notchWidthTooltip": "How wide of a frequency range to remove around your tinnitus frequency. Wider = more frequencies removed, narrower = more precise targeting.",
   "frequenciesRemoved": "Frequencies from {{min}}Hz to {{max}}Hz will be removed",
   "baseNoiseType": "Base Noise Type",
@@ -63,5 +63,13 @@
   "usageTip1": "Use in a quiet environment for maximum effectiveness",
   "usageTip2": "Start with shorter sessions (15-30 minutes) and gradually increase",
   "usageTip3": "Consistency is key - daily sessions work better than occasional use",
-  "usageTip4": "Track your progress over several weeks"
+  "usageTip4": "Track your progress over several weeks",
+  "howTo": "The notch sits on your saved pitch. Press play and keep the volume low enough to listen for a long time.",
+  "volume": "Volume",
+  "color": "Noise color",
+  "eqLabel": "Equalizer",
+  "noPitch": "No pitch saved yet. Find it in {{finder}} or type it here.",
+  "bandNotch": "Notch",
+  "noiseWord": "noise",
+  "octave": "oct"
 }

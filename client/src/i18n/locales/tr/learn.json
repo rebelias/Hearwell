@@ -91,5 +91,11 @@
   "glossaryNihl": "NIHL: Gürültü kaynaklı işitme kaybı",
   "glossaryPulsatile": "Nabızlı tinnitus: Kalp atışıyla senkronize tinnitus",
   "glossarySsnhl": "SSNHL: Ani sensörinöral işitme kaybı (iç kulak)",
-  "disclaimer": "Sorumluluk Reddi: Bu rehber eğitim içindir, kişisel tıbbi tavsiye değildir. Uyarı işareti semptomlarınız veya kötüleşen sorunlarınız varsa, hızla yüz yüze bakım arayın."
+  "disclaimer": "Sorumluluk Reddi: Bu rehber eğitim içindir, kişisel tıbbi tavsiye değildir. Uyarı işareti semptomlarınız veya kötüleşen sorunlarınız varsa, hızla yüz yüze bakım arayın.",
+  "tabSymptoms": "Belirtiler",
+  "tabConditions": "Durumlar",
+  "tabHelps": "Ne işe yarar",
+  "tabDaily": "Günlük hayat",
+  "tabGlossary": "Sözlük",
+  "tabSources": "Kaynaklar"
 }

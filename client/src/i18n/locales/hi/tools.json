@@ -18,5 +18,13 @@
   "earSelection": "कान चयन",
   "left": "बाएं",
   "right": "दाएं",
-  "both": "दोनों"
+  "both": "दोनों",
+  "waveforms": {
+    "sine": "साइन",
+    "square": "स्क्वेयर",
+    "triangle": "त्रिकोण",
+    "sawtooth": "सॉटूथ",
+    "filtered": "फ़िल्टर्ड",
+    "noise": "शोर"
+  }
 }

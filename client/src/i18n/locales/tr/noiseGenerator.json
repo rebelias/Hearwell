@@ -1,6 +1,6 @@
 {
   "title": "Gürültü Üretici",
-  "description": "8 bantlı ekolayzer ile özel renkli gürültü oluşturun",
+  "description": "Arka planda dinlemek için renkli gürültü. Pesini ve tizini sen ayarla.",
   "howToUse": "Nasıl Kullanılır",
   "howToUseText": "OYUNAT'a tıklayın ve hoş bir gürültü oluşturmak için ekolayzer kaydırıcılarını ayarlayın. Beyaz, pembe, kahverengi, mor, mavi veya gri gürültü gibi standart renkli gürültü türleri için ön ayarları kullanın.",
   "equalizerSettings": "Ekolayzer Ayarları",
@@ -22,5 +22,11 @@
   "downloadFailedDesc": "Ses dışa aktarılamadı. Lütfen tekrar deneyin.",
   "aboutColoredNoise": "Renkli Gürültü Hakkında",
   "aboutColoredNoiseText1": "Farklı renkli gürültüler farklı frekans aralıklarını vurgular. Beyaz gürültü tüm frekanslarda eşit enerjiye sahiptir, pembe gürültü ise daha yumuşak bir ses için düşük frekansları vurgular.",
-  "aboutColoredNoiseText2": "Tinnitus'unuz için en hoş ve etkili maskeleme sesini bulmak için ekolayzer ile deney yapın."
+  "aboutColoredNoiseText2": "Tinnitus'unuz için en hoş ve etkili maskeleme sesini bulmak için ekolayzer ile deney yapın.",
+  "howTo": "Çal'a bas, bir renk seç. Yukarıdaki sütunları yukarı aşağı sürükleyerek pesini ve tizini ayarla.",
+  "volume": "Ses",
+  "color": "Renk",
+  "eqLabel": "Ekolayzer",
+  "custom": "Özel",
+  "noiseWord": "gürültü"
 }

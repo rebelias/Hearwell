@@ -7,22 +7,39 @@
   "disclaimerText": "在不受控制的环境中进行的在线听力测试不能替代在隔音室中由专业听力师进行的校准测试。此信息不应被视为医疗建议。如果您有医疗问题，请联系当地医生进行诊断和治疗。",
   "frequencyFinder": {
     "title": "频率查找器",
-    "description": "使用具有多种波形选项的交互式滑块查找您的耳鸣频率"
+    "description": "找到你耳鸣的音调。其他工具都会用到这个数值。"
   },
   "audiometer": {
     "title": "在线听力计",
-    "description": "完整的听力测试，带有用于专业评估的交互式听力图"
+    "description": "测量你在每个频率能听到多小的声音。可将结果下载为文件。"
   },
   "tonalMasker": {
     "title": "音调耳鸣掩蔽器",
-    "description": "使用幅度和频率调制进行耳鸣治疗的声学神经调节工具"
+    "description": "围绕你耳鸣的音调播放声音。有四种播放方式。"
   },
   "noiseGenerator": {
     "title": "噪声发生器",
-    "description": "使用8段均衡器和环境背景声音创建自定义白噪声"
+    "description": "白噪音、粉红噪音、棕噪音和自然声音。高低音由你自己调节。"
   },
   "notchedNoise": {
     "title": "陷波噪声",
-    "description": "生成用于耳鸣治疗的治疗性陷波白噪声"
-  }
+    "description": "去掉了你耳鸣音调的噪音。适合长时间在背景中聆听。"
+  },
+  "tagline": "在浏览器中运行的耳鸣声音工具。",
+  "steps": {
+    "find": "找到音调",
+    "measure": "测量听力",
+    "play": "播放治疗声音",
+    "rest": "伴噪音放松"
+  },
+  "ctaFind": "找到音调",
+  "ctaTools": "全部工具",
+  "openSource": "开源",
+  "free": "免费",
+  "noAccount": "无需账户",
+  "dataStays": "数据留在你的设备上",
+  "toolsLabel": "工具",
+  "open": "打开",
+  "startHint": "不知道你的耳鸣音调？从 01 开始。",
+  "startHere": "从这里开始"
 }

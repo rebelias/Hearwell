@@ -1,6 +1,6 @@
 {
-  "title": "Tinnitus-Frequenzfinder",
-  "description": "Finden Sie die Frequenz, die zu Ihrem Tinnitus passt, indem Sie den Schieberegler anpassen",
+  "title": "Frequenzfinder",
+  "description": "Finde die Tonhöhe deines Tinnitus nach Gehör.",
   "instructions": "Anweisungen",
   "instructionsText": "Klicken Sie auf ABSPIELEN und passen Sie den Frequenzschieberegler an, bis Sie den Ton finden, der zu Ihrem Tinnitus passt. Wählen Sie dann die Wellenformqualität aus, die am ehesten der Art entspricht, wie Ihr Tinnitus klingt.",
   "frequencyControl": "Frequenzsteuerung",
@@ -22,5 +22,13 @@
   "waveform": "Wellenform",
   "aboutTool": "Über Dieses Tool",
   "aboutToolText1": "Dieser Frequenzfinder hilft Ihnen, die spezifische Tonhöhe Ihres Tinnitus zu identifizieren. Die meisten Menschen erleben Tinnitus im Bereich von 3.000-8.000 Hz, aber es kann erheblich variieren.",
-  "aboutToolText2": "Sobald Sie Ihre Frequenz identifiziert haben, können Sie diese Informationen mit unseren anderen Behandlungstools wie dem Kerbenrauschen-Generator verwenden oder mit Ihrem Gesundheitsdienstleister besprechen."
+  "aboutToolText2": "Sobald Sie Ihre Frequenz identifiziert haben, können Sie diese Informationen mit unseren anderen Behandlungstools wie dem Kerbenrauschen-Generator verwenden oder mit Ihrem Gesundheitsdienstleister besprechen.",
+  "howTo": "Drücke auf Abspielen und bewege den Regler, bis der Ton wie dein Tinnitus klingt. Mit der Feinabstimmung abschließen, dann speichern.",
+  "volume": "Lautstärke",
+  "fineTune": "Feinabstimmung",
+  "savePitch": "Als meine Tonhöhe speichern",
+  "savedPitch": "Gespeichert. Der Ton-Maskierer nutzt diese Tonhöhe.",
+  "openMasker": "Ton-Maskierer öffnen",
+  "bandPitch": "Tonhöhe",
+  "guided": "Nach Gehör schwierig? Probiere den geführten Test, der Tonpaare vergleicht."
 }

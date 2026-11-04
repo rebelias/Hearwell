@@ -1,6 +1,6 @@
 {
-  "title": "Détecteur de Fréquence de Tinnitus",
-  "description": "Trouvez la fréquence qui correspond à votre tinnitus en ajustant le curseur",
+  "title": "Détecteur de Fréquence",
+  "description": "Trouvez la tonalité de votre acouphène à l'oreille.",
   "instructions": "Instructions",
   "instructionsText": "Cliquez sur LIRE et ajustez le curseur de fréquence jusqu'à trouver le ton qui correspond à votre tinnitus. Ensuite, sélectionnez la qualité de forme d'onde qui correspond le plus à la façon dont votre tinnitus sonne.",
   "frequencyControl": "Contrôle de Fréquence",
@@ -22,5 +22,13 @@
   "waveform": "Forme d'Onde",
   "aboutTool": "À Propos de Cet Outil",
   "aboutToolText1": "Ce détecteur de fréquence vous aide à identifier le ton spécifique de votre tinnitus. La plupart des gens éprouvent un tinnitus dans la plage de 3,000-8,000 Hz, mais cela peut varier considérablement.",
-  "aboutToolText2": "Une fois que vous avez identifié votre fréquence, vous pouvez utiliser ces informations avec nos autres outils de traitement comme le Générateur de Bruit Entaillé ou en discuter avec votre professionnel de la santé."
+  "aboutToolText2": "Une fois que vous avez identifié votre fréquence, vous pouvez utiliser ces informations avec nos autres outils de traitement comme le Générateur de Bruit Entaillé ou en discuter avec votre professionnel de la santé.",
+  "howTo": "Appuyez sur lecture et déplacez le curseur jusqu'à ce que le son ressemble à votre acouphène. Terminez avec le réglage fin, puis enregistrez.",
+  "volume": "Volume",
+  "fineTune": "Réglage fin",
+  "savePitch": "Enregistrer comme ma tonalité",
+  "savedPitch": "Enregistré. Le masqueur tonal utilisera cette tonalité.",
+  "openMasker": "Ouvrir le masqueur tonal",
+  "bandPitch": "Tonalité",
+  "guided": "Difficile à l'oreille ? Essayez le test guidé qui compare des paires de sons."
 }

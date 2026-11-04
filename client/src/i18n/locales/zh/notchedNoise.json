@@ -1,12 +1,12 @@
 {
-  "title": "陷波噪声发生器",
-  "description": "每个频段都有频率陷波的治疗性噪声",
+  "title": "陷波噪声",
+  "description": "去掉了耳鸣音调周围一段频率的噪音。适合长时间低音量聆听。",
   "howItWorks": "陷波噪声的工作原理",
   "howItWorksText": "陷波噪声在每个频段的中间引入一个强烈的频率下降（陷波）。首先使用峰值噪声工具匹配您的耳鸣频率，然后在此处复制这些滑块设置。",
   "equalizerTitle": "10段陷波噪声均衡器",
   "notchSettings": "陷波设置",
   "notchSettingsDesc": "配置频率陷波和噪声类型",
-  "notchFrequency": "陷波频率（您的耳鸣）",
+  "notchFrequency": "陷波中心",
   "notchFrequencyTooltip": "将其设置为与您的耳鸣音高匹配。噪声发生器将移除此频率范围，可能有助于您的大脑随着时间的推移\"忘记\"耳鸣。",
   "notchWidth": "陷波宽度",
   "notchWidthTooltip": "在您的耳鸣频率周围要移除的频率范围有多宽。更宽 = 移除更多频率，更窄 = 更精确的目标。",
@@ -63,5 +63,13 @@
   "usageTip1": "在安静的环境中使用以获得最大效果",
   "usageTip2": "从较短的会话（15-30分钟）开始，然后逐渐增加",
   "usageTip3": "一致性是关键 - 每日会话比偶尔使用效果更好",
-  "usageTip4": "跟踪数周的进展"
+  "usageTip4": "跟踪数周的进展",
+  "howTo": "陷波位于你保存的音调上。按下播放，把音量保持在可以长时间聆听的低水平。",
+  "volume": "音量",
+  "color": "噪音颜色",
+  "eqLabel": "均衡器",
+  "noPitch": "还没有保存音调。请用{{finder}}找到，或在这里输入。",
+  "bandNotch": "陷波",
+  "noiseWord": "噪音",
+  "octave": "倍频程"
 }

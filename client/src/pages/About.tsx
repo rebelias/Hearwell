@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Github } from 'lucide-react';
-import ToolLayout from '@/components/ToolLayout';
 import SEO from '@/components/SEO';
-import { Button } from '@/components/ui/button';
+import PageHeader, { PageSheet } from '@/components/PageHeader';
 
 export default function About() {
   const { t } = useTranslation(['about', 'common']);
@@ -10,53 +9,45 @@ export default function About() {
   return (
     <>
       <SEO pageName="about" path="/about" />
-      <ToolLayout
+      <PageHeader
+        eyebrow={t('navigation:about')}
         title={t('about:title')}
-        description={t('about:description')}
-        leftPanel={
-          <div className="max-w-3xl mx-auto space-y-6">
-            <div className="prose prose-sm dark:prose-invert max-w-none">
-              {t('about:intro')
-                .split('\n\n')
-                .map((paragraph, index) => (
-                  <p
-                    key={index}
-                    className="text-base leading-relaxed text-foreground mb-4"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-            </div>
-
-            {/* GitHub Project Link */}
-            <div className="bg-dark-card border border-white/10 rounded-lg p-6 mt-8">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-primary/10 rounded-lg">
-                  <Github className="w-6 h-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
-                    {t('about:openSource')}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {t('about:openSourceDesc')}
-                  </p>
-                  <Button asChild variant="outline" className="gap-2">
-                    <a
-                      href="https://github.com/rebelias/Hearwell"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Github className="w-4 h-4" />
-                      {t('about:viewOnGitHub')}
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        }
+        subtitle={t('about:description')}
+        seed={4}
       />
+      <PageSheet>
+        <div className="space-y-4 text-[16px] leading-relaxed text-foreground">
+          {t('about:intro')
+            .split('\n\n')
+            .map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+        </div>
+
+        {/* Açık kaynak: araç sayfalarındaki konsolun küçük bir parçası */}
+        <div className="mt-8 flex flex-col gap-4 rounded-xl bg-[#331827] p-5 text-[#fbeee3] sm:flex-row sm:items-center">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#efb079]/[0.14] text-[#efb079]">
+            <Github className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-[16px] font-semibold text-[#fff4ea]">
+              {t('about:openSource')}
+            </h2>
+            <p className="mt-1 text-[14px] text-[#fbeee3]/70">
+              {t('about:openSourceDesc')}
+            </p>
+          </div>
+          <a
+            href="https://github.com/rebelias/Hearwell"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[#fbeee3]/25 px-5 text-[14px] font-semibold text-[#fff4ea] hover:border-[#efb079] hover:text-[#efb079]"
+          >
+            <Github className="h-4 w-4" aria-hidden="true" />
+            {t('about:viewOnGitHub')}
+          </a>
+        </div>
+      </PageSheet>
     </>
   );
 }

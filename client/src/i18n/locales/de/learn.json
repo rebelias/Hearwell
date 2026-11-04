@@ -91,5 +91,11 @@
   "glossaryNihl": "NIHL: Lärmbedingter Hörverlust",
   "glossaryPulsatile": "Pulsierender Tinnitus: Tinnitus synchron mit dem Herzschlag",
   "glossarySsnhl": "SSNHL: Plötzlicher sensorineuraler Hörverlust (Innenohr)",
-  "disclaimer": "Haftungsausschluss: Dieser Leitfaden dient der Bildung, nicht der persönlichen medizinischen Beratung. Wenn Sie Warnzeichen-Symptome oder sich verschlechternde Probleme haben, suchen Sie schnell persönliche Betreuung auf."
+  "disclaimer": "Haftungsausschluss: Dieser Leitfaden dient der Bildung, nicht der persönlichen medizinischen Beratung. Wenn Sie Warnzeichen-Symptome oder sich verschlechternde Probleme haben, suchen Sie schnell persönliche Betreuung auf.",
+  "tabSymptoms": "Symptome",
+  "tabConditions": "Erkrankungen",
+  "tabHelps": "Was hilft",
+  "tabDaily": "Alltag",
+  "tabGlossary": "Glossar",
+  "tabSources": "Quellen"
 }

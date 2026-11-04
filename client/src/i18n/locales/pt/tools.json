@@ -18,5 +18,13 @@
   "earSelection": "Seleção de Ouvido",
   "left": "Esquerdo",
   "right": "Direito",
-  "both": "Ambos"
+  "both": "Ambos",
+  "waveforms": {
+    "sine": "Senoidal",
+    "square": "Quadrada",
+    "triangle": "Triangular",
+    "sawtooth": "Dente de serra",
+    "filtered": "Filtrada",
+    "noise": "Ruído"
+  }
 }

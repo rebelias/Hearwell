@@ -91,5 +91,11 @@
   "glossaryNihl": "NIHL: Noise-induced hearing loss",
   "glossaryPulsatile": "Pulsatile tinnitus: Tinnitus in time with the heartbeat",
   "glossarySsnhl": "SSNHL: Sudden sensorineural hearing loss (inner-ear)",
-  "disclaimer": "Disclaimer: This guide is for education, not personal medical advice. If you have red-flag symptoms or worsening issues, seek in-person care promptly."
+  "disclaimer": "Disclaimer: This guide is for education, not personal medical advice. If you have red-flag symptoms or worsening issues, seek in-person care promptly.",
+  "tabSymptoms": "Symptoms",
+  "tabConditions": "Conditions",
+  "tabHelps": "What helps",
+  "tabDaily": "Daily life",
+  "tabGlossary": "Glossary",
+  "tabSources": "Sources"
 }

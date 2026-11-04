@@ -91,5 +91,11 @@
   "glossaryNihl": "NIHL: Perda auditiva induzida por ruído",
   "glossaryPulsatile": "Zumbido pulsátil: Zumbido sincronizado com o batimento cardíaco",
   "glossarySsnhl": "SSNHL: Perda auditiva neurosensorial súbita (ouvido interno)",
-  "disclaimer": "Aviso: Este guia é para educação, não aconselhamento médico pessoal. Se você tiver sintomas de alerta ou problemas que pioram, procure atendimento presencial rapidamente."
+  "disclaimer": "Aviso: Este guia é para educação, não aconselhamento médico pessoal. Se você tiver sintomas de alerta ou problemas que pioram, procure atendimento presencial rapidamente.",
+  "tabSymptoms": "Sintomas",
+  "tabConditions": "Condições",
+  "tabHelps": "O que ajuda",
+  "tabDaily": "Dia a dia",
+  "tabGlossary": "Glossário",
+  "tabSources": "Fontes"
 }

@@ -18,5 +18,13 @@
   "earSelection": "Ear Selection",
   "left": "Left",
   "right": "Right",
-  "both": "Both"
+  "both": "Both",
+  "waveforms": {
+    "sine": "Sine",
+    "square": "Square",
+    "triangle": "Triangle",
+    "sawtooth": "Sawtooth",
+    "filtered": "Filtered",
+    "noise": "Noise"
+  }
 }

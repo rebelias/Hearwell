@@ -1,6 +1,6 @@
 {
-  "title": "Buscador de Frecuencia de Tinnitus",
-  "description": "Encuentra la frecuencia que coincide con tu tinnitus ajustando el control deslizante",
+  "title": "Buscador de Frecuencia",
+  "description": "Encuentra el tono de tu tinnitus de oído.",
   "instructions": "Instrucciones",
   "instructionsText": "Haz clic en REPRODUCIR y ajusta el control deslizante de frecuencia hasta encontrar el tono que coincide con tu tinnitus. Luego selecciona la calidad de forma de onda que más se parezca a cómo suena tu tinnitus.",
   "frequencyControl": "Control de Frecuencia",
@@ -22,5 +22,13 @@
   "waveform": "Forma de Onda",
   "aboutTool": "Acerca de Esta Herramienta",
   "aboutToolText1": "Este buscador de frecuencia te ayuda a identificar el tono específico de tu tinnitus. La mayoría de las personas experimentan tinnitus en el rango de 3,000-8,000 Hz, pero puede variar significativamente.",
-  "aboutToolText2": "Una vez que hayas identificado tu frecuencia, puedes usar esta información con nuestras otras herramientas de tratamiento como el Generador de Ruido con Muesca o discutirlo con tu proveedor de atención médica."
+  "aboutToolText2": "Una vez que hayas identificado tu frecuencia, puedes usar esta información con nuestras otras herramientas de tratamiento como el Generador de Ruido con Muesca o discutirlo con tu proveedor de atención médica.",
+  "howTo": "Pulsa reproducir y mueve el control hasta que el tono suene como tu tinnitus. Termina con el ajuste fino y guarda.",
+  "volume": "Volumen",
+  "fineTune": "Ajuste fino",
+  "savePitch": "Guardar como mi tono",
+  "savedPitch": "Guardado. El enmascarador tonal usará este tono.",
+  "openMasker": "Abrir enmascarador tonal",
+  "bandPitch": "Tono",
+  "guided": "¿Difícil de oído? Prueba la prueba guiada que compara pares de tonos."
 }

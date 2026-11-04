@@ -18,5 +18,13 @@
   "earSelection": "Kulak Seçimi",
   "left": "Sol",
   "right": "Sağ",
-  "both": "Her İkisi"
+  "both": "Her İkisi",
+  "waveforms": {
+    "sine": "Sinüs",
+    "square": "Kare",
+    "triangle": "Üçgen",
+    "sawtooth": "Testere",
+    "filtered": "Filtreli",
+    "noise": "Gürültü"
+  }
 }

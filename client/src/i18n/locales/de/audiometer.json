@@ -1,8 +1,8 @@
 {
-  "title": "Online-Audiometer",
-  "description": "Professioneller Hörtest mit interaktivem Audiogramm und Interpretation",
+  "title": "Audiometer",
+  "description": "Miss, wie leise du jede Frequenz noch hörst. Ein Ton und eine Frage nach der anderen.",
   "instructions": "Anweisungen",
-  "instructionsText": "Klicken Sie auf die ▶ Schaltfläche einer Zelle, um einen Ton abzuspielen. Nach dem Hören markieren Sie ihn als ✓ (gehört) oder ✗ (nicht gehört). Arbeiten Sie von den leisesten bis zu den lautesten Lautstärken, um Ihre Hörschwelle zu finden.",
+  "instructionsText": "Klicken Sie auf die ▶ Schaltfläche einer Zelle, um einen Ton abzuspielen. Nach dem Hören markieren Sie ihn als (gehört) oder (nicht gehört). Arbeiten Sie von den leisesten bis zu den lautesten Lautstärken, um Ihre Hörschwelle zu finden.",
   "testingBoard": "Hörtest-Raster",
   "hearingLevel": "Hörpegel (dB)",
   "playSound": "Ton abspielen",
@@ -29,7 +29,7 @@
   "left": "Links",
   "right": "Rechts",
   "noResultsYet": "Noch keine Ergebnisse",
-  "startTestingInstructions": "Beginnen Sie den Test, indem Sie auf die ▶ Wiedergabe-Schaltfläche auf den Zellen klicken. Wenn Sie einen Ton hören, klicken Sie auf die ✓ Gehört-Schaltfläche, um ihn zu markieren. Ihre Hörschwelle wird hier automatisch angezeigt.",
+  "startTestingInstructions": "Beginnen Sie den Test, indem Sie auf die ▶ Wiedergabe-Schaltfläche auf den Zellen klicken. Wenn Sie einen Ton hören, klicken Sie auf die Gehört-Schaltfläche, um ihn zu markieren. Ihre Hörschwelle wird hier automatisch angezeigt.",
   "threshold": "Schwelle",
   "hearingThreshold": "Hörschwelle",
   "frequencyHz": "Frequenz (Hz)",
@@ -39,8 +39,8 @@
   "calibrate": "Kalibrieren",
   "testResultsDesc": "Vervollständigen Sie den Hörtest oben, um Ihre Ergebnisse zu sehen",
   "howToUse": "Anleitung",
-  "testingBoardDesc": "Verwenden Sie die Tasten Abspielen (▶), Gehört (✓) und Nicht gehört (✗)",
-  "startTestingPrompt": "Beginnen Sie den Test, indem Sie auf die ▶-Taste in den obigen Zellen klicken. Markieren Sie die Zellen als ✓ (gehört) oder ✗ (nicht gehört) nach dem Abspielen jedes Tons.",
+  "testingBoardDesc": "Verwenden Sie die Tasten Abspielen (▶), Gehört () und Nicht gehört ()",
+  "startTestingPrompt": "Beginnen Sie den Test, indem Sie auf die ▶-Taste in den obigen Zellen klicken. Markieren Sie die Zellen als (gehört) oder (nicht gehört) nach dem Abspielen jedes Tons.",
   "interp": {
     "title": "Audiogramm-Interpretation",
     "completeTest": "Vervollständigen Sie Ihren Hörtest, um eine personalisierte Interpretation und Anleitung zu erhalten.",
@@ -66,5 +66,19 @@
     "variableProfile": "Signifikante Variation über Frequenzen - eine vollständige audiologische Untersuchung wird empfohlen",
     "important": "Wichtig",
     "disclaimer": "Dieses Online-Tool dient nur zu Screening-Zwecken und kann eine professionelle audiologische Untersuchung nicht ersetzen. Die Ergebnisse können durch Hintergrundgeräusche, Kopfhörerqualität und Kalibrierung beeinflusst werden. Für eine medizinische Diagnose oder Hörgeräteanpassung wenden Sie sich bitte an einen lizenzierten Audiologen."
-  }
+  },
+  "guidePrompt": "Spiele den Ton ab und sag dann, ob du ihn gehört hast.",
+  "heard": "Gehört",
+  "notHeard": "Nicht gehört",
+  "replay": "Nochmal abspielen",
+  "levelLabel": "Pegel",
+  "frequencyLabel": "Frequenz",
+  "progressLabel": "Fortschritt",
+  "stepHint": "Hast du ihn gehört, ist der nächste Ton leiser. Sonst lauter.",
+  "doneFreq": "Diese Frequenz ist fertig: Schwelle {{level}} dB.",
+  "allDone": "Alle acht Frequenzen sind fertig. Die Ergebnisse stehen unten.",
+  "overview": "Alle Versuche",
+  "playFirst": "Spiele zuerst den Ton ab",
+  "question": "Hast du einen Ton gehört?",
+  "calibration": "Kalibrierung"
 }

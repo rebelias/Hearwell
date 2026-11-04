@@ -7,22 +7,39 @@
   "disclaimerText": "Una prueba auditiva en línea realizada en un entorno no controlado no puede reemplazar las pruebas calibradas realizadas en una cabina insonorizada con un audiólogo profesional. Esta información no debe considerarse asesoramiento médico. Si tiene un problema médico, comuníquese con su médico local para diagnóstico y tratamiento.",
   "frequencyFinder": {
     "title": "Buscador de Frecuencia",
-    "description": "Encuentra la frecuencia de tu tinnitus usando un control deslizante interactivo con múltiples opciones de forma de onda"
+    "description": "Encuentra el tono de tu tinnitus. Las demás herramientas usan este número."
   },
   "audiometer": {
     "title": "Audiómetro en Línea",
-    "description": "Prueba auditiva completa con gráfico de audiograma interactivo para evaluaciones profesionales"
+    "description": "Mide lo bajo que oyes cada frecuencia. Descarga el resultado como archivo."
   },
   "tonalMasker": {
     "title": "Enmascarador Tonal de Tinnitus",
-    "description": "Herramienta de neuromodulación acústica que utiliza modulación de amplitud y frecuencia para terapia de tinnitus"
+    "description": "Reproduce sonido alrededor del tono de tu tinnitus. Cuatro formas de reproducirlo."
   },
   "noiseGenerator": {
     "title": "Generador de Ruido",
-    "description": "Crea ruido blanco personalizado con ecualizador de 8 bandas y sonidos de fondo ambientales"
+    "description": "Ruido blanco, rosa y marrón, y sonidos de la naturaleza. Ajusta tú los agudos y los graves."
   },
   "notchedNoise": {
     "title": "Ruido con Muesca",
-    "description": "Genera ruido blanco terapéutico con muesca para tratamiento de tinnitus"
-  }
+    "description": "Ruido con el tono de tu tinnitus recortado. Para escuchar de fondo durante mucho tiempo."
+  },
+  "tagline": "Herramientas de sonido para el tinnitus que funcionan en tu navegador.",
+  "steps": {
+    "find": "Encuentra tu tono",
+    "measure": "Mide tu audición",
+    "play": "Reproduce el sonido de terapia",
+    "rest": "Descansa con ruido"
+  },
+  "ctaFind": "Encuentra tu tono",
+  "ctaTools": "Todas las herramientas",
+  "openSource": "Código abierto",
+  "free": "Gratis",
+  "noAccount": "Sin cuenta",
+  "dataStays": "Los datos quedan en tu dispositivo",
+  "toolsLabel": "Herramientas",
+  "open": "Abrir",
+  "startHint": "¿No conoces tu tono? Empieza por el 01.",
+  "startHere": "Empieza aquí"
 }

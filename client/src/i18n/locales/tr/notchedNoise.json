@@ -1,14 +1,14 @@
 {
-  "title": "Çentikli Gürültü Üretici",
-  "description": "Her bantta frekans çentikleri olan terapötik gürültü",
+  "title": "Çentikli Gürültü",
+  "description": "Çınlamanın perdesi çevresindeki dilimi çıkarılmış gürültü. Uzun süre kısık sesle dinlemek için.",
   "howItWorks": "Çentikli Gürültü Nasıl Çalışır",
   "howItWorksText": "Çentikli gürültü, her frekans bandının ortasında güçlü bir frekans düşüşü (çentik) oluşturur. Önce Peak Noise aracını kullanarak tinnitus frekansınızı eşleştirin, ardından bu kaydırıcı ayarlarını burada çoğaltın.",
   "equalizerTitle": "10 Bantlı Çentikli Gürültü Ekolayzeri",
   "notchSettings": "Çentik Ayarları",
   "notchSettingsDesc": "Frekans çentiğini ve gürültü türünü yapılandırın",
-  "notchFrequency": "Çentik Frekansı (Tinnitus'unuz)",
+  "notchFrequency": "Çentik merkezi",
   "notchFrequencyTooltip": "Bunu tinnitus çınlamanızın perdesiyle eşleştirmek için ayarlayın. Gürültü üretici bu frekans aralığını kaldıracak ve zamanla beyninizin tinnitus'u \"unutmasına\" potansiyel olarak yardımcı olacaktır.",
-  "notchWidth": "Çentik Genişliği",
+  "notchWidth": "Çentik genişliği",
   "notchWidthTooltip": "Tinnitus frekansınızın etrafında kaldırılacak frekans aralığının ne kadar geniş olduğu. Daha geniş = daha fazla frekans kaldırılır, daha dar = daha hassas hedefleme.",
   "frequenciesRemoved": "{{min}}Hz ile {{max}}Hz arasındaki frekanslar kaldırılacak",
   "baseNoiseType": "Temel Gürültü Türü",
@@ -63,5 +63,13 @@
   "usageTip1": "Maksimum etkinlik için sessiz bir ortamda kullanın",
   "usageTip2": "Daha kısa seanslarla (15-30 dakika) başlayın ve kademeli olarak artırın",
   "usageTip3": "Tutarlılık anahtardır - günlük seanslar ara sıra kullanımdan daha iyi çalışır",
-  "usageTip4": "Birkaç hafta boyunca ilerlemenizi takip edin"
+  "usageTip4": "Birkaç hafta boyunca ilerlemenizi takip edin",
+  "howTo": "Çentik kaydettiğin perdenin üstünde durur. Çal'a bas ve sesi uzun süre dinleyebileceğin kadar kısık tut.",
+  "volume": "Ses",
+  "color": "Gürültü rengi",
+  "eqLabel": "Ekolayzer",
+  "noPitch": "Henüz kaydedilmiş bir perde yok. {{finder}} ile bul ya da buraya yaz.",
+  "bandNotch": "Çentik",
+  "noiseWord": "gürültü",
+  "octave": "oktav"
 }

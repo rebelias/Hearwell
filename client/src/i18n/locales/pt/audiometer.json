@@ -1,8 +1,8 @@
 {
-  "title": "Audiômetro Online",
-  "description": "Teste auditivo profissional com audiograma interativo e interpretação",
+  "title": "Audiômetro",
+  "description": "Meça o quão baixo você ouve cada frequência. Um tom e uma pergunta por vez.",
   "instructions": "Instruções",
-  "instructionsText": "Clique no botão ▶ de uma célula para reproduzir um tom. Depois de ouvi-lo, marque-o como ✓ (ouvido) ou ✗ (não ouvido). Trabalhe dos volumes mais silenciosos aos mais altos para encontrar seu limiar auditivo.",
+  "instructionsText": "Clique no botão ▶ de uma célula para reproduzir um tom. Depois de ouvi-lo, marque-o como (ouvido) ou (não ouvido). Trabalhe dos volumes mais silenciosos aos mais altos para encontrar seu limiar auditivo.",
   "testingBoard": "Grade de Teste Auditivo",
   "hearingLevel": "Nível Auditivo (dB)",
   "playSound": "Reproduzir som",
@@ -29,7 +29,7 @@
   "left": "Esquerda",
   "right": "Direita",
   "noResultsYet": "Ainda não há resultados",
-  "startTestingInstructions": "Comece o teste clicando no botão ▶ Reproduzir nas células. Quando você ouvir um som, clique no botão ✓ Ouvido para marcá-lo. Seu limiar auditivo aparecerá aqui automaticamente.",
+  "startTestingInstructions": "Comece o teste clicando no botão ▶ Reproduzir nas células. Quando você ouvir um som, clique no botão Ouvido para marcá-lo. Seu limiar auditivo aparecerá aqui automaticamente.",
   "threshold": "Limiar",
   "hearingThreshold": "Limiar Auditivo",
   "frequencyHz": "Frequência (Hz)",
@@ -39,8 +39,8 @@
   "calibrate": "Calibrar",
   "testResultsDesc": "Complete o teste auditivo acima para ver seus resultados",
   "howToUse": "Como Usar",
-  "testingBoardDesc": "Use os botões Reproduzir (▶), Ouvido (✓) e Não Ouvido (✗)",
-  "startTestingPrompt": "Comece o teste clicando no botão ▶ nas células acima. Marque as células como ✓ (ouvido) ou ✗ (não ouvido) após reproduzir cada som.",
+  "testingBoardDesc": "Use os botões Reproduzir (▶), Ouvido () e Não Ouvido ()",
+  "startTestingPrompt": "Comece o teste clicando no botão ▶ nas células acima. Marque as células como (ouvido) ou (não ouvido) após reproduzir cada som.",
   "interp": {
     "title": "Interpretação do Audiograma",
     "completeTest": "Complete seu teste auditivo para ver uma interpretação e orientação personalizadas.",
@@ -66,5 +66,19 @@
     "variableProfile": "Variação significativa entre frequências - considere uma avaliação audiológica completa",
     "important": "Importante",
     "disclaimer": "Esta ferramenta online é apenas para fins de triagem e não pode substituir testes audiológicos profissionais. Os resultados podem ser afetados por ruído de fundo, qualidade dos fones de ouvido e calibração. Para diagnóstico médico ou adaptação de aparelhos auditivos, consulte um audiologista licenciado."
-  }
+  },
+  "guidePrompt": "Toque o tom e diga se ouviu.",
+  "heard": "Ouvi",
+  "notHeard": "Não ouvi",
+  "replay": "Tocar de novo",
+  "levelLabel": "Nível",
+  "frequencyLabel": "Frequência",
+  "progressLabel": "Progresso",
+  "stepHint": "Se ouviu, o próximo tom é mais baixo. Se não, mais alto.",
+  "doneFreq": "Esta frequência está pronta: limiar {{level}} dB.",
+  "allDone": "As oito frequências estão prontas. Os resultados estão abaixo.",
+  "overview": "Todas as tentativas",
+  "playFirst": "Toque o tom primeiro",
+  "question": "Você ouviu um tom?",
+  "calibration": "Calibração"
 }

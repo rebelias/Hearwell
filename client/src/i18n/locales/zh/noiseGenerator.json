@@ -1,6 +1,6 @@
 {
   "title": "噪声发生器",
-  "description": "使用8段均衡器创建自定义彩色噪声",
+  "description": "用于背景聆听的彩色噪音。低音和高音由你自己调节。",
   "howToUse": "如何使用",
   "howToUseText": "点击播放并调整均衡器滑块以创建令人愉悦的噪声。使用预设来获得标准的彩色噪声类型，如白色、粉色、棕色、紫色、蓝色或灰色噪声。",
   "equalizerSettings": "均衡器设置",
@@ -22,5 +22,11 @@
   "downloadFailedDesc": "无法导出音频。请重试。",
   "aboutColoredNoise": "关于彩色噪声",
   "aboutColoredNoiseText1": "不同的彩色噪声强调不同的频率范围。白噪声在所有频率上具有相等的能量，而粉噪声强调较低频率以获得更柔和的声音。",
-  "aboutColoredNoiseText2": "尝试使用均衡器找到最适合您的耳鸣的最令人愉悦和有效的掩蔽声音。"
+  "aboutColoredNoiseText2": "尝试使用均衡器找到最适合您的耳鸣的最令人愉悦和有效的掩蔽声音。",
+  "howTo": "按下播放并选择颜色。上下拖动上方的柱子来调节低音和高音。",
+  "volume": "音量",
+  "color": "颜色",
+  "eqLabel": "均衡器",
+  "custom": "自定义",
+  "noiseWord": "噪音"
 }

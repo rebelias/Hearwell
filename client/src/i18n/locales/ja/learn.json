@@ -91,5 +91,11 @@
   "glossaryNihl": "NIHL：騒音性難聴",
   "glossaryPulsatile": "拍動性耳鳴り：心拍と同期した耳鳴り",
   "glossarySsnhl": "SSNHL：突発性感音難聴（内耳）",
-  "disclaimer": "免責事項：このガイドは教育用であり、個人的な医療アドバイスではありません。警告サインの症状や悪化する問題がある場合は、迅速に直接ケアを求めてください。"
+  "disclaimer": "免責事項：このガイドは教育用であり、個人的な医療アドバイスではありません。警告サインの症状や悪化する問題がある場合は、迅速に直接ケアを求めてください。",
+  "tabSymptoms": "症状",
+  "tabConditions": "病気",
+  "tabHelps": "効果のあること",
+  "tabDaily": "日常生活",
+  "tabGlossary": "用語集",
+  "tabSources": "情報源"
 }

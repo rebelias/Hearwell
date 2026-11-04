@@ -7,22 +7,39 @@
   "disclaimerText": "Um teste auditivo online realizado em um ambiente não controlado não pode substituir testes calibrados realizados em uma cabine à prova de som com um audiologista profissional. Estas informações não devem ser consideradas como aconselhamento médico. Se você tiver um problema médico, entre em contato com seu médico local para diagnóstico e tratamento.",
   "frequencyFinder": {
     "title": "Localizador de Frequência",
-    "description": "Encontre a frequência do seu zumbido usando um controle deslizante interativo com múltiplas opções de forma de onda"
+    "description": "Encontre o tom do seu zumbido. As outras ferramentas usam esse número."
   },
   "audiometer": {
     "title": "Audiômetro Online",
-    "description": "Teste auditivo completo com gráfico de audiograma interativo para avaliações profissionais"
+    "description": "Meça o quão baixo você ouve cada frequência. Baixe o resultado como arquivo."
   },
   "tonalMasker": {
     "title": "Mascarador Tonal de Zumbido",
-    "description": "Ferramenta de neuromodulação acústica usando modulação de amplitude e frequência para terapia de zumbido"
+    "description": "Toque som ao redor do tom do seu zumbido. Quatro formas de tocar."
   },
   "noiseGenerator": {
     "title": "Gerador de Ruído",
-    "description": "Crie ruído branco personalizado com equalizador de 8 bandas e sons de fundo ambientais"
+    "description": "Ruído branco, rosa e marrom, e sons da natureza. Ajuste você mesmo os agudos e os graves."
   },
   "notchedNoise": {
     "title": "Ruído com Entalhe",
-    "description": "Gera ruído branco terapêutico com entalhe para tratamento de zumbido"
-  }
+    "description": "Ruído com o tom do seu zumbido removido. Para ouvir por muito tempo em segundo plano."
+  },
+  "tagline": "Ferramentas de som para zumbido que funcionam no seu navegador.",
+  "steps": {
+    "find": "Encontre seu tom",
+    "measure": "Meça sua audição",
+    "play": "Toque o som de terapia",
+    "rest": "Descanse com ruído"
+  },
+  "ctaFind": "Encontre seu tom",
+  "ctaTools": "Todas as ferramentas",
+  "openSource": "Código aberto",
+  "free": "Grátis",
+  "noAccount": "Sem conta",
+  "dataStays": "Os dados ficam no seu dispositivo",
+  "toolsLabel": "Ferramentas",
+  "open": "Abrir",
+  "startHint": "Não sabe seu tom? Comece pelo 01.",
+  "startHere": "Comece aqui"
 }

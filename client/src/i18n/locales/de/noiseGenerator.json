@@ -1,6 +1,6 @@
 {
   "title": "Rauschgenerator",
-  "description": "Erstellen Sie benutzerdefiniertes farbiges Rauschen mit 8-Band-Equalizer",
+  "description": "Farbiges Rauschen zum Hören im Hintergrund. Tiefen und Höhen stellst du selbst ein.",
   "howToUse": "Verwendung",
   "howToUseText": "Klicken Sie auf ABSPIELEN und passen Sie die Equalizer-Schieberegler an, um ein angenehmes Rauschen zu erstellen. Verwenden Sie Voreinstellungen für Standard-Farbrauschen-Typen wie weiß, rosa, braun, violett, blau oder grau.",
   "equalizerSettings": "Equalizer-Einstellungen",
@@ -22,5 +22,11 @@
   "downloadFailedDesc": "Audio konnte nicht exportiert werden. Bitte versuchen Sie es erneut.",
   "aboutColoredNoise": "Über Farbiges Rauschen",
   "aboutColoredNoiseText1": "Verschiedene farbige Rauschen betonen verschiedene Frequenzbereiche. Weißes Rauschen hat gleichmäßige Energie über alle Frequenzen, während rosa Rauschen niedrigere Frequenzen für einen weicheren Klang betont.",
-  "aboutColoredNoiseText2": "Experimentieren Sie mit dem Equalizer, um den angenehmsten und effektivsten Maskierungston für Ihren Tinnitus zu finden."
+  "aboutColoredNoiseText2": "Experimentieren Sie mit dem Equalizer, um den angenehmsten und effektivsten Maskierungston für Ihren Tinnitus zu finden.",
+  "howTo": "Drücke auf Abspielen und wähle eine Farbe. Ziehe die Säulen oben nach oben oder unten, um Tiefen und Höhen einzustellen.",
+  "volume": "Lautstärke",
+  "color": "Farbe",
+  "eqLabel": "Equalizer",
+  "custom": "Eigene",
+  "noiseWord": "Rauschen"
 }

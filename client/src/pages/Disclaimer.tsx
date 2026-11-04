@@ -3,6 +3,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { AlertTriangle, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
+import PageHeader, { PageSheet } from '@/components/PageHeader';
 
 export default function Disclaimer() {
   const { t } = useTranslation(['disclaimer', 'common']);
@@ -10,17 +11,12 @@ export default function Disclaimer() {
   return (
     <>
       <SEO pageName="disclaimer" path="/disclaimer" />
-      <div className="container mx-auto px-4 py-6 sm:py-8 md:py-12 max-w-4xl">
-        <div className="mb-6 sm:mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 flex items-center gap-3">
-            <ShieldAlert className="h-8 w-8 sm:h-10 sm:w-10 text-destructive" />
-            {t('disclaimer:title')}
-          </h1>
-          <p className="text-base sm:text-lg text-muted-foreground">
-            {t('disclaimer:readCarefully')}
-          </p>
-        </div>
-
+      <PageHeader
+        title={t('disclaimer:title')}
+        subtitle={t('disclaimer:readCarefully')}
+        seed={5}
+      />
+      <PageSheet>
         <Alert variant="destructive" className="mb-6 sm:mb-8">
           <AlertTriangle className="h-5 w-5" />
           <AlertDescription className="font-semibold">
@@ -217,7 +213,7 @@ export default function Disclaimer() {
             <strong>{t('disclaimer:acceptance')}</strong>
           </AlertDescription>
         </Alert>
-      </div>
+      </PageSheet>
     </>
   );
 }

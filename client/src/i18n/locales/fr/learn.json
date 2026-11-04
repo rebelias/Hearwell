@@ -91,5 +91,11 @@
   "glossaryNihl": "NIHL: Perte auditive induite par le bruit",
   "glossaryPulsatile": "Tinnitus pulsatile: Tinnitus synchronisé avec le battement du cœur",
   "glossarySsnhl": "SSNHL: Perte auditive neurosensorielle soudaine (oreille interne)",
-  "disclaimer": "Avertissement: Ce guide est à des fins éducatives, pas de conseil médical personnel. Si vous avez des symptômes d'alerte ou des problèmes qui s'aggravent, consultez rapidement en personne."
+  "disclaimer": "Avertissement: Ce guide est à des fins éducatives, pas de conseil médical personnel. Si vous avez des symptômes d'alerte ou des problèmes qui s'aggravent, consultez rapidement en personne.",
+  "tabSymptoms": "Symptômes",
+  "tabConditions": "Affections",
+  "tabHelps": "Ce qui aide",
+  "tabDaily": "Au quotidien",
+  "tabGlossary": "Glossaire",
+  "tabSources": "Sources"
 }

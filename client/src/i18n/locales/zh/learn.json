@@ -91,5 +91,11 @@
   "glossaryNihl": "NIHL：噪声性听力损失",
   "glossaryPulsatile": "搏动性耳鸣：与心跳同步的耳鸣",
   "glossarySsnhl": "SSNHL：突发性感音神经性听力损失（内耳）",
-  "disclaimer": "免责声明：本指南用于教育，不是个人医疗建议。如果您有警示症状或恶化问题，请及时寻求面对面护理。"
+  "disclaimer": "免责声明：本指南用于教育，不是个人医疗建议。如果您有警示症状或恶化问题，请及时寻求面对面护理。",
+  "tabSymptoms": "症状",
+  "tabConditions": "疾病",
+  "tabHelps": "有效方法",
+  "tabDaily": "日常生活",
+  "tabGlossary": "术语表",
+  "tabSources": "资料来源"
 }

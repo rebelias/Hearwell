@@ -1,15 +1,16 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Fragment } from 'react';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Info, Download, HelpCircle, Settings } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+  Play,
+  Download,
+  Settings,
+  Check,
+  X,
+  RotateCcw,
+  Ear,
+  AudioWaveform,
+  Gauge,
+  Grid3x3,
+} from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useAudiometerEngine } from '@/hooks/useAudiometerEngine';
 import { useTranslation } from 'react-i18next';
@@ -17,13 +18,14 @@ import AudiogramChart from '@/components/AudiogramChart';
 import CalibrationModal from '@/components/CalibrationModal';
 import AudiogramInterpretation from '@/components/AudiogramInterpretation';
 import SEO from '@/components/SEO';
+import SpectrumBand, { type SpectrumColumn } from '@/components/SpectrumBand';
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
-import ToolLayout from '@/components/ToolLayout';
+  Console,
+  ModuleGrid,
+  Module,
+  Segmented,
+  CONSOLE_BG,
+} from '@/components/ConsoleControls';
 
 type EarSelection = 'both' | 'left' | 'right';
 type CellState = 'untested' | 'playing' | 'played' | 'heard' | 'not_heard';
@@ -66,8 +68,6 @@ export default function Audiometer() {
 
   const frequencies = [250, 500, 1000, 2000, 4000, 6000, 8000, 10000];
   const volumes = [-10, 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
-
-  const [showInstructions, setShowInstructions] = useState(true);
 
   const handlePlaySound = async (freq: number, vol: number) => {
     const key = `${freq}-${vol}`;
@@ -452,408 +452,396 @@ export default function Audiometer() {
 
   const progress = getProgress();
 
-  const leftPanel = (
+  /* ---------- rehberli akış ----------
+   * Eski tahta 96 hücre ve 288 küçük düğmeydi. Artık tek frekans, tek seviye,
+   * tek soru: duyduysan sıradaki ses daha kısık, duymadıysan daha yüksek.
+   * Eşik bulununca sıradaki frekansa geçer. Veri aynı yapıda tutuluyor, bu
+   * yüzden grafik, yorum ve dosya indirme değişmeden çalışıyor.
+   */
+  const ORDER = [1000, 2000, 4000, 6000, 8000, 10000, 500, 250];
+  const START_LEVEL = 30;
+  const [activeFreq, setActiveFreq] = useState(1000);
+  const [levelOf, setLevelOf] = useState<Record<number, number>>({});
+  const [pending, setPending] = useState<{
+    f: number;
+    v: number;
+    n: number;
+  } | null>(null);
+  const [lastDone, setLastDone] = useState<{
+    f: number;
+    level: number | null;
+  } | null>(null);
+
+  const results = testResults[earSelection];
+  const stateAt = (f: number, v: number): CellState =>
+    results[`${f}-${v}`] || 'untested';
+  const activeLevel = levelOf[activeFreq] ?? START_LEVEL;
+  const activeState = stateAt(activeFreq, activeLevel);
+  const busy = activeState === 'playing';
+  const canAnswer =
+    activeState === 'played' ||
+    activeState === 'heard' ||
+    activeState === 'not_heard';
+
+  const thresholdOf = (f: number): number | null => {
+    for (const v of volumes) if (stateAt(f, v) === 'heard') return v;
+    return null;
+  };
+  const isBracketed = (f: number) => {
+    const th = thresholdOf(f);
+    if (th === null)
+      return stateAt(f, volumes[volumes.length - 1]) === 'not_heard';
+    const i = volumes.indexOf(th);
+    return i === 0 || stateAt(f, volumes[i - 1]) === 'not_heard';
+  };
+  const allDone = ORDER.every(isBracketed);
+
+  // Bir cevaptan sonra sıradaki sesi kendiliğinden çal: kullanıcı yalnızca cevaplar
+  useEffect(() => {
+    if (!pending) return;
+    const id = window.setTimeout(
+      () => handlePlaySound(pending.f, pending.v),
+      650
+    );
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending]);
+
+  const answer = (heard: boolean) => {
+    if (!canAnswer) return;
+    const f = activeFreq;
+    const v = activeLevel;
+    if (heard && activeState !== 'heard') handleMarkHeard(f, v);
+    if (!heard && activeState !== 'not_heard') handleMarkNotHeard(f, v);
+
+    const i = volumes.indexOf(v);
+    let done = false;
+    let next = v;
+    if (heard) {
+      if (i === 0 || stateAt(f, volumes[i - 1]) === 'not_heard') done = true;
+      else next = volumes[i - 1];
+    } else {
+      if (i === volumes.length - 1 || stateAt(f, volumes[i + 1]) === 'heard')
+        done = true;
+      else next = volumes[i + 1];
+    }
+
+    if (!done) {
+      setLevelOf(prev => ({ ...prev, [f]: next }));
+      setPending(p => ({ f, v: next, n: (p?.n ?? 0) + 1 }));
+      return;
+    }
+
+    const threshold = heard
+      ? v
+      : i === volumes.length - 1
+        ? null
+        : volumes[i + 1];
+    setLastDone({ f, level: threshold });
+    const nextFreq = ORDER.find(x => x !== f && !isBracketed(x));
+    if (nextFreq !== undefined) {
+      setActiveFreq(nextFreq);
+      setPending(p => ({
+        f: nextFreq,
+        v: levelOf[nextFreq] ?? START_LEVEL,
+        n: (p?.n ?? 0) + 1,
+      }));
+    }
+  };
+
+  const selectCell = (f: number, v: number) => {
+    setActiveFreq(f);
+    setLevelOf(prev => ({ ...prev, [f]: v }));
+  };
+
+  /* ---------- band: 8 test frekansı ---------- */
+  const columns: SpectrumColumn[] = frequencies.map(f => {
+    const th = thresholdOf(f);
+    const bracketed = isBracketed(f);
+    const label = f >= 1000 ? `${f / 1000}k` : String(f);
+    if (f === activeFreq) {
+      return {
+        start: th !== null ? 22 + ((th + 10) / 110) * 46 : 46,
+        label,
+        state: busy ? 'lit' : 'tone',
+      };
+    }
+    if (bracketed && th === null) return { start: 70, label, state: 'dead' };
+    if (th !== null)
+      return {
+        start: Math.round(22 + ((th + 10) / 110) * 46),
+        label,
+        state: 'idle',
+      };
+    return { start: 62, label, state: 'muted' };
+  });
+
+  const earWord = t(`audiometer:${earSelection}`);
+  const toneWord = t(`audiometer:${toneType}`);
+
+  return (
     <>
-      {showInstructions && (
-        <Alert className="mb-3 sm:mb-4">
-          <Info className="h-3 w-3 sm:h-4 sm:w-4" />
-          <AlertTitle className="flex items-center justify-between text-sm sm:text-base">
-            <span>{t('audiometer:instructions')}</span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowInstructions(false)}
-              className="h-5 w-5 sm:h-6 sm:w-6 p-0"
+      <SEO pageName="audiometer" path="/audiometer" />
+      <CalibrationModal
+        open={showCalibration}
+        onCalibrationComplete={handleCalibrationComplete}
+      />
+
+      <SpectrumBand
+        columns={columns}
+        className="labels-raised h-[300px]"
+        data-testid="audiometer-band"
+      >
+        <div className="relative z-[2] mx-auto max-w-5xl px-4 pt-5 sm:px-6">
+          <h1 className="cap-label text-[#fbeee3]/85" data-testid="page-title">
+            {t('audiometer:title')}
+          </h1>
+          <div className="mt-5 flex items-center gap-5 sm:gap-7">
+            <button
+              type="button"
+              onClick={() => handlePlaySound(activeFreq, activeLevel)}
+              disabled={busy}
+              aria-label={t('audiometer:playSound')}
+              title={t('audiometer:playSound')}
+              className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-[#fff0e6]/60 bg-[#fff0e6]/10 text-white transition-colors hover:bg-[#fff0e6]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
+              data-testid="button-play-pause"
             >
-              ×
-            </Button>
-          </AlertTitle>
-          <AlertDescription className="text-xs sm:text-sm space-y-1.5 sm:space-y-2 mt-1.5 sm:mt-2">
-            {t('audiometer:instructionsText')}
-          </AlertDescription>
-        </Alert>
-      )}
-
-      {!showInstructions && (
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setShowInstructions(true)}
-          className="w-full mb-3 sm:mb-4 h-7 sm:h-8 text-xs"
-        >
-          <Info className="h-3 w-3 sm:h-4 sm:w-4 mr-1.5 sm:mr-2" />
-          {t('audiometer:showInstructions')}
-        </Button>
-      )}
-
-      {progress.completed > 0 && (
-        <Card className="mb-3 sm:mb-4">
-          <CardContent className="pt-3 sm:pt-4 px-3 sm:px-4 py-2 sm:py-3">
-            <div className="space-y-1.5 sm:space-y-2">
-              <div className="flex justify-between text-xs sm:text-sm">
-                <span className="font-medium">
-                  {t('audiometer:testProgress')}
-                </span>
-                <span className="text-muted-foreground">
-                  {t('audiometer:progress', {
-                    completed: progress.completed,
-                    total: progress.total,
-                  })}
+              <Play className="ml-1 h-6 w-6" />
+            </button>
+            <div className="min-w-0">
+              <div className="tabular text-[44px] font-semibold leading-none tracking-tight text-[#fff4ea] sm:text-[56px]">
+                {activeFreq}
+                <span className="ml-1.5 text-xl font-medium text-[#fff4ea]/80 sm:text-2xl">
+                  Hz
                 </span>
               </div>
-              <div className="w-full bg-muted rounded-full h-1.5 sm:h-2">
+              <div className="cap-label mt-2.5 text-[#fbeee3]/85">
+                {activeLevel} dB · {earWord} · {toneWord}
+              </div>
+            </div>
+          </div>
+        </div>
+      </SpectrumBand>
+
+      <div className="relative z-[3] mx-auto -mt-12 max-w-5xl px-4 pb-10 sm:px-6">
+        <Console>
+          {/* Asıl iş: tek soru, iki büyük cevap */}
+          <div className="grid gap-px bg-[#fbeee3]/[0.09] lg:grid-cols-[1.5fr_1fr]">
+            <div
+              className="flex flex-col gap-3 px-4 py-4 sm:px-5"
+              style={{ background: CONSOLE_BG }}
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-[17px] font-semibold text-[#fff4ea]">
+                  {allDone ? t('audiometer:allDone') : t('audiometer:question')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handlePlaySound(activeFreq, activeLevel)}
+                  disabled={busy}
+                  className="inline-flex shrink-0 items-center gap-1.5 text-[13px] text-[#efb079] hover:text-[#fff4ea] disabled:opacity-50"
+                  data-testid="button-replay"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t('audiometer:replay')}
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => answer(true)}
+                  disabled={!canAnswer || busy}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#e27b5c] text-[15px] font-semibold text-[#2a120c] transition-colors hover:bg-[#efb079] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efb079] disabled:cursor-not-allowed disabled:opacity-35"
+                  data-testid="answer-heard"
+                >
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                  {t('audiometer:heard')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => answer(false)}
+                  disabled={!canAnswer || busy}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#fbeee3]/30 text-[15px] font-semibold text-[#fff4ea] transition-colors hover:border-[#fbeee3]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efb079] disabled:cursor-not-allowed disabled:opacity-35"
+                  data-testid="answer-not-heard"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  {t('audiometer:notHeard')}
+                </button>
+              </div>
+              <p className="text-[12.5px] text-[#fbeee3]/60">
+                {!canAnswer && !busy
+                  ? t('audiometer:playFirst')
+                  : t('audiometer:stepHint')}
+              </p>
+            </div>
+
+            <div
+              className="flex flex-col gap-2 px-4 py-4 sm:px-5"
+              style={{ background: CONSOLE_BG }}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[14px] font-semibold text-[#fff4ea]">
+                  {t('audiometer:progressLabel')}
+                </span>
+                <span className="tabular text-[20px] text-[#fff4ea]">
+                  {ORDER.filter(isBracketed).length}
+                  <span className="text-[13px] text-[#fbeee3]/55">
+                    /{ORDER.length}
+                  </span>
+                </span>
+              </div>
+              <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#fbeee3]/15">
                 <div
-                  className="bg-primary h-1.5 sm:h-2 rounded-full transition-all duration-300"
-                  style={{ width: `${progress.percentage}%` }}
+                  className="h-full bg-gradient-to-r from-[#e27b5c] to-[#efb079] transition-[width] duration-300"
+                  style={{
+                    width: `${(ORDER.filter(isBracketed).length / ORDER.length) * 100}%`,
+                  }}
                 />
               </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      <Card>
-        <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <CardTitle className="text-base">
-                {t('audiometer:testSettings')}
-              </CardTitle>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <HelpCircle className="h-3 w-3 text-muted-foreground cursor-help" />
-                </TooltipTrigger>
-                <TooltipContent className="max-w-xs">
-                  <p className="text-xs">
-                    Calibration improves accuracy. Warble tones are easier to
-                    detect for some users.
-                  </p>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleRecalibrate}
-              className="gap-1.5 h-7 text-xs px-2"
-              data-testid="button-recalibrate"
-            >
-              <Settings className="h-3 w-3" />
-              {isCalibrated
-                ? t('audiometer:recalibrate')
-                : t('audiometer:calibrate')}
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-2 pt-0">
-          <div>
-            <div className="flex items-center gap-1.5 mb-1.5">
-              <div className="text-xs font-medium">
-                {t('audiometer:toneType')}
-              </div>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <HelpCircle className="h-3 w-3 text-muted-foreground cursor-help" />
-                </TooltipTrigger>
-                <TooltipContent className="max-w-xs">
-                  <p className="text-xs">
-                    <strong>Pure Tone:</strong> Steady tone (standard)
-                    <br />
-                    <strong>Warble Tone:</strong> Wobbling tone (easier to
-                    detect)
-                  </p>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            <div className="flex gap-1.5">
-              <Button
-                variant={toneType === 'pure' ? 'default' : 'outline'}
-                onClick={() => setToneType('pure')}
-                size="sm"
-                className="flex-1 h-7 text-xs"
-                data-testid="button-tone-pure"
-              >
-                {t('audiometer:pure')}
-              </Button>
-              <Button
-                variant={toneType === 'warble' ? 'default' : 'outline'}
-                onClick={() => setToneType('warble')}
-                size="sm"
-                className="flex-1 h-7 text-xs"
-                data-testid="button-tone-warble"
-              >
-                {t('audiometer:warble')}
-              </Button>
+              {lastDone && (
+                <p className="text-[12.5px] text-[#fbeee3]/70">
+                  {lastDone.f} Hz:{' '}
+                  {lastDone.level === null
+                    ? t('audiometer:notHeard')
+                    : t('audiometer:doneFreq', { level: lastDone.level })}
+                </p>
+              )}
             </div>
           </div>
 
-          <div>
-            <div className="flex items-center gap-1.5 mb-1.5">
-              <div className="text-xs font-medium">
-                {t('audiometer:earSelection')}
-              </div>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <HelpCircle className="h-3 w-3 text-muted-foreground cursor-help" />
-                </TooltipTrigger>
-                <TooltipContent className="max-w-xs">
-                  <p className="text-xs">
-                    Choose which ear(s) to test. &quot;Both&quot; for quick
-                    test, or test separately for detailed results.
-                  </p>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            <div className="flex gap-1.5">
-              <Button
-                variant={earSelection === 'both' ? 'default' : 'outline'}
-                onClick={() => setEarSelection('both')}
-                size="sm"
-                className="flex-1 h-7 text-xs"
-                data-testid="button-test-both"
+          <ModuleGrid className="grid-cols-1 border-t border-[#fbeee3]/[0.09] sm:grid-cols-3">
+            <Module icon={Ear} label={t('audiometer:earSelection')}>
+              <Segmented
+                value={earSelection}
+                onChange={setEarSelection}
+                testIdPrefix="button-test"
+                options={(['left', 'both', 'right'] as const).map(e => ({
+                  value: e,
+                  label: t(`audiometer:${e}`),
+                }))}
+              />
+            </Module>
+            <Module icon={AudioWaveform} label={t('audiometer:toneType')}>
+              <Segmented
+                value={toneType}
+                onChange={setToneType}
+                testIdPrefix="button-tone"
+                options={(['pure', 'warble'] as const).map(v => ({
+                  value: v,
+                  label: t(`audiometer:${v}`),
+                }))}
+              />
+            </Module>
+            <Module icon={Gauge} label={t('audiometer:calibration')}>
+              <button
+                type="button"
+                onClick={handleRecalibrate}
+                className="cap-label inline-flex h-9 w-full items-center justify-center gap-2 rounded-full border border-[#fbeee3]/20 text-[#fbeee3]/80 transition-colors hover:border-[#efb079] hover:text-white"
+                data-testid="button-recalibrate"
               >
-                {t('audiometer:both')}
-              </Button>
-              <Button
-                variant={earSelection === 'left' ? 'default' : 'outline'}
-                onClick={() => setEarSelection('left')}
-                size="sm"
-                className="flex-1 h-7 text-xs"
-                data-testid="button-test-left"
-              >
-                {t('audiometer:left')}
-              </Button>
-              <Button
-                variant={earSelection === 'right' ? 'default' : 'outline'}
-                onClick={() => setEarSelection('right')}
-                size="sm"
-                className="flex-1 h-7 text-xs"
-                data-testid="button-test-right"
-              >
-                {t('audiometer:right')}
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </>
-  );
+                <Settings className="h-3.5 w-3.5" aria-hidden="true" />
+                {isCalibrated
+                  ? t('audiometer:recalibrate')
+                  : t('audiometer:calibrate')}
+              </button>
+            </Module>
+          </ModuleGrid>
 
-  // Extract Testing Board from leftPanel to make it full-width
-  const testingBoardCard = (
-    <Card className="w-full">
-      <CardHeader className="pb-2 px-3 sm:px-4 lg:px-6">
-        <div className="flex items-center gap-2">
-          <CardTitle className="text-base sm:text-lg">
-            {t('audiometer:testingBoard')}
-          </CardTitle>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <HelpCircle className="h-3 w-3 text-muted-foreground cursor-help" />
-            </TooltipTrigger>
-            <TooltipContent className="max-w-sm">
-              <p className="font-semibold mb-1 text-xs">Testing Board Guide:</p>
-              <ul className="text-xs space-y-1 list-disc list-inside">
-                <li>Each column tests a different pitch (frequency)</li>
-                <li>Start from the top (quietest sounds) and work down</li>
-                <li>
-                  Click <strong>▶</strong> button to hear the sound
-                </li>
-                <li>
-                  Click <strong>✓</strong> if you heard it (green) or{' '}
-                  <strong>✗</strong> if you didn&apos;t (red)
-                </li>
-                <li>Results appear at the bottom after you start testing</li>
-              </ul>
-            </TooltipContent>
-          </Tooltip>
-        </div>
-        <CardDescription className="text-xs">
-          {t('audiometer:testingBoardDesc')}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="p-3 sm:p-4 lg:p-6">
-        <div className="overflow-x-auto -mx-3 sm:-mx-4 lg:-mx-6 px-3 sm:px-4 lg:px-6">
-          <div className="w-full">
-            <div className="grid grid-cols-9 gap-0.5 sm:gap-1 mb-2 sm:mb-3">
-              <div className="text-[10px] sm:text-xs font-semibold px-0.5 sm:px-1">
-                {t('audiometer:hearingLevel')}
-              </div>
-              {frequencies.map(freq => (
-                <div
-                  key={freq}
-                  className="text-center text-[10px] sm:text-xs font-semibold px-0.5 sm:px-1"
+          {/* Genel görünüm: her deneme bir nokta. Tıklayınca o frekans ve
+              seviyeye geçer; elle test etmek isteyen için. */}
+          <div className="border-t border-[#fbeee3]/[0.09] px-4 py-3 sm:px-5">
+            <div className="mb-2 flex items-center gap-2">
+              <span className="grid h-6 w-6 place-items-center rounded-md bg-[#efb079]/[0.14] text-[#efb079]">
+                <Grid3x3
+                  className="h-3.5 w-3.5"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="text-[14px] font-semibold text-[#fff4ea]">
+                {t('audiometer:overview')}
+              </span>
+              <span className="cap-label ml-auto text-[#fbeee3]/45">dB</span>
+            </div>
+            <div className="grid grid-cols-[40px_repeat(8,1fr)] gap-x-1 gap-y-[3px]">
+              <span />
+              {frequencies.map(f => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setActiveFreq(f)}
+                  className={`cap-label rounded py-1 text-center !text-[10.5px] transition-colors ${
+                    f === activeFreq
+                      ? 'bg-[#fff4ea] text-[#3a1c2a]'
+                      : 'text-[#fbeee3]/60 hover:text-white'
+                  }`}
+                  data-testid={`freq-${f}`}
                 >
-                  {freq >= 1000 ? `${freq / 1000}k` : freq} Hz
-                </div>
+                  {f >= 1000 ? `${f / 1000}k` : f}
+                </button>
               ))}
-            </div>
-
-            <div className="grid grid-rows-12 gap-0.5 sm:gap-1">
-              {volumes.map(vol => (
-                <div key={vol} className="grid grid-cols-9 gap-0.5 sm:gap-1">
-                  <div className="flex items-center px-0.5 sm:px-1">
-                    <Badge
-                      variant="outline"
-                      className="text-[10px] sm:text-xs py-0 px-1.5"
-                    >
-                      {vol}
-                    </Badge>
-                  </div>
-                  {frequencies.map(freq => {
-                    const key = `${freq}-${vol}`;
-                    const state = testResults[earSelection][key] || 'untested';
-                    const isPlaying = state === 'playing';
-                    const canMark =
-                      state === 'played' ||
-                      state === 'heard' ||
-                      state === 'not_heard';
-
+              {volumes.map(v => (
+                <Fragment key={v}>
+                  <span className="tabular text-right text-[10px] leading-[14px] text-[#fbeee3]/45">
+                    {v}
+                  </span>
+                  {frequencies.map(f => {
+                    const s = stateAt(f, v);
+                    const active = f === activeFreq && v === activeLevel;
                     return (
-                      <div
-                        key={key}
-                        className="flex gap-0.5 h-7 sm:h-8 md:h-9 lg:h-10"
-                        data-testid={`cell-${freq}-${vol}`}
+                      <button
+                        key={`${f}-${v}`}
+                        type="button"
+                        onClick={() => selectCell(f, v)}
+                        title={`${f} Hz · ${v} dB`}
+                        aria-label={`${f} Hz ${v} dB`}
+                        className={`mx-auto grid h-[14px] w-full max-w-[44px] place-items-center rounded-sm transition-colors ${
+                          active ? 'ring-1 ring-[#fff4ea]' : ''
+                        } ${f === activeFreq ? 'bg-[#fbeee3]/[0.06]' : 'hover:bg-[#fbeee3]/[0.06]'}`}
+                        data-testid={`cell-${f}-${v}`}
                       >
-                        <Button
-                          onClick={() => handlePlaySound(freq, vol)}
-                          disabled={isPlaying}
-                          variant={isPlaying ? 'default' : 'outline'}
-                          size="sm"
-                          className="flex-1 h-full px-0.5 text-[9px] sm:text-[10px] font-semibold"
-                          title={t('audiometer:playSound')}
-                        >
-                          {isPlaying ? '▶' : '▶'}
-                        </Button>
-                        <Button
-                          onClick={() => handleMarkHeard(freq, vol)}
-                          disabled={isPlaying || !canMark}
-                          variant={state === 'heard' ? 'default' : 'outline'}
-                          size="sm"
-                          className={`flex-1 h-full px-0.5 text-[9px] sm:text-[10px] font-semibold ${
-                            state === 'heard'
-                              ? 'bg-green-500 hover:bg-green-600 text-white border-green-500'
-                              : ''
+                        <span
+                          className={`block rounded-full ${
+                            s === 'heard'
+                              ? 'h-2 w-2 bg-[#efb079]'
+                              : s === 'not_heard'
+                                ? 'h-2 w-2 border border-[#e27b5c]/80'
+                                : s === 'playing'
+                                  ? 'h-2 w-2 animate-pulse bg-[#fff4ea]'
+                                  : s === 'played'
+                                    ? 'h-1.5 w-1.5 bg-[#fbeee3]/50'
+                                    : 'h-1 w-1 bg-[#fbeee3]/15'
                           }`}
-                          title={
-                            !canMark
-                              ? t('audiometer:playSound')
-                              : state === 'heard'
-                                ? t('audiometer:markHeard')
-                                : t('audiometer:markHeard')
-                          }
-                        >
-                          ✓
-                        </Button>
-                        <Button
-                          onClick={() => handleMarkNotHeard(freq, vol)}
-                          disabled={isPlaying || !canMark}
-                          variant={
-                            state === 'not_heard' ? 'default' : 'outline'
-                          }
-                          size="sm"
-                          className={`flex-1 h-full px-0.5 text-[9px] sm:text-[10px] font-semibold ${
-                            state === 'not_heard'
-                              ? 'bg-red-500 hover:bg-red-600 text-white border-red-500'
-                              : ''
-                          }`}
-                          title={
-                            !canMark
-                              ? t('audiometer:playSound')
-                              : state === 'not_heard'
-                                ? t('audiometer:markNotHeard')
-                                : t('audiometer:markNotHeard')
-                          }
-                        >
-                          ✗
-                        </Button>
-                      </div>
+                        />
+                      </button>
                     );
                   })}
-                </div>
+                </Fragment>
               ))}
             </div>
           </div>
-        </div>
+        </Console>
+      </div>
 
-        <div className="space-y-2 mt-3 pt-3 border-t">
-          <div className="text-xs font-medium mb-1.5">
-            {t('audiometer:howToUse')}
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[10px] sm:text-xs">
-            <div className="flex items-center gap-1.5">
-              <Button
-                size="sm"
-                variant="outline"
-                disabled
-                className="text-[9px] sm:text-[10px] h-5 w-5 p-0"
-              >
-                ▶
-              </Button>
-              <span>{t('audiometer:playSound')}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Button
-                size="sm"
-                variant="outline"
-                disabled
-                className="text-[9px] sm:text-[10px] h-5 w-5 p-0"
-              >
-                ✓
-              </Button>
-              <span>{t('audiometer:markHeard')}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Button
-                size="sm"
-                variant="outline"
-                disabled
-                className="text-[9px] sm:text-[10px] h-5 w-5 p-0"
-              >
-                ✗
-              </Button>
-              <span>{t('audiometer:markNotHeard')}</span>
-            </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-
-  const rightPanel = null; // Results moved to bottom section
-
-  const resultsSection = (
-    <Card className="mt-4 sm:mt-6">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <div>
-            <CardTitle>{t('audiometer:testResults')}</CardTitle>
-            <CardDescription>
-              {progress.completed === 0
-                ? t(
-                    'audiometer:testResultsDesc',
-                    'Complete the hearing test above to see your results'
-                  )
-                : t('audiometer:progress', {
-                    completed: progress.completed,
-                    total: progress.total,
-                  })}
-            </CardDescription>
-          </div>
+      {/* Sonuçlar */}
+      <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b pb-3">
+          <h2 className="font-display text-2xl font-semibold tracking-tight">
+            {t('audiometer:testResults')}
+          </h2>
           {progress.completed > 0 && (
             <div className="flex gap-2">
-              <Button
-                variant="outline"
+              <button
+                type="button"
                 onClick={clearResults}
+                className="inline-flex h-9 items-center rounded-full border px-4 text-[14px] font-medium hover:border-foreground/40"
                 data-testid="button-clear"
               >
                 {t('audiometer:clearResults')}
-              </Button>
-              <Button
-                variant={isTestComplete() ? 'default' : 'outline'}
+              </button>
+              <button
+                type="button"
                 onClick={handleDownload}
-                className="gap-2"
-                data-testid="button-download"
                 disabled={!isTestComplete()}
                 title={
                   !isTestComplete()
@@ -863,27 +851,22 @@ export default function Audiometer() {
                       })
                     : t('audiometer:downloadResults')
                 }
+                className="inline-flex h-9 items-center gap-2 rounded-full bg-primary px-4 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
+                data-testid="button-download"
               >
-                <Download className="h-4 w-4" />
-                {isTestComplete()
-                  ? t('audiometer:downloadResults')
-                  : t('audiometer:downloadResults') +
-                    ` (${progress.completed}/${frequencies.length})`}
-              </Button>
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {t('audiometer:downloadResults')}
+                {!isTestComplete() &&
+                  ` (${progress.completed}/${frequencies.length})`}
+              </button>
             </div>
           )}
         </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
         {progress.completed > 0 ? (
-          <>
-            <div className="text-sm text-muted-foreground space-y-2">
-              <p>
-                <strong>{t('audiometer:chartDescription')}</strong>
-              </p>
-              <p>
-                <strong>{t('audiometer:chartHowToRead')}</strong>
-              </p>
+          <div className="mt-6 space-y-6">
+            <div className="max-w-3xl space-y-1 text-[14px] text-muted-foreground">
+              <p>{t('audiometer:chartDescription')}</p>
+              <p>{t('audiometer:chartHowToRead')}</p>
             </div>
             <AudiogramChart
               testResults={testResults[earSelection]}
@@ -895,36 +878,13 @@ export default function Audiometer() {
               frequencies={frequencies}
               volumes={volumes}
             />
-          </>
-        ) : (
-          <div className="h-64 bg-muted/30 rounded-lg flex items-center justify-center">
-            <p className="text-muted-foreground text-center">
-              {t('audiometer:startTestingPrompt')}
-            </p>
           </div>
+        ) : (
+          <p className="mt-6 text-[15px] text-muted-foreground">
+            {t('audiometer:guidePrompt')}
+          </p>
         )}
-      </CardContent>
-    </Card>
-  );
-
-  return (
-    <>
-      <SEO pageName="audiometer" path="/audiometer" />
-      <TooltipProvider>
-        <CalibrationModal
-          open={showCalibration}
-          onCalibrationComplete={handleCalibrationComplete}
-        />
-        <ToolLayout
-          title={t('audiometer:title')}
-          description={t('audiometer:description')}
-          leftPanel={leftPanel}
-          rightPanel={rightPanel}
-        >
-          {testingBoardCard}
-          {resultsSection}
-        </ToolLayout>
-      </TooltipProvider>
+      </section>
     </>
   );
 }

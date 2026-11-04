@@ -1,6 +1,6 @@
 {
   "title": "Générateur de Bruit",
-  "description": "Créez un bruit coloré personnalisé avec égaliseur 8 bandes",
+  "description": "Bruit coloré pour une écoute de fond. Réglez vous-même les graves et les aigus.",
   "howToUse": "Comment Utiliser",
   "howToUseText": "Cliquez sur LIRE et ajustez les curseurs de l'égaliseur pour créer un bruit agréable. Utilisez les préréglages pour les types de bruit coloré standard comme blanc, rose, brun, violet, bleu ou gris.",
   "equalizerSettings": "Paramètres de l'Égaliseur",
@@ -22,5 +22,11 @@
   "downloadFailedDesc": "Impossible d'exporter l'audio. Veuillez réessayer.",
   "aboutColoredNoise": "À Propos du Bruit Coloré",
   "aboutColoredNoiseText1": "Différents bruits colorés mettent l'accent sur différentes plages de fréquences. Le bruit blanc a une énergie égale sur toutes les fréquences, tandis que le bruit rose met l'accent sur les basses fréquences pour un son plus doux.",
-  "aboutColoredNoiseText2": "Expérimentez avec l'égaliseur pour trouver le son de masquage le plus agréable et efficace pour votre tinnitus."
+  "aboutColoredNoiseText2": "Expérimentez avec l'égaliseur pour trouver le son de masquage le plus agréable et efficace pour votre tinnitus.",
+  "howTo": "Appuyez sur lecture et choisissez une couleur. Faites glisser les colonnes du haut vers le haut ou le bas pour régler graves et aigus.",
+  "volume": "Volume",
+  "color": "Couleur",
+  "eqLabel": "Égaliseur",
+  "custom": "Personnalisé",
+  "noiseWord": "bruit"
 }

@@ -11,8 +11,9 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { MessageSquare, Send, CheckCircle2, Heart } from 'lucide-react';
+import { Send, CheckCircle2, Heart } from 'lucide-react';
 import SEO from '@/components/SEO';
+import PageHeader, { PageSheet } from '@/components/PageHeader';
 
 export default function Feedback() {
   const { t } = useTranslation(['feedback', 'common']);
@@ -57,18 +58,14 @@ export default function Feedback() {
     <>
       <SEO pageName="feedback" path="/feedback" />
 
-      <div className="min-h-screen bg-background">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-          <div className="text-center mb-8">
-            <MessageSquare className="w-12 h-12 mx-auto mb-4 text-primary" />
-            <h1 className="font-display font-bold text-3xl sm:text-4xl mb-3">
-              {t('feedback:title')}
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t('feedback:subtitle')}
-            </p>
-          </div>
-
+      <PageHeader
+        eyebrow={t('navigation:feedback')}
+        title={t('feedback:title')}
+        subtitle={t('feedback:subtitle')}
+        seed={3}
+      />
+      <PageSheet>
+        <div>
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -147,7 +144,7 @@ export default function Feedback() {
             </CardContent>
           </Card>
         </div>
-      </div>
+      </PageSheet>
     </>
   );
 }

@@ -1,6 +1,6 @@
 {
   "title": "Generador de Ruido",
-  "description": "Crea ruido de color personalizado con ecualizador de 8 bandas",
+  "description": "Ruido de color para escuchar de fondo. Ajusta tú los graves y los agudos.",
   "howToUse": "Cómo Usar",
   "howToUseText": "Haz clic en REPRODUCIR y ajusta los controles deslizantes del ecualizador para crear un ruido agradable. Usa preajustes para tipos estándar de ruido de color como blanco, rosa, marrón, violeta, azul o gris.",
   "equalizerSettings": "Configuración del Ecualizador",
@@ -22,5 +22,11 @@
   "downloadFailedDesc": "No se pudo exportar el audio. Por favor, inténtalo de nuevo.",
   "aboutColoredNoise": "Acerca del Ruido de Color",
   "aboutColoredNoiseText1": "Diferentes ruidos de color enfatizan diferentes rangos de frecuencia. El ruido blanco tiene energía igual en todas las frecuencias, mientras que el ruido rosa enfatiza las frecuencias bajas para un sonido más suave.",
-  "aboutColoredNoiseText2": "Experimenta con el ecualizador para encontrar el sonido de enmascaramiento más agradable y efectivo para tu tinnitus."
+  "aboutColoredNoiseText2": "Experimenta con el ecualizador para encontrar el sonido de enmascaramiento más agradable y efectivo para tu tinnitus.",
+  "howTo": "Pulsa reproducir y elige un color. Arrastra las columnas de arriba hacia arriba o abajo para ajustar graves y agudos.",
+  "volume": "Volumen",
+  "color": "Color",
+  "eqLabel": "Ecualizador",
+  "custom": "Personalizado",
+  "noiseWord": "ruido"
 }

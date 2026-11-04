@@ -1,8 +1,8 @@
 {
-  "title": "Audiómetro en Línea",
-  "description": "Prueba auditiva profesional con audiograma interactivo e interpretación",
+  "title": "Audiómetro",
+  "description": "Mide lo bajo que oyes cada frecuencia. Un tono y una pregunta cada vez.",
   "instructions": "Instrucciones",
-  "instructionsText": "Haz clic en el botón ▶ de una celda para reproducir un tono. Después de escucharlo, márcalo como ✓ (oído) o ✗ (no oído). Trabaja desde los volúmenes más silenciosos hasta los más altos para encontrar tu umbral auditivo.",
+  "instructionsText": "Haz clic en el botón ▶ de una celda para reproducir un tono. Después de escucharlo, márcalo como (oído) o (no oído). Trabaja desde los volúmenes más silenciosos hasta los más altos para encontrar tu umbral auditivo.",
   "testingBoard": "Cuadrícula de Prueba Auditiva",
   "hearingLevel": "Nivel Auditivo (dB)",
   "playSound": "Reproducir sonido",
@@ -29,7 +29,7 @@
   "left": "Izquierda",
   "right": "Derecha",
   "noResultsYet": "Aún no hay resultados",
-  "startTestingInstructions": "Comienza la prueba haciendo clic en el botón ▶ Reproducir en las celdas. Cuando escuches un sonido, haz clic en el botón ✓ Oído para marcarlo. Tu umbral auditivo aparecerá aquí automáticamente.",
+  "startTestingInstructions": "Comienza la prueba haciendo clic en el botón ▶ Reproducir en las celdas. Cuando escuches un sonido, haz clic en el botón Oído para marcarlo. Tu umbral auditivo aparecerá aquí automáticamente.",
   "threshold": "Umbral",
   "hearingThreshold": "Umbral Auditivo",
   "frequencyHz": "Frecuencia (Hz)",
@@ -39,8 +39,8 @@
   "calibrate": "Calibrar",
   "testResultsDesc": "Completa la prueba auditiva arriba para ver tus resultados",
   "howToUse": "Cómo Usar",
-  "testingBoardDesc": "Usa los botones Reproducir (▶), Oído (✓) y No Oído (✗)",
-  "startTestingPrompt": "Comienza la prueba haciendo clic en el botón ▶ en las celdas de arriba. Marca las celdas como ✓ (oído) o ✗ (no oído) después de reproducir cada sonido.",
+  "testingBoardDesc": "Usa los botones Reproducir (▶), Oído () y No Oído ()",
+  "startTestingPrompt": "Comienza la prueba haciendo clic en el botón ▶ en las celdas de arriba. Marca las celdas como (oído) o (no oído) después de reproducir cada sonido.",
   "interp": {
     "title": "Interpretación del Audiograma",
     "completeTest": "Completa tu prueba auditiva para ver una interpretación y orientación personalizadas.",
@@ -66,5 +66,19 @@
     "variableProfile": "Variación significativa entre frecuencias - considera una evaluación audiológica completa",
     "important": "Importante",
     "disclaimer": "Esta herramienta en línea es solo para fines de detección y no puede reemplazar las pruebas audiológicas profesionales. Los resultados pueden verse afectados por el ruido de fondo, la calidad de los auriculares y la calibración. Para diagnóstico médico o adaptación de audífonos, consulta a un audiólogo licenciado."
-  }
+  },
+  "guidePrompt": "Reproduce el tono y luego di si lo oíste.",
+  "heard": "Lo oí",
+  "notHeard": "No lo oí",
+  "replay": "Reproducir de nuevo",
+  "levelLabel": "Nivel",
+  "frequencyLabel": "Frecuencia",
+  "progressLabel": "Progreso",
+  "stepHint": "Si lo oíste, el siguiente tono es más bajo. Si no, más alto.",
+  "doneFreq": "Esta frecuencia está lista: umbral {{level}} dB.",
+  "allDone": "Las ocho frecuencias están listas. Los resultados están abajo.",
+  "overview": "Todos los intentos",
+  "playFirst": "Primero reproduce el tono",
+  "question": "¿Oíste un tono?",
+  "calibration": "Calibración"
 }

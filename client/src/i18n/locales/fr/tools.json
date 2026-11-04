@@ -18,5 +18,13 @@
   "earSelection": "Sélection d'Oreille",
   "left": "Gauche",
   "right": "Droite",
-  "both": "Les Deux"
+  "both": "Les Deux",
+  "waveforms": {
+    "sine": "Sinus",
+    "square": "Carré",
+    "triangle": "Triangle",
+    "sawtooth": "Dent de scie",
+    "filtered": "Filtré",
+    "noise": "Bruit"
+  }
 }

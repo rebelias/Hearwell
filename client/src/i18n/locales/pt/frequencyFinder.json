@@ -1,6 +1,6 @@
 {
-  "title": "Localizador de Frequência de Zumbido",
-  "description": "Encontre a frequência que corresponde ao seu zumbido ajustando o controle deslizante",
+  "title": "Localizador de Frequência",
+  "description": "Encontre o tom do seu zumbido de ouvido.",
   "instructions": "Instruções",
   "instructionsText": "Clique em REPRODUZIR e ajuste o controle deslizante de frequência até encontrar o tom que corresponde ao seu zumbido. Em seguida, selecione a qualidade da forma de onda que mais se assemelha ao som do seu zumbido.",
   "frequencyControl": "Controle de Frequência",
@@ -22,5 +22,13 @@
   "waveform": "Forma de Onda",
   "aboutTool": "Sobre Esta Ferramenta",
   "aboutToolText1": "Este localizador de frequência ajuda você a identificar o tom específico do seu zumbido. A maioria das pessoas experimenta zumbido na faixa de 3.000-8.000 Hz, mas pode variar significativamente.",
-  "aboutToolText2": "Depois de identificar sua frequência, você pode usar essas informações com nossas outras ferramentas de tratamento, como o Gerador de Ruído com Entalhe, ou discutir com seu provedor de saúde."
+  "aboutToolText2": "Depois de identificar sua frequência, você pode usar essas informações com nossas outras ferramentas de tratamento, como o Gerador de Ruído com Entalhe, ou discutir com seu provedor de saúde.",
+  "howTo": "Toque e mova o controle até o som parecer com o seu zumbido. Termine com o ajuste fino e salve.",
+  "volume": "Volume",
+  "fineTune": "Ajuste fino",
+  "savePitch": "Salvar como meu tom",
+  "savedPitch": "Salvo. O mascarador tonal usará este tom.",
+  "openMasker": "Abrir mascarador tonal",
+  "bandPitch": "Tom",
+  "guided": "Difícil de ouvido? Experimente o teste guiado que compara pares de tons."
 }

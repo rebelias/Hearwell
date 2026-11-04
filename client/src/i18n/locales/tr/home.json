@@ -7,22 +7,39 @@
   "disclaimerText": "Kontrolsüz bir ortamda yapılan çevrimiçi bir işitme testi, profesyonel bir odyolog ile ses geçirmez bir kabinde yapılan kalibre edilmiş testlerin yerini alamaz. Bu bilgiler tıbbi tavsiye olarak kabul edilmemelidir. Tıbbi bir sorununuz varsa, teşhis ve tedavi için yerel doktorunuzla iletişime geçin.",
   "frequencyFinder": {
     "title": "Frekans Bulucu",
-    "description": "Birden fazla dalga formu seçeneğiyle interaktif bir kaydırıcı kullanarak tinnitus frekansınızı bulun"
+    "description": "Çınlamanın perdesini bul. Diğer araçlar bu sayıyı kullanır."
   },
   "audiometer": {
     "title": "Çevrimiçi Odyometre",
-    "description": "Profesyonel değerlendirmeler için interaktif odyogram grafiği ile eksiksiz işitme testi"
+    "description": "Her frekansı ne kadar kısık duyabildiğini ölç. Sonucu dosya olarak indir."
   },
   "tonalMasker": {
     "title": "Ton Tinnitus Maskesi",
-    "description": "Tinnitus tedavisi için genlik ve frekans modülasyonu kullanan akustik nöromodülasyon aracı"
+    "description": "Çınlamanın perdesi etrafında ses çal. Dört farklı çalma biçimi var."
   },
   "noiseGenerator": {
     "title": "Gürültü Üretici",
-    "description": "8 bantlı ekolayzer ve çevresel arka plan sesleri ile özel beyaz gürültü oluşturun"
+    "description": "Beyaz, pembe, kahverengi gürültü ve doğa sesleri. Tizini ve pesini sen ayarla."
   },
   "notchedNoise": {
     "title": "Çentikli Gürültü",
-    "description": "Tinnitus tedavisi için terapötik çentikli beyaz gürültü üretir"
-  }
+    "description": "Çınlamanın perdesi çıkarılmış gürültü. Uzun süre arka planda dinlemek için."
+  },
+  "tagline": "Tinnitus için tarayıcıda çalışan ses araçları.",
+  "steps": {
+    "find": "Perdeni bul",
+    "measure": "İşitmeni ölç",
+    "play": "Terapi sesi çal",
+    "rest": "Gürültüyle dinlen"
+  },
+  "ctaFind": "Perdeni bul",
+  "ctaTools": "Tüm araçlar",
+  "openSource": "Açık kaynak",
+  "free": "Ücretsiz",
+  "noAccount": "Hesap yok",
+  "dataStays": "Veri cihazında kalır",
+  "toolsLabel": "Araçlar",
+  "open": "Aç",
+  "startHint": "Perdeni bilmiyorsan 01'den başla.",
+  "startHere": "Buradan başla"
 }

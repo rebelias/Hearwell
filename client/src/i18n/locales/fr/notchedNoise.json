@@ -1,13 +1,13 @@
 {
-  "title": "Générateur de Bruit Entaillé",
-  "description": "Bruit thérapeutique avec votre fréquence de tinnitus supprimée",
+  "title": "Bruit Entaillé",
+  "description": "Un bruit dont une bande autour de la tonalité de votre acouphène est retirée. Pour une écoute longue et douce.",
   "howItWorks": "Comment Fonctionne le Bruit Entaillé",
   "howItWorksText": "La thérapie de bruit entaillé joue du bruit blanc avec votre fréquence de tinnitus \"entaillée\" (supprimée). La théorie suggère que cela peut aider à réduire la perception du tinnitus au fil du temps en réentraînant votre cerveau. Réglez la fréquence d'entaillage pour correspondre à votre fréquence de tinnitus.",
   "notchSettings": "Paramètres d'Entaillage",
   "notchSettingsDesc": "Configurez l'entaillage de fréquence et le type de bruit",
-  "notchFrequency": "Fréquence d'Entaillage (Votre Tinnitus)",
+  "notchFrequency": "Centre de l'encoche",
   "notchFrequencyTooltip": "Réglez cela pour correspondre au ton de votre tinnitus. Le générateur de bruit supprimera cette plage de fréquences, aidant potentiellement votre cerveau à \"oublier\" le tinnitus au fil du temps.",
-  "notchWidth": "Largeur d'Entaillage",
+  "notchWidth": "Largeur de l'encoche",
   "notchWidthTooltip": "Quelle largeur de plage de fréquences supprimer autour de votre fréquence de tinnitus. Plus large = plus de fréquences supprimées, plus étroit = ciblage plus précis.",
   "frequenciesRemoved": "Les fréquences de {{min}}Hz à {{max}}Hz seront supprimées",
   "baseNoiseType": "Type de Bruit de Base",
@@ -29,5 +29,13 @@
   "usageTip1": "Utilisez dans un environnement calme pour une efficacité maximale",
   "usageTip2": "Commencez par des séances plus courtes (15-30 minutes) et augmentez progressivement",
   "usageTip3": "La cohérence est la clé - les séances quotidiennes fonctionnent mieux que l'utilisation occasionnelle",
-  "usageTip4": "Suivez vos progrès sur plusieurs semaines"
+  "usageTip4": "Suivez vos progrès sur plusieurs semaines",
+  "howTo": "L'encoche se place sur votre tonalité enregistrée. Appuyez sur lecture et gardez un volume assez bas pour écouter longtemps.",
+  "volume": "Volume",
+  "color": "Couleur du bruit",
+  "eqLabel": "Égaliseur",
+  "noPitch": "Aucune tonalité enregistrée. Trouvez-la avec le {{finder}} ou saisissez-la ici.",
+  "bandNotch": "Encoche",
+  "noiseWord": "bruit",
+  "octave": "oct"
 }

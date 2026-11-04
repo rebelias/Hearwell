@@ -7,22 +7,39 @@
   "disclaimerText": "An online hearing test performed in an uncontrolled environment cannot replace calibrated tests performed in a sound-proof booth with a professional audiologist. This information should not be considered medical advice. If you have a medical problem, please contact your local physician for diagnosis and treatment.",
   "frequencyFinder": {
     "title": "Frequency Finder",
-    "description": "Find your tinnitus frequency using an interactive slider with multiple waveform options"
+    "description": "Find the pitch of your tinnitus. The other tools use this number."
   },
   "audiometer": {
     "title": "Online Audiometer",
-    "description": "Complete hearing test with interactive audiogram chart for professional assessments"
+    "description": "Measure how quietly you can hear each frequency. Download the result as a file."
   },
   "tonalMasker": {
     "title": "Tonal Tinnitus Masker",
-    "description": "Acoustic neuromodulation tool using amplitude and frequency modulation for tinnitus therapy"
+    "description": "Play sound around the pitch of your tinnitus. Four ways to play it."
   },
   "noiseGenerator": {
     "title": "Noise Generator",
-    "description": "Create custom white noise with 8-band equalizer and ambient background sounds"
+    "description": "White, pink and brown noise plus nature sounds. Shape the highs and lows yourself."
   },
   "notchedNoise": {
     "title": "Notched Noise",
-    "description": "Generate therapeutic notched white noise for tinnitus treatment"
-  }
+    "description": "Noise with your tinnitus pitch cut out. For long, quiet listening in the background."
+  },
+  "tagline": "Sound tools for tinnitus that run in your browser.",
+  "steps": {
+    "find": "Find your pitch",
+    "measure": "Measure your hearing",
+    "play": "Play therapy sound",
+    "rest": "Rest with noise"
+  },
+  "ctaFind": "Find your pitch",
+  "ctaTools": "All tools",
+  "openSource": "Open source",
+  "free": "Free",
+  "noAccount": "No account",
+  "dataStays": "Data stays on your device",
+  "toolsLabel": "Tools",
+  "open": "Open",
+  "startHint": "Don't know your pitch? Start with 01.",
+  "startHere": "Start here"
 }

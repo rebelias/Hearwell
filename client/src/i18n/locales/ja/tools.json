@@ -18,5 +18,13 @@
   "earSelection": "耳の選択",
   "left": "左",
   "right": "右",
-  "both": "両方"
+  "both": "両方",
+  "waveforms": {
+    "sine": "サイン波",
+    "square": "矩形波",
+    "triangle": "三角波",
+    "sawtooth": "のこぎり波",
+    "filtered": "フィルター",
+    "noise": "ノイズ"
+  }
 }
