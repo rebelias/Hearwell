@@ -48,6 +48,40 @@ afterEach(() => {
   cleanup();
 });
 
+/**
+ * AudioParam stand-in carrying the scheduling surface the real one has.
+ *
+ * Without these methods, any code that ramps a value over time rather than
+ * assigning it outright throws. That used to surface as logged errors inside
+ * otherwise-passing tests, which made the suite look healthier than it was.
+ */
+const createAudioParam = (initialValue: number) => {
+  const param = {
+    value: initialValue,
+    setValueAtTime: vi.fn((value: number) => {
+      param.value = value;
+      return param;
+    }),
+    linearRampToValueAtTime: vi.fn((value: number) => {
+      param.value = value;
+      return param;
+    }),
+    exponentialRampToValueAtTime: vi.fn((value: number) => {
+      param.value = value;
+      return param;
+    }),
+    setTargetAtTime: vi.fn((value: number) => {
+      param.value = value;
+      return param;
+    }),
+    setValueCurveAtTime: vi.fn(() => param),
+    cancelScheduledValues: vi.fn(() => param),
+    cancelAndHoldAtTime: vi.fn(() => param),
+  };
+
+  return param;
+};
+
 // Mock Web Audio API
 global.AudioContext = class MockAudioContext {
   state = 'running';
@@ -58,7 +92,9 @@ global.AudioContext = class MockAudioContext {
   createOscillator() {
     return {
       type: 'sine',
-      frequency: { value: 440 },
+      frequency: createAudioParam(440),
+      detune: createAudioParam(0),
+      onended: null,
       connect: vi.fn(),
       disconnect: vi.fn(),
       start: vi.fn(),
@@ -68,7 +104,7 @@ global.AudioContext = class MockAudioContext {
 
   createGain() {
     return {
-      gain: { value: 1 },
+      gain: createAudioParam(1),
       connect: vi.fn(),
       disconnect: vi.fn(),
     } as unknown as GainNode;
@@ -77,9 +113,10 @@ global.AudioContext = class MockAudioContext {
   createBiquadFilter() {
     return {
       type: 'lowpass',
-      frequency: { value: 1000 },
-      Q: { value: 1 },
-      gain: { value: 0 },
+      frequency: createAudioParam(1000),
+      Q: createAudioParam(1),
+      gain: createAudioParam(0),
+      detune: createAudioParam(0),
       connect: vi.fn(),
       disconnect: vi.fn(),
     } as unknown as BiquadFilterNode;
@@ -87,7 +124,7 @@ global.AudioContext = class MockAudioContext {
 
   createStereoPanner() {
     return {
-      pan: { value: 0 },
+      pan: createAudioParam(0),
       connect: vi.fn(),
       disconnect: vi.fn(),
     } as unknown as StereoPannerNode;
@@ -97,6 +134,9 @@ global.AudioContext = class MockAudioContext {
     return {
       buffer: null,
       loop: false,
+      playbackRate: createAudioParam(1),
+      detune: createAudioParam(0),
+      onended: null,
       connect: vi.fn(),
       disconnect: vi.fn(),
       start: vi.fn(),
@@ -106,7 +146,8 @@ global.AudioContext = class MockAudioContext {
 
   createConstantSource() {
     return {
-      offset: { value: 0 },
+      offset: createAudioParam(0),
+      onended: null,
       connect: vi.fn(),
       disconnect: vi.fn(),
       start: vi.fn(),

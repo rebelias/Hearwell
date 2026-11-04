@@ -2,8 +2,62 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { logError } from '@/lib/errorLogger';
 import { WaveformType } from './useAudioEngine';
 
+// How far ahead of the audio clock CR tones are queued, and how often the queue
+// is topped up. Browsers clamp timers to roughly one second in a background
+// tab, so the queue has to be deeper than that or the sequence stalls whenever
+// the tab is not in front. Keeping it short also means a slider change is heard
+// quickly rather than after a long committed run of tones.
+const CR_SCHEDULE_AHEAD_SEC = 1.5;
+const CR_PUMP_INTERVAL_MS = 200;
+
+/**
+ * Where the four CR tones sit.
+ *
+ * The default set straddles the tinnitus frequency, which is what the published
+ * protocol describes. That assumes the listener can hear above their tinnitus
+ * pitch. With a sloping high-frequency loss the upper half of the set lands in a
+ * region that returns nothing, and half the stimulation is discarded in silence
+ * without anything reporting it.
+ *
+ * Given a ceiling, the whole set is placed underneath it instead: four tones at
+ * equal ratio steps, spanning `spreadPercent` downward from just below the
+ * ceiling, so every tone falls where hearing still works.
+ */
+export function generateCRFrequencies(
+  baseFreq: number,
+  spreadPercent: number,
+  ceiling = 0
+): number[] {
+  let frequencies: number[];
+
+  if (ceiling > 0) {
+    const top = ceiling * 0.985; // small margin below the edge
+    const bottom = top * Math.max(0.2, 1 - spreadPercent / 100);
+    const step = (top / bottom) ** (1 / 3);
+    frequencies = [0, 1, 2, 3].map(i => bottom * step ** i);
+  } else {
+    const spread = (baseFreq * spreadPercent) / 100;
+    frequencies = [
+      baseFreq - spread * 1.5,
+      baseFreq - spread * 0.5,
+      baseFreq + spread * 0.5,
+      baseFreq + spread * 1.5,
+    ];
+  }
+
+  return frequencies.map(f => Math.round(Math.max(50, Math.min(20000, f))));
+}
+
 export type ModulationType = 'am' | 'fm' | 'both' | 'cr';
 export type EarSelection = 'both' | 'left' | 'right';
+export type BackgroundSound =
+  | 'none'
+  | 'white'
+  | 'pink'
+  | 'cicadas'
+  | 'birds'
+  | 'ocean'
+  | 'rain';
 
 interface TonalMaskerOptions {
   frequency?: number;
@@ -17,13 +71,17 @@ interface TonalMaskerOptions {
   crToneDuration?: number; // Duration of each tone in milliseconds (default: 200ms)
   crGapDuration?: number; // Gap between tones in milliseconds (default: 50ms)
   crFrequencySpread?: number; // Percentage spread around tinnitus frequency (default: 10%)
+  crCeiling?: number; // Upper limit for tone placement in Hz. 0 = symmetric around the tinnitus frequency
+  crCyclesOn?: number; // Stimulation cycles per block (default: 3, per the published CR protocol)
+  crCyclesOff?: number; // Silent cycles after each block (default: 2). 0 = continuous
+  crLoudnessBalance?: boolean; // Equalise perceived loudness across the tone set (default: true)
   // Randomized modulation parameters
   randomizeModulation?: boolean; // Enable randomization of modulation parameters
   modulationRateRange?: [number, number]; // Min and max modulation rate for randomization (default: [0.5, 2])
   modulationDepthRange?: [number, number]; // Min and max modulation depth for randomization (default: [30, 70])
   randomizationInterval?: number; // How often to randomize in milliseconds (default: 5000ms)
   // Background sounds
-  backgroundSound?: 'none' | 'cicadas' | 'birds' | 'ocean' | 'rain';
+  backgroundSound?: BackgroundSound;
   backgroundVolume?: number; // Background sound volume 0-100 (default: 20)
 }
 
@@ -43,9 +101,9 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
   const crIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const crToneSequenceRef = useRef<number[]>([]);
   const crCurrentIndexRef = useRef<number>(0);
-  const crOscillatorRef = useRef<OscillatorNode | null>(null);
-  const crGainRef = useRef<GainNode | null>(null);
-  const crPannerRef = useRef<StereoPannerNode | null>(null);
+  // Tones are handed to the audio clock ahead of time, so stopping has to
+  // cancel a queue rather than a single "currently playing" node.
+  const crScheduledRef = useRef<Set<OscillatorNode>>(new Set());
   const crPlayingRef = useRef<boolean>(false);
 
   // Randomized modulation refs
@@ -74,6 +132,12 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
   const crToneDurationRef = useRef<number>(options.crToneDuration ?? 200);
   const crGapDurationRef = useRef<number>(options.crGapDuration ?? 50);
   const crFrequencySpreadRef = useRef<number>(options.crFrequencySpread ?? 10);
+  const crCeilingRef = useRef<number>(options.crCeiling ?? 0);
+  const crCyclesOnRef = useRef<number>(options.crCyclesOn ?? 3);
+  const crCyclesOffRef = useRef<number>(options.crCyclesOff ?? 2);
+  const crLoudnessBalanceRef = useRef<boolean>(
+    options.crLoudnessBalance ?? true
+  );
   const randomizeModulationRef = useRef<boolean>(
     options.randomizeModulation ?? false
   );
@@ -86,9 +150,9 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
   const randomizationIntervalMsRef = useRef<number>(
     options.randomizationInterval ?? 5000
   );
-  const backgroundSoundRef = useRef<
-    'none' | 'cicadas' | 'birds' | 'ocean' | 'rain'
-  >(options.backgroundSound ?? 'none');
+  const backgroundSoundRef = useRef<BackgroundSound>(
+    options.backgroundSound ?? 'none'
+  );
   const backgroundVolumeRef = useRef<number>(options.backgroundVolume ?? 20);
 
   // Initialize refs with initial values
@@ -103,6 +167,10 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     crToneDurationRef.current = options.crToneDuration ?? 200;
     crGapDurationRef.current = options.crGapDuration ?? 50;
     crFrequencySpreadRef.current = options.crFrequencySpread ?? 10;
+    crCeilingRef.current = options.crCeiling ?? 0;
+    crCyclesOnRef.current = options.crCyclesOn ?? 3;
+    crCyclesOffRef.current = options.crCyclesOff ?? 2;
+    crLoudnessBalanceRef.current = options.crLoudnessBalance ?? true;
     randomizeModulationRef.current = options.randomizeModulation ?? false;
     modulationRateRangeRef.current = options.modulationRateRange ?? [0.5, 2];
     modulationDepthRangeRef.current = options.modulationDepthRange ?? [30, 70];
@@ -124,6 +192,10 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     options.crToneDuration,
     options.crGapDuration,
     options.crFrequencySpread,
+    options.crCeiling,
+    options.crCyclesOn,
+    options.crCyclesOff,
+    options.crLoudnessBalance,
     options.randomizeModulation,
     options.modulationRateRange,
     options.modulationDepthRange,
@@ -158,15 +230,17 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
         carrierOscRef.current = null;
       }
 
-      if (crOscillatorRef.current) {
+      // Cancel any CR tones already queued on the audio clock
+      crScheduledRef.current.forEach(oscillator => {
         try {
-          crOscillatorRef.current.stop();
+          oscillator.onended = null;
+          oscillator.stop();
         } catch {
           // Already stopped
         }
-        crOscillatorRef.current.disconnect();
-        crOscillatorRef.current = null;
-      }
+        oscillator.disconnect();
+      });
+      crScheduledRef.current.clear();
 
       if (lfoRef.current) {
         try {
@@ -223,16 +297,6 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
       if (lfoGainFMRef.current) {
         lfoGainFMRef.current.disconnect();
         lfoGainFMRef.current = null;
-      }
-
-      if (crGainRef.current) {
-        crGainRef.current.disconnect();
-        crGainRef.current = null;
-      }
-
-      if (crPannerRef.current) {
-        crPannerRef.current.disconnect();
-        crPannerRef.current = null;
       }
 
       if (backgroundGainRef.current) {
@@ -296,23 +360,6 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     }
   };
 
-  // Generate CR tone frequencies: 2 below and 2 above tinnitus frequency
-  const generateCRFrequencies = (
-    baseFreq: number,
-    spreadPercent: number
-  ): number[] => {
-    const spread = (baseFreq * spreadPercent) / 100;
-    // Generate 4 frequencies: 2 below, 2 above
-    const frequencies = [
-      baseFreq - spread * 1.5, // Lower frequency 1
-      baseFreq - spread * 0.5, // Lower frequency 2
-      baseFreq + spread * 0.5, // Higher frequency 1
-      baseFreq + spread * 1.5, // Higher frequency 2
-    ];
-    // Ensure frequencies are within valid range (50-20000 Hz)
-    return frequencies.map(f => Math.max(50, Math.min(20000, f)));
-  };
-
   // Shuffle array using Fisher-Yates algorithm
   const shuffleArray = <T>(array: T[]): T[] => {
     const shuffled = [...array];
@@ -323,121 +370,104 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     return shuffled;
   };
 
+  // A-weighting curve (IEC 61672), used inverted to balance the CR tone set.
+  // The ear is not equally sensitive across the spread, so identical gain makes
+  // the highest tone audibly quieter than the lowest — which defeats the point
+  // of stimulating the four frequency regions comparably.
+  const aWeightingDb = (f: number): number => {
+    const f2 = f * f;
+    const ra =
+      (12194 ** 2 * f2 * f2) /
+      ((f2 + 20.6 ** 2) *
+        Math.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) *
+        (f2 + 12194 ** 2));
+    return 20 * Math.log10(ra) + 2.0;
+  };
+
+  // Multiplier that makes `freq` sound about as loud as `refFreq`.
+  // Clamped so balancing can never run away from the user's volume setting.
+  const loudnessBalancedGain = (freq: number, refFreq: number): number => {
+    if (!crLoudnessBalanceRef.current) {
+      return 1;
+    }
+    const deltaDb = aWeightingDb(refFreq) - aWeightingDb(freq);
+    return Math.max(0.5, Math.min(2, 10 ** (deltaDb / 20)));
+  };
+
   // Play a single CR tone
-  const playCRTone = async (frequency: number): Promise<void> => {
-    return new Promise((resolve, reject) => {
-      const executeTone = async () => {
-        try {
-          const ctx = initAudioContext();
+  // Place one CR tone on the audio clock at an exact time.
+  //
+  // Two things matter here. The tone starts at `startTime` rather than whenever
+  // a timer happens to fire, and its level is ramped in and out instead of
+  // switching on at full amplitude. Starting or stopping a wave instantly is a
+  // step change in the signal, and a step is heard as a click. That click is
+  // broadband, so it carries even at frequencies the listener cannot otherwise
+  // hear, and it is most obvious when a single ear is selected.
+  const scheduleCRTone = (
+    ctx: AudioContext,
+    frequency: number,
+    startTime: number,
+    durationSec: number
+  ) => {
+    const oscillator = ctx.createOscillator();
+    const waveformType =
+      waveformRef.current === 'filtered' ? 'sine' : waveformRef.current;
+    oscillator.type = waveformType as OscillatorType;
+    oscillator.frequency.value = frequency;
 
-          if (ctx.state === 'suspended') {
-            await resumeAudioContext();
-          }
+    // Balanced so every tone in the set lands at a comparable loudness rather
+    // than a comparable signal level
+    const peak = Math.min(
+      1,
+      (volumeRef.current / 100) *
+        loudnessBalancedGain(frequency, frequencyRef.current)
+    );
 
-          // Stop any currently playing CR tone
-          if (crOscillatorRef.current) {
-            try {
-              crOscillatorRef.current.stop();
-            } catch {
-              // Already stopped
-            }
-            crOscillatorRef.current.disconnect();
-          }
+    // Long enough to remove the click, short enough to keep the tone's edges
+    // crisp; never more than a quarter of the tone itself.
+    const fade = Math.min(0.008, durationSec / 4);
 
-          if (crGainRef.current) {
-            crGainRef.current.disconnect();
-          }
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(peak, startTime + fade);
+    gain.gain.setValueAtTime(peak, startTime + durationSec - fade);
+    gain.gain.linearRampToValueAtTime(0, startTime + durationSec);
 
-          if (crPannerRef.current) {
-            crPannerRef.current.disconnect();
-          }
+    const panner = ctx.createStereoPanner();
+    if (earSelectionRef.current === 'left') {
+      panner.pan.value = -1;
+    } else if (earSelectionRef.current === 'right') {
+      panner.pan.value = 1;
+    } else {
+      panner.pan.value = 0;
+    }
 
-          // Create oscillator for this tone
-          const oscillator = ctx.createOscillator();
-          const waveformType =
-            waveformRef.current === 'filtered' ? 'sine' : waveformRef.current;
-          oscillator.type = waveformType as OscillatorType;
-          oscillator.frequency.value = frequency;
+    let filter: BiquadFilterNode | null = null;
+    if (waveformRef.current === 'filtered') {
+      filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 1000;
+      filter.Q.value = 1;
+      oscillator.connect(filter);
+      filter.connect(gain);
+    } else {
+      oscillator.connect(gain);
+    }
 
-          // Create gain node
-          const gain = ctx.createGain();
-          gain.gain.value = volumeRef.current / 100;
+    gain.connect(panner);
+    panner.connect(ctx.destination);
 
-          // Create panner
-          const panner = ctx.createStereoPanner();
-          if (earSelectionRef.current === 'left') {
-            panner.pan.value = -1;
-          } else if (earSelectionRef.current === 'right') {
-            panner.pan.value = 1;
-          } else {
-            panner.pan.value = 0;
-          }
+    oscillator.start(startTime);
+    oscillator.stop(startTime + durationSec + 0.01);
 
-          // Apply filter if needed
-          if (waveformRef.current === 'filtered') {
-            const filter = ctx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.value = 1000;
-            filter.Q.value = 1;
-            oscillator.connect(filter);
-            filter.connect(gain);
-          } else {
-            oscillator.connect(gain);
-          }
-
-          gain.connect(panner);
-          panner.connect(ctx.destination);
-
-          // Store references
-          crOscillatorRef.current = oscillator;
-          crGainRef.current = gain;
-          crPannerRef.current = panner;
-
-          // Start oscillator
-          oscillator.start();
-
-          // Stop after tone duration
-          setTimeout(() => {
-            try {
-              oscillator.stop();
-              oscillator.disconnect();
-            } catch {
-              // Already stopped
-            }
-            if (crGainRef.current) {
-              crGainRef.current.disconnect();
-            }
-            if (crPannerRef.current) {
-              crPannerRef.current.disconnect();
-            }
-            if (crOscillatorRef.current === oscillator) {
-              crOscillatorRef.current = null;
-            }
-            if (crGainRef.current === gain) {
-              crGainRef.current = null;
-            }
-            if (crPannerRef.current === panner) {
-              crPannerRef.current = null;
-            }
-            resolve();
-          }, crToneDurationRef.current);
-        } catch (error) {
-          logError(
-            error instanceof Error
-              ? error
-              : new Error('Failed to play CR tone'),
-            {
-              hook: 'useTonalMasker',
-              operation: 'playCRTone',
-              frequency,
-            }
-          );
-          reject(error);
-        }
-      };
-
-      executeTone();
-    });
+    crScheduledRef.current.add(oscillator);
+    oscillator.onended = () => {
+      crScheduledRef.current.delete(oscillator);
+      oscillator.disconnect();
+      filter?.disconnect();
+      gain.disconnect();
+      panner.disconnect();
+    };
   };
 
   // Load audio file and cache it
@@ -473,6 +503,48 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
       );
       throw error;
     }
+  };
+
+  // Broadband noise for the white/pink background options. Generated rather
+  // than fetched so that pairing CR with white or pink noise — the combination
+  // people most often reach for — works in one place, offline, with no second
+  // tool open in another tab.
+  const createNoiseBuffer = (type: 'white' | 'pink'): AudioBuffer => {
+    const ctx = initAudioContext();
+    const length = ctx.sampleRate * 4;
+    const buffer = ctx.createBuffer(2, length, ctx.sampleRate);
+
+    for (let channel = 0; channel < 2; channel++) {
+      const data = buffer.getChannelData(channel);
+
+      if (type === 'pink') {
+        // Paul Kellet's pink noise approximation (as used in useNoiseGenerator)
+        let b0 = 0,
+          b1 = 0,
+          b2 = 0,
+          b3 = 0,
+          b4 = 0,
+          b5 = 0,
+          b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.969 * b2 + white * 0.153852;
+          b3 = 0.8665 * b3 + white * 0.3104856;
+          b4 = 0.55 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.016898;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+          b6 = white * 0.115926;
+        }
+      } else {
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
+    }
+
+    return buffer;
   };
 
   // Create background sound buffer procedurally (fallback if files not available)
@@ -691,17 +763,24 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
       };
 
       let buffer: AudioBuffer;
-      const filename = soundFiles[backgroundSoundRef.current];
+      const selected = backgroundSoundRef.current;
 
-      // Try to load the audio file
-      try {
-        buffer = await loadAudioFile(filename);
-      } catch {
-        // Fallback to procedural generation if file not found
-        console.warn(
-          `Audio file not found: ${filename}, using procedural generation`
-        );
-        buffer = createBackgroundSoundBuffer(backgroundSoundRef.current, 10);
+      if (selected === 'white' || selected === 'pink') {
+        // Broadband noise is synthesised, never fetched
+        buffer = createNoiseBuffer(selected);
+      } else {
+        const filename = soundFiles[selected];
+
+        // Try to load the audio file
+        try {
+          buffer = await loadAudioFile(filename);
+        } catch {
+          // Fallback to procedural generation if file not found
+          console.warn(
+            `Audio file not found: ${filename}, using procedural generation`
+          );
+          buffer = createBackgroundSoundBuffer(selected, 10);
+        }
       }
 
       const source = ctx.createBufferSource();
@@ -882,50 +961,76 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
       // Generate the 4 frequencies
       const frequencies = generateCRFrequencies(
         frequencyRef.current,
-        crFrequencySpreadRef.current
+        crFrequencySpreadRef.current,
+        crCeilingRef.current
       );
 
       // Create randomized sequence
       crToneSequenceRef.current = shuffleArray(frequencies);
       crCurrentIndexRef.current = 0;
 
-      // Play tones in sequence
-      const playNextTone = async () => {
+      // One cycle is a full pass through the shuffled tone set. The published CR
+      // protocol is intermittent rather than continuous: a block of stimulation
+      // cycles is followed by silent cycles, which is what lets the
+      // desynchronised state settle instead of re-entraining to the stimulus.
+      let cyclesSinceRest = 0;
+
+      // Where the next tone belongs on the audio clock. Each tone's position is
+      // derived from this running total rather than from when a timer fired, so
+      // spacing stays exact and errors cannot accumulate.
+      let nextToneTime = ctx.currentTime + 0.05;
+
+      const pump = () => {
         if (!crPlayingRef.current || modulationTypeRef.current !== 'cr') {
           return;
         }
 
-        // Play current tone
-        await playCRTone(crToneSequenceRef.current[crCurrentIndexRef.current]);
-
-        if (!crPlayingRef.current || modulationTypeRef.current !== 'cr') {
-          return;
+        // If the tab was suspended long enough for the queue to fall behind the
+        // audio clock, resume from now. Scheduling the backlog instead would
+        // hand the output a burst of tones whose start times have all passed,
+        // and Web Audio plays those immediately, one on top of another.
+        if (nextToneTime < ctx.currentTime) {
+          nextToneTime = ctx.currentTime + 0.05;
         }
 
-        // Wait for gap duration
-        await new Promise(resolve =>
-          setTimeout(resolve, crGapDurationRef.current)
-        );
+        while (nextToneTime < ctx.currentTime + CR_SCHEDULE_AHEAD_SEC) {
+          const toneSec = crToneDurationRef.current / 1000;
+          const gapSec = crGapDurationRef.current / 1000;
 
-        if (!crPlayingRef.current || modulationTypeRef.current !== 'cr') {
-          return;
+          scheduleCRTone(
+            ctx,
+            crToneSequenceRef.current[crCurrentIndexRef.current],
+            nextToneTime,
+            toneSec
+          );
+          nextToneTime += toneSec + gapSec;
+
+          crCurrentIndexRef.current++;
+          if (crCurrentIndexRef.current >= crToneSequenceRef.current.length) {
+            // Reshuffle for next cycle
+            crToneSequenceRef.current = shuffleArray(frequencies);
+            crCurrentIndexRef.current = 0;
+            cyclesSinceRest++;
+
+            // Rest block: leave a silent gap the length of crCyclesOff cycles
+            const cyclesOff = crCyclesOffRef.current;
+            if (cyclesOff > 0 && cyclesSinceRest >= crCyclesOnRef.current) {
+              cyclesSinceRest = 0;
+              nextToneTime +=
+                crToneSequenceRef.current.length *
+                (toneSec + gapSec) *
+                cyclesOff;
+            }
+          }
         }
-
-        // Move to next tone (or reshuffle if at end)
-        crCurrentIndexRef.current++;
-        if (crCurrentIndexRef.current >= crToneSequenceRef.current.length) {
-          // Reshuffle for next cycle
-          crToneSequenceRef.current = shuffleArray(frequencies);
-          crCurrentIndexRef.current = 0;
-        }
-
-        // Continue playing
-        playNextTone();
       };
 
-      // Start playing
+      // Start playing. The timer only tops the queue up; it never decides when a
+      // tone sounds, so clamping it in a background tab cannot distort the
+      // protocol.
       crPlayingRef.current = true;
-      playNextTone();
+      pump();
+      crIntervalRef.current = setInterval(pump, CR_PUMP_INTERVAL_MS);
     } catch (error) {
       logError(
         error instanceof Error
@@ -1118,29 +1223,22 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     crPlayingRef.current = false;
 
     if (crIntervalRef.current) {
-      clearTimeout(crIntervalRef.current);
+      clearInterval(crIntervalRef.current);
       crIntervalRef.current = null;
     }
 
-    if (crOscillatorRef.current) {
+    // Tones are queued ahead of the audio clock, so stopping means cancelling
+    // what has already been handed over, not just breaking out of a loop.
+    crScheduledRef.current.forEach(oscillator => {
       try {
-        crOscillatorRef.current.stop();
+        oscillator.onended = null;
+        oscillator.stop();
       } catch {
         // Already stopped
       }
-      crOscillatorRef.current.disconnect();
-      crOscillatorRef.current = null;
-    }
-
-    if (crGainRef.current) {
-      crGainRef.current.disconnect();
-      crGainRef.current = null;
-    }
-
-    if (crPannerRef.current) {
-      crPannerRef.current.disconnect();
-      crPannerRef.current = null;
-    }
+      oscillator.disconnect();
+    });
+    crScheduledRef.current.clear();
 
     // Stop continuous modulation modes
     if (carrierOscRef.current) {
@@ -1479,6 +1577,29 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     }
   };
 
+  const updateCRCeiling = (ceiling: number) => {
+    crCeilingRef.current = ceiling;
+    // Restart so the new placement takes effect on the next block
+    if (isPlaying && modulationTypeRef.current === 'cr') {
+      stop();
+      setTimeout(() => {
+        play();
+      }, 50);
+    }
+  };
+
+  const updateCRCyclesOn = (cycles: number) => {
+    crCyclesOnRef.current = cycles;
+  };
+
+  const updateCRCyclesOff = (cycles: number) => {
+    crCyclesOffRef.current = cycles;
+  };
+
+  const updateCRLoudnessBalance = (enabled: boolean) => {
+    crLoudnessBalanceRef.current = enabled;
+  };
+
   const updateRandomizeModulation = (enabled: boolean) => {
     randomizeModulationRef.current = enabled;
     if (enabled && isPlaying && modulationTypeRef.current !== 'cr') {
@@ -1509,9 +1630,7 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     }
   };
 
-  const updateBackgroundSound = async (
-    sound: 'none' | 'cicadas' | 'birds' | 'ocean' | 'rain'
-  ) => {
+  const updateBackgroundSound = async (sound: BackgroundSound) => {
     backgroundSoundRef.current = sound;
     if (isPlaying) {
       stopBackgroundSound();
@@ -1549,6 +1668,10 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     updateCRToneDuration,
     updateCRGapDuration,
     updateCRFrequencySpread,
+    updateCRCeiling,
+    updateCRCyclesOn,
+    updateCRCyclesOff,
+    updateCRLoudnessBalance,
     updateRandomizeModulation,
     updateModulationRateRange,
     updateModulationDepthRange,
