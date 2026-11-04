@@ -5,6 +5,7 @@ test.describe('Noise Generator', () => {
     // Accept disclaimer before each test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -22,14 +23,14 @@ test.describe('Noise Generator', () => {
 
   test('should have equalizer sliders', async ({ page }) => {
     // Look for EQ sliders (8 bands)
-    const sliders = page.locator('input[type="range"]');
+    const sliders = page.locator('[role="slider"]');
     const count = await sliders.count();
     expect(count).toBeGreaterThan(0);
   });
 
   test('should have noise preset buttons', async ({ page }) => {
     // Look for preset buttons (White, Pink, Brown, etc.)
-    const whiteButton = page.getByRole('button', { name: /white/i });
+    const whiteButton = page.getByRole('radio', { name: /white/i });
     await expect(whiteButton).toBeVisible();
   });
 

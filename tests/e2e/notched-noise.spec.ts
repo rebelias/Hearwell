@@ -5,6 +5,7 @@ test.describe('Notched Noise', () => {
     // Accept disclaimer before each test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -21,7 +22,7 @@ test.describe('Notched Noise', () => {
   });
 
   test('should have 10-band equalizer sliders', async ({ page }) => {
-    const sliders = page.locator('input[type="range"]');
+    const sliders = page.locator('[role="slider"]');
     const count = await sliders.count();
     // Should have at least 10 sliders for the EQ bands, plus volume slider
     expect(count).toBeGreaterThanOrEqual(10);
@@ -35,12 +36,10 @@ test.describe('Notched Noise', () => {
     await expect(whiteOption.first()).toBeVisible();
   });
 
-  test('should have stereo width control', async ({ page }) => {
+  test('should have ear selection', async ({ page }) => {
     // Look for stereo width selector (Mono, Narrow, Normal, Wide)
-    const stereoControl = page
-      .getByRole('radio', { name: /mono|narrow|normal|wide/i })
-      .or(page.getByRole('button', { name: /mono|narrow|normal|wide/i }));
-    await expect(stereoControl.first()).toBeVisible();
+    const earControl = page.getByTestId('button-ear-both');
+    await expect(earControl).toBeVisible();
   });
 
   test('should play notched noise when play button is clicked', async ({

@@ -5,6 +5,7 @@ test.describe('Frequency Finder', () => {
     // Accept disclaimer before each test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -30,7 +31,7 @@ test.describe('Frequency Finder', () => {
 
   test('should have frequency slider', async ({ page }) => {
     // Look for slider input (frequency control)
-    const slider = page.locator('input[type="range"]').first();
+    const slider = page.locator('[role="slider"]').first();
     await expect(slider).toBeVisible();
   });
 

@@ -7,6 +7,7 @@ test.describe('Complete User Journey', () => {
     // Accept disclaimer before test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -18,7 +19,11 @@ test.describe('Complete User Journey', () => {
     await expect(page).toHaveTitle(/HearWell.*Free.*Hearing/i);
 
     // Step 3: Navigate to Frequency Finder
-    await page.getByRole('link', { name: /frequency finder/i }).click();
+    await page
+      .getByRole('navigation')
+      .first()
+      .getByRole('link', { name: /frequency finder/i })
+      .click();
     await expect(page).toHaveURL(/frequency-finder/);
 
     // Step 4: Use Frequency Finder
@@ -27,11 +32,16 @@ test.describe('Complete User Journey', () => {
     await page.waitForTimeout(500);
 
     // Step 5: Adjust frequency
-    const frequencySlider = page.locator('input[type="range"]').first();
-    await frequencySlider.fill('5000');
+    const frequencyInput = page.getByTestId('input-frequency');
+    await frequencyInput.fill('5000');
+    await expect(frequencyInput).toHaveValue('5000');
 
     // Step 6: Navigate to Audiometer
-    await page.getByRole('link', { name: /audiometer/i }).click();
+    await page
+      .getByRole('navigation')
+      .first()
+      .getByRole('link', { name: /audiometer/i })
+      .click();
     await expect(page).toHaveURL(/audiometer/);
 
     // Step 7: Perform quick hearing test
@@ -46,11 +56,15 @@ test.describe('Complete User Journey', () => {
     }
 
     // Step 8: Navigate to Tonal Masker
-    await page.getByRole('link', { name: /tonal masker/i }).click();
+    await page
+      .getByRole('navigation')
+      .first()
+      .getByRole('link', { name: /tonal masker/i })
+      .click();
     await expect(page).toHaveURL(/tonal-masker/);
 
     // Step 9: Start therapy
-    const therapyPlayButton = page.getByRole('button', { name: /play|start/i });
+    const therapyPlayButton = page.getByTestId('button-play-pause');
     await therapyPlayButton.click();
     await page.waitForTimeout(1000);
 
@@ -65,19 +79,18 @@ test.describe('Complete User Journey', () => {
     // Accept disclaimer before test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
     await page.goto('/');
 
     // Open language selector
-    const languageSelector = page.getByRole('button', {
-      name: /language|en|english/i,
-    });
+    const languageSelector = page.getByRole('combobox').first();
     await languageSelector.click();
 
     // Select Spanish
-    const spanishOption = page.getByRole('menuitem', {
+    const spanishOption = page.getByRole('option', {
       name: /español|spanish/i,
     });
     if (await spanishOption.isVisible()) {
@@ -85,17 +98,21 @@ test.describe('Complete User Journey', () => {
     }
 
     // Navigate to different page
-    await page.getByRole('link', { name: /audiometer|audiómetro/i }).click();
+    await page
+      .getByRole('navigation')
+      .first()
+      .getByRole('link', { name: /audiometer|audiómetro/i })
+      .click();
 
-    // Language should persist
-    const title = await page.title();
-    expect(title).toContain('HearWell');
+    // Language should persist: the audiometer page title is now Spanish
+    await expect(page).toHaveTitle(/Audiómetro/);
   });
 
   test('theme switching works across all pages', async ({ page }) => {
     // Accept disclaimer before test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -110,7 +127,11 @@ test.describe('Complete User Journey', () => {
     await expect(html).toHaveClass(/dark/);
 
     // Navigate to another page
-    await page.getByRole('link', { name: /audiometer/i }).click();
+    await page
+      .getByRole('navigation')
+      .first()
+      .getByRole('link', { name: /audiometer/i })
+      .click();
 
     // Dark mode should persist
     await expect(html).toHaveClass(/dark/);
@@ -120,6 +141,7 @@ test.describe('Complete User Journey', () => {
     // Accept disclaimer before test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -143,6 +165,7 @@ test.describe('Complete User Journey', () => {
     // Accept disclaimer before test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -161,7 +184,11 @@ test.describe('Complete User Journey', () => {
     ];
 
     for (const link of navLinks) {
-      await page.getByRole('link', { name: link.name }).click();
+      await page
+        .getByRole('navigation')
+        .first()
+        .getByRole('link', { name: link.name })
+        .click();
       await expect(page).toHaveURL(link.url);
       await page.goBack();
     }
@@ -171,6 +198,7 @@ test.describe('Complete User Journey', () => {
     // Accept disclaimer before test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });

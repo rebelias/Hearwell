@@ -5,6 +5,7 @@ test.describe('Tonal Masker', () => {
     // Accept disclaimer before each test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -21,7 +22,7 @@ test.describe('Tonal Masker', () => {
   });
 
   test('should have frequency slider', async ({ page }) => {
-    const sliders = page.locator('input[type="range"]');
+    const sliders = page.locator('[role="slider"]');
     const count = await sliders.count();
     expect(count).toBeGreaterThan(0);
   });

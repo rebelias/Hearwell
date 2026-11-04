@@ -184,8 +184,8 @@ async function drive(page: Page, l: Listener): Promise<Outcome> {
     if (state === 'results') break;
     if (++steps > 600) throw new Error('Test bitmedi: 600 adımı geçti');
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const plays: Play[] = await page.evaluate(() => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const w = window as any;
       const p = w.__plays;
       w.__plays = [];

@@ -5,6 +5,7 @@ test.describe('Audiometer', () => {
     // Accept disclaimer before each test
     await page.addInitScript(() => {
       localStorage.setItem('hearwell-disclaimer-accepted', 'true');
+      localStorage.setItem('audiometer-calibrated', 'true');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__TEST_MODE__ = true;
     });
@@ -17,13 +18,13 @@ test.describe('Audiometer', () => {
 
   test('should have test grid', async ({ page }) => {
     // Look for frequency labels (250, 500, 1000, etc.)
-    const frequencyLabel = page.getByText('250');
+    const frequencyLabel = page.getByTestId('freq-250');
     await expect(frequencyLabel).toBeVisible();
   });
 
   test('should have ear selection buttons', async ({ page }) => {
     // Look for ear selection (left, right, both)
-    const bothButton = page.getByRole('button', { name: /both/i });
+    const bothButton = page.getByRole('radio', { name: /both/i });
     await expect(bothButton).toBeVisible();
   });
 
