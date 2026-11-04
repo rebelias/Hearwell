@@ -63,7 +63,7 @@
   "usageTipsTitle": "Conseils d'Utilisation",
   "usageTipComfortableVolume": "Utilisez des niveaux de volume confortables (30-50 %).",
   "usageTipStartLowerRates": "Pour AM/FM : Commencez avec des taux de modulation faibles (0,5-2 Hz).",
-  "usageTipCrDefaults": "Pour CR : Utilisez les paramètres par défaut (ton 200 ms, pause 50 ms, dispersion 10 %).",
+  "usageTipCrDefaults": "Pour CR : ton de 200 ms, pause de 50 ms et dispersion de 20-30 % — 10 % est bien plus étroit que le protocole d'origine.",
   "usageTipDuration": "Utilisez-le 15 à 30 minutes par jour.",
   "usageTipPatience": "Les résultats peuvent prendre plusieurs semaines à apparaître.",
   "noteLabel": "Remarque :",

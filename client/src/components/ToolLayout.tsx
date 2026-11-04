@@ -1,6 +1,8 @@
 interface ToolLayoutProps {
   title: string;
   description?: string;
+  /** Full-width row above the columns. For transport controls that stay put. */
+  topPanel?: React.ReactNode;
   leftPanel: React.ReactNode;
   rightPanel?: React.ReactNode;
   children?: React.ReactNode;
@@ -9,6 +11,7 @@ interface ToolLayoutProps {
 export default function ToolLayout({
   title,
   description,
+  topPanel,
   leftPanel,
   rightPanel,
   children,
@@ -30,8 +33,18 @@ export default function ToolLayout({
         )}
       </div>
 
-      {/* Two-column layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+      {/* Full-width row above the columns */}
+      {topPanel && (
+        <div className="mb-4 space-y-3 sm:mb-6 sm:space-y-4">{topPanel}</div>
+      )}
+
+      {/* Two-column layout. Without a right panel the left one takes the
+          whole width rather than sitting in a half-width column. */}
+      <div
+        className={`grid grid-cols-1 gap-4 sm:gap-6 ${
+          rightPanel ? 'lg:grid-cols-2' : ''
+        }`}
+      >
         {/* Left column - Controls */}
         <div className="space-y-3 sm:space-y-4">{leftPanel}</div>
 

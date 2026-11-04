@@ -13,12 +13,15 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { HelpCircle, AlertTriangle, ExternalLink } from 'lucide-react';
 import WaveformSelector, { WaveformType } from '@/components/WaveformSelector';
+import SliderScale from '@/components/SliderScale';
 import AudioPlayer from '@/components/AudioPlayer';
 import { useToast } from '@/hooks/use-toast';
 import {
   useTonalMasker,
+  generateCRFrequencies,
   ModulationType,
   EarSelection,
+  BackgroundSound,
 } from '@/hooks/useTonalMasker';
 import { useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
@@ -46,7 +49,14 @@ export default function TonalMasker() {
   const [modulationType, setModulationType] = useState<ModulationType>('am');
   const [modulationRate, setModulationRate] = useState(1);
   const [modulationDepth, setModulationDepth] = useState(50);
-  const [volume, setVolume] = useState(30);
+  // Kaydediliyor çünkü bu değer terapinin gerçekte hangi seviyede çaldığını
+  // belirliyor, ve erişim/eşik testinin bunu bilmesi gerekiyor. Elle eşitlemeye
+  // bırakıldığında tutarlı biçimde yanlış giriliyordu.
+  const [volume, setVolume] = useState(() => {
+    const saved = localStorage.getItem('tonal-masker-volume');
+    const parsed = saved ? parseInt(saved, 10) : NaN;
+    return parsed >= 0 && parsed <= 100 ? parsed : 30;
+  });
   const [waveform, setWaveform] = useState<WaveformType>('sine');
   const [earSelection, setEarSelection] = useState<EarSelection>('both');
   const [crToneDuration, setCrToneDuration] = useState(200);
@@ -60,9 +70,14 @@ export default function TonalMasker() {
     [number, number]
   >([30, 70]);
   const [randomizationInterval, setRandomizationInterval] = useState(5000);
-  const [backgroundSound, setBackgroundSound] = useState<
-    'none' | 'cicadas' | 'birds' | 'ocean' | 'rain'
-  >('none');
+  const [backgroundSound, setBackgroundSound] =
+    useState<BackgroundSound>('none');
+  const [crRestPeriods, setCrRestPeriods] = useState(true);
+  const [crCeiling, setCrCeiling] = useState(() => {
+    const saved = localStorage.getItem('hearing-ceiling');
+    const parsed = saved ? parseInt(saved, 10) : 0;
+    return parsed >= 500 && parsed <= 20000 ? parsed : 0;
+  });
   const [backgroundVolume, setBackgroundVolume] = useState(20);
   const [hasFrequency, setHasFrequency] = useState(() => {
     return localStorage.getItem('tinnitus-frequency') !== null;
@@ -80,6 +95,8 @@ export default function TonalMasker() {
     crToneDuration,
     crGapDuration,
     crFrequencySpread,
+    crCeiling,
+    crCyclesOff: crRestPeriods ? 2 : 0,
     randomizeModulation,
     modulationRateRange,
     modulationDepthRange,
@@ -229,6 +246,23 @@ export default function TonalMasker() {
   }, [randomizationInterval]);
 
   useEffect(() => {
+    audioEngine.updateCRCyclesOff(crRestPeriods ? 2 : 0);
+  }, [crRestPeriods]);
+
+  useEffect(() => {
+    localStorage.setItem('tonal-masker-volume', String(volume));
+  }, [volume]);
+
+  useEffect(() => {
+    if (crCeiling > 0) {
+      localStorage.setItem('hearing-ceiling', String(crCeiling));
+    } else {
+      localStorage.removeItem('hearing-ceiling');
+    }
+    audioEngine.updateCRCeiling(crCeiling);
+  }, [crCeiling]);
+
+  useEffect(() => {
     audioEngine.updateBackgroundSound(backgroundSound);
   }, [backgroundSound]);
 
@@ -252,7 +286,10 @@ export default function TonalMasker() {
     }
   };
 
-  const leftPanel = (
+  // Transport, plus a readout of what is actually playing. Full width at the
+  // top so the primary action and the current state stay in view instead of
+  // scrolling away above the settings that feed them.
+  const topPanel = (
     <>
       {!hasFrequency && (
         <Alert variant="destructive">
@@ -271,23 +308,40 @@ export default function TonalMasker() {
       )}
 
       <Card>
+        <CardContent className="flex flex-col items-center gap-4 py-4 sm:flex-row sm:justify-between sm:gap-6">
+          <AudioPlayer
+            isPlaying={audioEngine.isPlaying}
+            onPlayPause={handlePlay}
+            volume={volume}
+            onVolumeChange={setVolume}
+            showVolume
+          />
+          <div
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground"
+            data-testid="text-transport-summary"
+          >
+            <span className="font-display text-lg font-semibold text-primary">
+              {t('tonalMasker:frequencyValue', { value: frequency })}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{t(`tonalMasker:${modulationType}`)}</span>
+            <span aria-hidden="true">·</span>
+            <span>{t(`tools:${earSelection}`)}</span>
+          </div>
+        </CardContent>
+      </Card>
+    </>
+  );
+
+  const controlsPanel = (
+    <>
+      <Card>
         <CardHeader>
           <CardTitle>{t('tonalMasker:controls')}</CardTitle>
           <CardDescription>{t('tonalMasker:playbackSettings')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* Playback Controls - Top */}
-          <div className="flex justify-center pb-4 border-b">
-            <AudioPlayer
-              isPlaying={audioEngine.isPlaying}
-              onPlayPause={handlePlay}
-              volume={volume}
-              onVolumeChange={setVolume}
-              showVolume
-            />
-          </div>
-
-          {/* Modulation Type - Right below playback */}
+          {/* Modulation Type */}
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium">
@@ -380,12 +434,16 @@ export default function TonalMasker() {
                   className="w-full"
                   data-testid="slider-modulation-rate"
                 />
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>0.1 Hz</span>
-                  <span>1 Hz</span>
-                  <span>5 Hz</span>
-                  <span>10 Hz</span>
-                </div>
+                <SliderScale
+                  min={0.1}
+                  max={10}
+                  ticks={[
+                    { value: 0.1, label: '0.1 Hz' },
+                    { value: 1, label: '1 Hz' },
+                    { value: 5, label: '5 Hz' },
+                    { value: 10, label: '10 Hz' },
+                  ]}
+                />
               </div>
 
               <div className="space-y-3">
@@ -418,13 +476,17 @@ export default function TonalMasker() {
                   className="w-full"
                   data-testid="slider-modulation-depth"
                 />
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>0%</span>
-                  <span>25%</span>
-                  <span>50%</span>
-                  <span>75%</span>
-                  <span>100%</span>
-                </div>
+                <SliderScale
+                  min={0}
+                  max={100}
+                  ticks={[
+                    { value: 0, label: '0%' },
+                    { value: 25, label: '25%' },
+                    { value: 50, label: '50%' },
+                    { value: 75, label: '75%' },
+                    { value: 100, label: '100%' },
+                  ]}
+                />
               </div>
             </>
           )}
@@ -461,12 +523,16 @@ export default function TonalMasker() {
                   className="w-full"
                   data-testid="slider-cr-tone-duration"
                 />
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>50 ms</span>
-                  <span>200 ms</span>
-                  <span>500 ms</span>
-                  <span>1000 ms</span>
-                </div>
+                <SliderScale
+                  min={50}
+                  max={1000}
+                  ticks={[
+                    { value: 50, label: '50 ms' },
+                    { value: 200, label: '200 ms' },
+                    { value: 500, label: '500 ms' },
+                    { value: 1000, label: '1000 ms' },
+                  ]}
+                />
               </div>
 
               <div className="space-y-3">
@@ -499,12 +565,16 @@ export default function TonalMasker() {
                   className="w-full"
                   data-testid="slider-cr-gap-duration"
                 />
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>0 ms</span>
-                  <span>50 ms</span>
-                  <span>200 ms</span>
-                  <span>500 ms</span>
-                </div>
+                <SliderScale
+                  min={0}
+                  max={500}
+                  ticks={[
+                    { value: 0, label: '0 ms' },
+                    { value: 50, label: '50 ms' },
+                    { value: 200, label: '200 ms' },
+                    { value: 500, label: '500 ms' },
+                  ]}
+                />
               </div>
 
               <div className="space-y-3">
@@ -537,11 +607,108 @@ export default function TonalMasker() {
                   className="w-full"
                   data-testid="slider-cr-frequency-spread"
                 />
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>1%</span>
-                  <span>10%</span>
-                  <span>25%</span>
-                  <span>50%</span>
+                <SliderScale
+                  min={1}
+                  max={50}
+                  ticks={[
+                    { value: 1, label: '1%' },
+                    { value: 10, label: '10%' },
+                    { value: 25, label: '25%' },
+                    { value: 50, label: '50%' },
+                  ]}
+                />
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium">
+                    {t('tonalMasker:crRestPeriods')}
+                  </span>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                      <p className="text-sm">
+                        {t('tonalMasker:crRestPeriodsTooltip')}
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant={crRestPeriods ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setCrRestPeriods(true)}
+                    data-testid="button-cr-rest-on"
+                  >
+                    {t('tonalMasker:crRestPeriodsOn')}
+                  </Button>
+                  <Button
+                    variant={!crRestPeriods ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setCrRestPeriods(false)}
+                    data-testid="button-cr-rest-off"
+                  >
+                    {t('tonalMasker:crRestPeriodsOff')}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium">
+                    {t('tonalMasker:crCeiling')}
+                  </span>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                      <p className="text-sm">
+                        {t('tonalMasker:crCeilingTooltip')}
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <input
+                  type="number"
+                  value={crCeiling || ''}
+                  placeholder={t('tonalMasker:crCeilingOff')}
+                  onChange={e => {
+                    const parsed = parseInt(e.target.value, 10);
+                    if (Number.isNaN(parsed)) {
+                      setCrCeiling(0);
+                    } else if (parsed >= 500 && parsed <= 20000) {
+                      setCrCeiling(parsed);
+                    }
+                  }}
+                  min={500}
+                  max={20000}
+                  step={50}
+                  aria-label={t('tonalMasker:crCeiling')}
+                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  data-testid="input-cr-ceiling"
+                />
+              </div>
+
+              {/* What is actually being played. Without this the tone set is
+                  invisible, and a set that lands outside the listener's hearing
+                  looks identical to one that works. */}
+              <div className="rounded-md bg-muted/60 px-3 py-2">
+                <div className="text-xs text-muted-foreground mb-1">
+                  {t('tonalMasker:crTones')}
+                </div>
+                <div
+                  className="font-display text-sm font-semibold text-primary"
+                  data-testid="text-cr-tones"
+                >
+                  {generateCRFrequencies(
+                    frequency,
+                    crFrequencySpread,
+                    crCeiling
+                  ).join(' · ')}{' '}
+                  Hz
                 </div>
               </div>
             </>
@@ -711,17 +878,24 @@ export default function TonalMasker() {
                         step={500}
                         className="w-full"
                       />
-                      <div className="flex justify-between text-xs text-muted-foreground">
-                        <span>
-                          {t('tonalMasker:secondsValue', { value: 1 })}
-                        </span>
-                        <span>
-                          {t('tonalMasker:secondsValue', { value: 5 })}
-                        </span>
-                        <span>
-                          {t('tonalMasker:secondsValue', { value: 10 })}
-                        </span>
-                      </div>
+                      <SliderScale
+                        min={1000}
+                        max={10000}
+                        ticks={[
+                          {
+                            value: 1000,
+                            label: t('tonalMasker:secondsValue', { value: 1 }),
+                          },
+                          {
+                            value: 5000,
+                            label: t('tonalMasker:secondsValue', { value: 5 }),
+                          },
+                          {
+                            value: 10000,
+                            label: t('tonalMasker:secondsValue', { value: 10 }),
+                          },
+                        ]}
+                      />
                     </div>
                   </>
                 )}
@@ -747,18 +921,26 @@ export default function TonalMasker() {
               </Tooltip>
             </div>
             <div className="flex flex-wrap gap-2">
-              {(['none', 'cicadas', 'birds', 'ocean', 'rain'] as const).map(
-                sound => (
-                  <Button
-                    key={sound}
-                    variant={backgroundSound === sound ? 'default' : 'outline'}
-                    size="sm"
-                    onClick={() => setBackgroundSound(sound)}
-                  >
-                    {t(`tonalMasker:${sound}`)}
-                  </Button>
-                )
-              )}
+              {(
+                [
+                  'none',
+                  'white',
+                  'pink',
+                  'cicadas',
+                  'birds',
+                  'ocean',
+                  'rain',
+                ] as const
+              ).map(sound => (
+                <Button
+                  key={sound}
+                  variant={backgroundSound === sound ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setBackgroundSound(sound)}
+                >
+                  {t(`tonalMasker:${sound}`)}
+                </Button>
+              ))}
             </div>
             {backgroundSound !== 'none' && (
               <div className="space-y-3">
@@ -785,7 +967,11 @@ export default function TonalMasker() {
           </div>
         </CardContent>
       </Card>
+    </>
+  );
 
+  const tonePanel = (
+    <>
       <Card>
         <CardHeader>
           <CardTitle>{t('tonalMasker:toneSettings')}</CardTitle>
@@ -809,12 +995,37 @@ export default function TonalMasker() {
                   </TooltipContent>
                 </Tooltip>
               </div>
-              <span
-                className="text-2xl font-display font-bold text-primary"
+              {/* Editable: dragging a 50-20000 Hz track cannot reliably land on
+                  a specific tinnitus frequency, so allow typing it directly */}
+              <div
+                className="flex items-center gap-1"
                 data-testid="text-frequency"
               >
-                {frequency} Hz
-              </span>
+                <input
+                  type="number"
+                  value={frequency}
+                  onChange={e => {
+                    const parsed = parseInt(e.target.value, 10);
+                    if (
+                      !Number.isNaN(parsed) &&
+                      parsed >= 50 &&
+                      parsed <= 20000
+                    ) {
+                      setFrequency(parsed);
+                      setHasFrequency(true);
+                    }
+                  }}
+                  min={50}
+                  max={20000}
+                  step={10}
+                  aria-label={t('tonalMasker:baseFrequency')}
+                  className="w-28 rounded-md border border-input bg-background px-2 py-1 text-right text-2xl font-display font-bold text-primary"
+                  data-testid="input-frequency"
+                />
+                <span className="text-2xl font-display font-bold text-primary">
+                  Hz
+                </span>
+              </div>
             </div>
             <Slider
               value={[frequency]}
@@ -828,13 +1039,19 @@ export default function TonalMasker() {
               className="w-full"
               data-testid="slider-frequency"
             />
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>50 Hz</span>
-              <span>1 kHz</span>
-              <span>5 kHz</span>
-              <span>10 kHz</span>
-              <span>20 kHz</span>
-            </div>
+            {/* Evenly spread marks: at true positions, 1 kHz would collide
+                with 50 Hz down at the far left of a 50-20000 Hz track */}
+            <SliderScale
+              min={50}
+              max={20000}
+              ticks={[
+                { value: 50, label: '50 Hz' },
+                { value: 5000, label: '5 kHz' },
+                { value: 10000, label: '10 kHz' },
+                { value: 15000, label: '15 kHz' },
+                { value: 20000, label: '20 kHz' },
+              ]}
+            />
           </div>
 
           <div className="space-y-3">
@@ -902,7 +1119,7 @@ export default function TonalMasker() {
     </>
   );
 
-  const rightPanel = (
+  const summaryPanel = (
     <>
       <Card className="bg-muted/50">
         <CardHeader>
@@ -1003,7 +1220,13 @@ export default function TonalMasker() {
           </div>
         </CardContent>
       </Card>
+    </>
+  );
 
+  // Explainer: reference reading, not a control. Full width at the bottom so it
+  // stops competing with the settings for a column.
+  const aboutPanel = (
+    <>
       <Card className="bg-muted/50">
         <CardHeader>
           <CardTitle>{t('tonalMasker:aboutNeuromodulation')}</CardTitle>
@@ -1049,9 +1272,17 @@ export default function TonalMasker() {
         <ToolLayout
           title={t('tonalMasker:title')}
           description={t('tonalMasker:description')}
-          leftPanel={leftPanel}
-          rightPanel={rightPanel}
-        />
+          topPanel={topPanel}
+          leftPanel={
+            <>
+              {tonePanel}
+              {summaryPanel}
+            </>
+          }
+          rightPanel={controlsPanel}
+        >
+          {aboutPanel}
+        </ToolLayout>
       </TooltipProvider>
     </>
   );

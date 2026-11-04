@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { Copy, Share2, Info, HelpCircle } from 'lucide-react';
 import WaveformSelector, { WaveformType } from '@/components/WaveformSelector';
+import SliderScale from '@/components/SliderScale';
 import AudioPlayer from '@/components/AudioPlayer';
 import { useToast } from '@/hooks/use-toast';
 import { useAudioEngine, type EarSelection } from '@/hooks/useAudioEngine';
@@ -174,13 +175,19 @@ export default function FrequencyFinder() {
               className="w-full"
               data-testid="slider-frequency"
             />
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>50 Hz</span>
-              <span>1 kHz</span>
-              <span>5 kHz</span>
-              <span>10 kHz</span>
-              <span>20 kHz</span>
-            </div>
+            {/* Evenly spread marks: at true positions, 1 kHz would collide
+                with 50 Hz down at the far left of a 50-20000 Hz track */}
+            <SliderScale
+              min={50}
+              max={20000}
+              ticks={[
+                { value: 50, label: '50 Hz' },
+                { value: 5000, label: '5 kHz' },
+                { value: 10000, label: '10 kHz' },
+                { value: 15000, label: '15 kHz' },
+                { value: 20000, label: '20 kHz' },
+              ]}
+            />
           </div>
 
           <div className="space-y-3">

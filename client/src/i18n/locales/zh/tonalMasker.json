@@ -63,7 +63,7 @@
   "usageTipsTitle": "使用提示",
   "usageTipComfortableVolume": "以舒适的音量（30-50%）使用。",
   "usageTipStartLowerRates": "对于 AM/FM：从较低的调制速率（0.5-2 Hz）开始。",
-  "usageTipCrDefaults": "对于 CR：使用默认设置（音调 200 ms、间隔 50 ms、扩散 10%）。",
+  "usageTipCrDefaults": "对于 CR：音调 200 ms、间隔 50 ms、扩散 20-30%——10% 比该模式所依据的方案窄得多。",
   "usageTipDuration": "每天使用 15-30 分钟。",
   "usageTipPatience": "结果可能需要数周时间才会出现。",
   "noteLabel": "注意：",

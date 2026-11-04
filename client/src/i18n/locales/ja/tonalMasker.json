@@ -63,7 +63,7 @@
   "usageTipsTitle": "使用のヒント",
   "usageTipComfortableVolume": "快適な音量（30〜50%）で使用してください。",
   "usageTipStartLowerRates": "AM/FM の場合：低い変調レート（0.5〜2 Hz）から始めます。",
-  "usageTipCrDefaults": "CR の場合：デフォルト設定（トーン 200 ms、間隔 50 ms、拡散 10%）を使用します。",
+  "usageTipCrDefaults": "CR の場合：トーン 200 ms、間隔 50 ms、拡散 20〜30%。10% は基になっている手法よりもかなり狭くなります。",
   "usageTipDuration": "1 日 15〜30 分使用してください。",
   "usageTipPatience": "効果が現れるまで数週間かかる場合があります。",
   "noteLabel": "注意:",
