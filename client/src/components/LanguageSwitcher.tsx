@@ -20,7 +20,11 @@ const languages = [
   { code: 'ja', name: 'Japanese', nativeName: '日本語' },
 ];
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({
+  triggerClassName = '',
+}: {
+  triggerClassName?: string;
+}) {
   const { i18n } = useTranslation();
 
   const handleLanguageChange = (lang: string) => {
@@ -33,7 +37,7 @@ export default function LanguageSwitcher() {
 
   return (
     <Select value={i18n.language} onValueChange={handleLanguageChange}>
-      <SelectTrigger className="w-[140px] h-9">
+      <SelectTrigger className={`w-[140px] h-9 ${triggerClassName}`}>
         <div className="flex items-center gap-2">
           <Globe className="h-4 w-4" />
           <SelectValue>{currentLanguage.nativeName}</SelectValue>

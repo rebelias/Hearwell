@@ -4,8 +4,8 @@
   "description": "Free hearing tests, tinnitus tools, and sound therapy. 100% private, browser-based, no account required.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#7c3aed",
+  "background_color": "#faefe3",
+  "theme_color": "#4b2536",
   "orientation": "portrait-primary",
   "categories": ["health", "medical", "lifestyle"],
   "icons": [

@@ -1,11 +1,15 @@
 import { Link, useLocation } from 'wouter';
-import { Menu, Moon, Sun, Activity } from 'lucide-react';
+import { Menu, Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 
+/*
+ * Üst şerit mürdüm renginde ve iki temada da aynı. Ana sayfanın ve Ton
+ * Maskesi'nin spektrum bandı bu şeridin hemen altından devam eder.
+ */
 export default function Navigation() {
   const [location] = useLocation();
   const { t } = useTranslation('navigation');
@@ -24,9 +28,9 @@ export default function Navigation() {
 
   const navItems = [
     { path: '/', label: t('home') },
+    { path: '/frequency-finder', label: t('frequencyFinder') },
     { path: '/audiometer', label: t('audiometer') },
     { path: '/tonal-masker', label: t('tonalMasker') },
-    { path: '/frequency-finder', label: t('frequencyFinder') },
     { path: '/noise-generator', label: t('noiseGenerator') },
     { path: '/notched-noise', label: t('notchedNoise') },
     { path: '/learn', label: t('learn') },
@@ -34,39 +38,49 @@ export default function Navigation() {
     { path: '/feedback', label: t('feedback') },
   ];
 
+  const testId = (label: string) => label.toLowerCase().replace(/\s+/g, '-');
+
   return (
-    <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 bg-[#4b2536] text-[#fbeee3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-14 gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2 hover-elevate rounded-md px-3 py-2"
+            className="font-display font-bold text-lg tracking-tight text-[#fff4ea]"
           >
-            <Activity className="h-6 w-6 text-primary" />
-            <span className="font-display font-bold text-xl">HearWell</span>
+            HearWell
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navItems.slice(1).map(item => (
-              <Link key={item.path} href={item.path}>
-                <Button
-                  variant={location === item.path ? 'default' : 'ghost'}
-                  size="sm"
-                  data-testid={`link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+          <div className="hidden lg:flex items-center gap-5 text-[13.5px]">
+            {navItems.slice(1).map(item => {
+              const active = location === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  data-testid={`link-${testId(item.label)}`}
+                  aria-current={active ? 'page' : undefined}
+                  className={`py-1 transition-colors ${
+                    active
+                      ? 'text-white shadow-[inset_0_-2px_0_#e27b5c]'
+                      : 'text-[#fbeee3]/70 hover:text-white'
+                  }`}
                 >
                   {item.label}
-                </Button>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
 
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
+          <div className="flex items-center gap-1">
+            <LanguageSwitcher triggerClassName="border-[#fbeee3]/25 bg-transparent text-[#fbeee3] w-auto gap-2" />
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
+              className="text-[#fbeee3] hover:bg-white/10 hover:text-white"
+              aria-label={isDark ? 'Light theme' : 'Dark theme'}
               data-testid="button-theme-toggle"
             >
               {isDark ? (
@@ -78,28 +92,38 @@ export default function Navigation() {
 
             {/* Mobile Menu */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
-              <SheetTrigger asChild className="md:hidden">
-                <Button variant="ghost" size="icon" data-testid="button-menu">
+              <SheetTrigger asChild className="lg:hidden">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-[#fbeee3] hover:bg-white/10 hover:text-white"
+                  aria-label="Menu"
+                  data-testid="button-menu"
+                >
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-64">
-                <div className="flex flex-col gap-2 mt-8">
-                  {navItems.map(item => (
-                    <Link
-                      key={item.path}
-                      href={item.path}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <Button
-                        variant={location === item.path ? 'default' : 'ghost'}
-                        className="w-full justify-start"
-                        data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                <div className="flex flex-col mt-8">
+                  {navItems.map(item => {
+                    const active = location === item.path;
+                    return (
+                      <Link
+                        key={item.path}
+                        href={item.path}
+                        onClick={() => setIsOpen(false)}
+                        data-testid={`link-mobile-${testId(item.label)}`}
+                        aria-current={active ? 'page' : undefined}
+                        className={`py-3 border-b text-[15px] ${
+                          active
+                            ? 'text-primary font-semibold'
+                            : 'text-foreground'
+                        }`}
                       >
                         {item.label}
-                      </Button>
-                    </Link>
-                  ))}
+                      </Link>
+                    );
+                  })}
                 </div>
               </SheetContent>
             </Sheet>

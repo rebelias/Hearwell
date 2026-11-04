@@ -46,7 +46,7 @@ export default function DisclaimerModal({ onAccept }: DisclaimerModalProps) {
       modal={true}
     >
       <DialogContent
-        className="sm:max-w-2xl max-h-[90vh] overflow-y-auto z-[9999]"
+        className="sm:max-w-2xl max-h-[90vh] overflow-y-auto z-[9999] [&>button:last-child]:hidden"
         onPointerDownOutside={e => e.preventDefault()}
         onEscapeKeyDown={e => e.preventDefault()}
         onInteractOutside={e => e.preventDefault()}

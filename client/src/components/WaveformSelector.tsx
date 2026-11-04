@@ -1,13 +1,5 @@
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
-import {
-  Square,
-  Triangle,
-  Zap,
-  Filter,
-  Waves,
-  Volume2,
-  LucideIcon,
-} from 'lucide-react';
 
 export type WaveformType =
   | 'sine'
@@ -22,32 +14,41 @@ interface WaveformSelectorProps {
   onChange: (value: WaveformType) => void;
 }
 
+const WAVEFORMS: WaveformType[] = [
+  'sine',
+  'square',
+  'triangle',
+  'sawtooth',
+  'filtered',
+  'noise',
+];
+
+/*
+ * Ses rengi seçici. Adlar çevrili ve her ekranda görünüyor; eskiden simge
+ * vardı ve telefonda ad gizleniyordu, kimse hangi simgenin ne olduğunu
+ * bilmiyordu. Seçili olan koyu dolu; mercan çal düğmesine ayrılmış.
+ */
 export default function WaveformSelector({
   value,
   onChange,
 }: WaveformSelectorProps) {
-  const waveforms: { type: WaveformType; icon: LucideIcon; label: string }[] = [
-    { type: 'sine', icon: Waves, label: 'Sine' },
-    { type: 'square', icon: Square, label: 'Square' },
-    { type: 'triangle', icon: Triangle, label: 'Triangle' },
-    { type: 'sawtooth', icon: Zap, label: 'Sawtooth' },
-    { type: 'filtered', icon: Filter, label: 'Filtered' },
-    { type: 'noise', icon: Volume2, label: 'Noise' },
-  ];
+  const { t } = useTranslation('tools');
 
   return (
-    <div className="flex flex-wrap gap-2">
-      {waveforms.map(waveform => (
+    <div className="flex flex-wrap gap-2" role="radiogroup">
+      {WAVEFORMS.map(type => (
         <Button
-          key={waveform.type}
-          variant={value === waveform.type ? 'default' : 'outline'}
+          key={type}
+          type="button"
+          variant={value === type ? 'secondary' : 'outline'}
           size="sm"
-          onClick={() => onChange(waveform.type)}
-          className="gap-2"
-          data-testid={`button-waveform-${waveform.type}`}
+          role="radio"
+          aria-checked={value === type}
+          onClick={() => onChange(type)}
+          className="rounded-full px-4"
+          data-testid={`button-waveform-${type}`}
         >
-          <waveform.icon className="h-4 w-4" />
-          <span className="hidden sm:inline">{waveform.label}</span>
+          {t(`waveforms.${type}`, { defaultValue: type })}
         </Button>
       ))}
     </div>

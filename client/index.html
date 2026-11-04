@@ -10,7 +10,7 @@
     <meta name="description" content="Free, professional-grade hearing health tools. Online audiometer, tinnitus frequency finder, and therapeutic sound generators. 100% private, browser-based, no account required.">
     <meta name="keywords" content="hearing test, online audiometer, tinnitus frequency finder, sound therapy, hearing loss, tinnitus relief, notched noise, coordinated reset, neuromodulation, hearing health">
     <meta name="author" content="HearWell">
-    <meta name="theme-color" content="#7c3aed">
+    <meta name="theme-color" content="#4b2536">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://hearwell.life/">
     
@@ -41,6 +41,11 @@
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; media-src 'self';" />
     
+    <!-- Kayıtlı temayı boyamadan önce uygula: yenilemede koyu tema kaybolmasın -->
+    <script>
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -51,7 +56,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     
     <!-- SEO Enhancement - Additional Meta Tags -->
     <meta name="classification" content="Health & Wellness, Medical Tools, Accessibility">

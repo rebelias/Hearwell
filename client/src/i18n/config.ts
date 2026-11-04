@@ -387,4 +387,14 @@ i18n
     ],
   });
 
+// Sayfanın dil bilgisi seçili dili izlesin. Büyük harfe çevirme buna göre
+// yapılıyor: dil "en" kalırsa Türkçe "i" harfi "İ" yerine "I" oluyor.
+const syncDocumentLanguage = (lng: string | undefined) => {
+  if (typeof document !== 'undefined' && lng) {
+    document.documentElement.lang = lng.split('-')[0];
+  }
+};
+syncDocumentLanguage(i18n.resolvedLanguage || i18n.language);
+i18n.on('languageChanged', syncDocumentLanguage);
+
 export default i18n;
