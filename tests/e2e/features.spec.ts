@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- tarayıcıdaki ses düğümlerine test kancası takılıyor */
 import { readFileSync } from 'fs';
 import { test, expect, type Page } from '@playwright/test';
 
