@@ -105,6 +105,16 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
   // cancel a queue rather than a single "currently playing" node.
   const crScheduledRef = useRef<Set<OscillatorNode>>(new Set());
   const crPlayingRef = useRef<boolean>(false);
+  // When each queued tone sounds, on the audio clock. Lets the page show the
+  // tone that is audible right now instead of the one most recently queued,
+  // which can be up to CR_SCHEDULE_AHEAD_SEC ahead of what the ear hears.
+  const crTimelineRef = useRef<{ freq: number; start: number; end: number }[]>(
+    []
+  );
+  // A restart waits a moment between stop and play. If the listener presses
+  // stop (or play) inside that gap the pending restart must be cancelled,
+  // otherwise it starts the sound again behind their back.
+  const restartTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Randomized modulation refs
   const randomizationIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -241,6 +251,7 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
         oscillator.disconnect();
       });
       crScheduledRef.current.clear();
+      crTimelineRef.current = [];
 
       if (lfoRef.current) {
         try {
@@ -461,6 +472,11 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     oscillator.stop(startTime + durationSec + 0.01);
 
     crScheduledRef.current.add(oscillator);
+    crTimelineRef.current.push({
+      freq: frequency,
+      start: startTime,
+      end: startTime + durationSec,
+    });
     oscillator.onended = () => {
       crScheduledRef.current.delete(oscillator);
       oscillator.disconnect();
@@ -1213,6 +1229,11 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
   };
 
   const stop = useCallback(() => {
+    if (restartTimerRef.current) {
+      clearTimeout(restartTimerRef.current);
+      restartTimerRef.current = null;
+    }
+
     // Stop randomization
     stopRandomization();
 
@@ -1239,6 +1260,7 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
       oscillator.disconnect();
     });
     crScheduledRef.current.clear();
+    crTimelineRef.current = [];
 
     // Stop continuous modulation modes
     if (carrierOscRef.current) {
@@ -1360,15 +1382,44 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     }
   };
 
+  /** Stop and start again with the current settings. Cancellable by stop(). */
+  const scheduleRestart = () => {
+    stop();
+    restartTimerRef.current = setTimeout(() => {
+      restartTimerRef.current = null;
+      play();
+    }, 50);
+  };
+
+  /**
+   * CR settings that change the tone set (spread, ceiling) only need the
+   * queue rebuilt. Doing it in place keeps the player "playing" throughout,
+   * so there is no gap in which a press on stop could be lost.
+   */
+  const restartCR = () => {
+    if (!crPlayingRef.current) return;
+    if (crIntervalRef.current) {
+      clearInterval(crIntervalRef.current);
+      crIntervalRef.current = null;
+    }
+    crScheduledRef.current.forEach(oscillator => {
+      try {
+        oscillator.onended = null;
+        oscillator.stop();
+      } catch {
+        // Already stopped
+      }
+      oscillator.disconnect();
+    });
+    crScheduledRef.current.clear();
+    crTimelineRef.current = [];
+    crPlayingRef.current = false;
+    playCRSequence();
+  };
+
   const updateModulationType = async (newType: ModulationType) => {
     modulationTypeRef.current = newType;
-    const wasPlaying = isPlaying;
-    if (wasPlaying) {
-      stop();
-      setTimeout(async () => {
-        await play();
-      }, 50);
-    }
+    if (isPlaying) scheduleRestart();
   };
 
   const updateModulationRate = (newRate: number) => {
@@ -1512,13 +1563,7 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
 
   const updateWaveform = (newWaveform: WaveformType) => {
     waveformRef.current = newWaveform;
-    const wasPlaying = isPlaying;
-    if (wasPlaying) {
-      stop();
-      setTimeout(() => {
-        play();
-      }, 50);
-    }
+    if (isPlaying) scheduleRestart();
   };
 
   const updateEarSelection = (newEar: EarSelection) => {
@@ -1565,27 +1610,14 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
 
   const updateCRFrequencySpread = (newSpread: number) => {
     crFrequencySpreadRef.current = newSpread;
-    // If CR mode is playing, regenerate sequence
-    if (isPlaying && modulationTypeRef.current === 'cr') {
-      const wasPlaying = isPlaying;
-      stop();
-      setTimeout(async () => {
-        if (wasPlaying) {
-          await play();
-        }
-      }, 50);
-    }
+    // If CR mode is playing, regenerate the tone set in place
+    if (isPlaying && modulationTypeRef.current === 'cr') restartCR();
   };
 
   const updateCRCeiling = (ceiling: number) => {
     crCeilingRef.current = ceiling;
-    // Restart so the new placement takes effect on the next block
-    if (isPlaying && modulationTypeRef.current === 'cr') {
-      stop();
-      setTimeout(() => {
-        play();
-      }, 50);
-    }
+    // Rebuild the tone queue so the new placement takes effect at once
+    if (isPlaying && modulationTypeRef.current === 'cr') restartCR();
   };
 
   const updateCRCyclesOn = (cycles: number) => {
@@ -1653,8 +1685,21 @@ export function useTonalMasker(options: TonalMaskerOptions = {}) {
     }
   };
 
+  /** The CR tone sounding at this moment, or null between tones and at rest. */
+  const getActiveCRTone = (): number | null => {
+    const ctx = audioContextRef.current;
+    if (!ctx || !crPlayingRef.current) return null;
+    const now = ctx.currentTime;
+    const timeline = crTimelineRef.current;
+    // Drop tones that have finished so the list stays short
+    while (timeline.length && timeline[0].end < now) timeline.shift();
+    const current = timeline[0];
+    return current && current.start <= now ? current.freq : null;
+  };
+
   return {
     isPlaying,
+    getActiveCRTone,
     play,
     stop,
     toggle: () => (isPlaying ? stop() : play()),

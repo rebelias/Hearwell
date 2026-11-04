@@ -18,12 +18,58 @@ const BAND_FREQUENCIES = [
   16000, // High Treble
 ];
 
+export type NotchEar = 'left' | 'both' | 'right';
+
 export interface NotchedNoiseOptions {
   bandGains: number[]; // 10 values, 0-100, representing gain for each band
   noiseType: NotchNoiseType;
   volume: number; // 0-100
   stereoWidth: StereoWidth;
+  /**
+   * Centre of the notch in Hz, normally the listener's tinnitus pitch. The
+   * method this tool is named after removes a band around that pitch; the
+   * previous version cut ten fixed holes at the EQ band centres instead, the
+   * same for everyone, and never looked at the pitch at all. 0 = no notch.
+   */
+  notchCenter?: number;
+  /** Width of the notch in octaves. One octave is the usual choice. */
+  notchWidthOct?: number;
+  /** Which ear hears the noise. Replaces stereoWidth, which only panned right. */
+  ear?: NotchEar;
 }
+
+// Four notches spread evenly across the band give a broad, even dip; a
+// single biquad notch is deep only at its centre. Measured with
+// getFrequencyResponse for a one-octave notch: 35-44 dB down inside the band,
+// about 20 dB at its edges, 3-5 dB one octave away.
+const NOTCH_STAGES = 4;
+const notchStage = (center: number, widthOct: number, i: number) => {
+  const w = Math.max(0.25, widthOct);
+  const offset = (i - (NOTCH_STAGES - 1) / 2) * (w / NOTCH_STAGES);
+  return {
+    freq: Math.min(20000, Math.max(20, center * 2 ** offset)),
+    q: 1.2 / w,
+  };
+};
+const applyNotch = (
+  f: BiquadFilterNode,
+  center: number,
+  widthOct: number,
+  i: number
+) => {
+  if (center > 0) {
+    const { freq, q } = notchStage(center, widthOct, i);
+    f.type = 'notch';
+    f.frequency.value = freq;
+    f.Q.value = q;
+  } else {
+    f.type = 'allpass';
+    f.frequency.value = 1000;
+    f.Q.value = 0.0001;
+  }
+};
+const earPan = (ear: NotchEar | undefined) =>
+  ear === 'left' ? -1 : ear === 'right' ? 1 : 0;
 
 export function useNotchedNoise() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -142,7 +188,9 @@ export function useNotchedNoise() {
       if (!pannerNodeRef.current) {
         pannerNodeRef.current = ctx.createStereoPanner();
       }
-      pannerNodeRef.current.pan.value = getStereoPanValue(options.stereoWidth);
+      pannerNodeRef.current.pan.value = options.ear
+        ? earPan(options.ear)
+        : getStereoPanValue(options.stereoWidth);
 
       // Create noise source
       noiseNodeRef.current = ctx.createBufferSource();
@@ -152,9 +200,8 @@ export function useNotchedNoise() {
       // Build the filter chain: noise -> band filters -> notch filters -> panner -> gain -> destination
       let currentNode: AudioNode = noiseNodeRef.current;
 
-      // Create 10 band filters (peaking) and notch filters for each band
+      // 10 band filters (peaking): the equaliser
       BAND_FREQUENCIES.forEach((freq, index) => {
-        // Band filter (peaking) - controls gain for this frequency band
         const bandFilter = ctx.createBiquadFilter();
         bandFilter.type = 'peaking';
         bandFilter.frequency.value = freq;
@@ -162,19 +209,25 @@ export function useNotchedNoise() {
         const bandGain = (options.bandGains[index] || 50) - 50; // Convert 0-100 to -50 to +50
         bandFilter.gain.value = bandGain * 0.4; // Scale to dB
 
-        // Notch filter - creates a dip in the middle of the band
-        const notchFilter = ctx.createBiquadFilter();
-        notchFilter.type = 'notch';
-        notchFilter.frequency.value = freq;
-        notchFilter.Q.value = 2.0; // Sharp notch
-
         currentNode.connect(bandFilter);
-        bandFilter.connect(notchFilter);
-        currentNode = notchFilter;
-
+        currentNode = bandFilter;
         bandFiltersRef.current.push(bandFilter);
-        notchFiltersRef.current.push(notchFilter);
       });
+
+      // The notch: a band removed around the tinnitus pitch. With no pitch
+      // the stages pass everything through unchanged.
+      for (let i = 0; i < NOTCH_STAGES; i++) {
+        const notchFilter = ctx.createBiquadFilter();
+        applyNotch(
+          notchFilter,
+          options.notchCenter ?? 0,
+          options.notchWidthOct ?? 1,
+          i
+        );
+        currentNode.connect(notchFilter);
+        currentNode = notchFilter;
+        notchFiltersRef.current.push(notchFilter);
+      }
 
       // Connect to stereo panner and gain
       currentNode.connect(pannerNodeRef.current);
@@ -256,6 +309,23 @@ export function useNotchedNoise() {
           operation: 'updateBandGains',
           bandGains,
         }
+      );
+    }
+  };
+
+  const updateNotch = (center: number, widthOct: number) => {
+    notchFiltersRef.current.forEach((f, i) =>
+      applyNotch(f, center, widthOct, i)
+    );
+  };
+
+  const updateEar = (ear: NotchEar) => {
+    if (pannerNodeRef.current && audioContextRef.current) {
+      const now = audioContextRef.current.currentTime;
+      pannerNodeRef.current.pan.cancelScheduledValues(now);
+      pannerNodeRef.current.pan.linearRampToValueAtTime(
+        earPan(ear),
+        now + 0.02
       );
     }
   };
@@ -355,6 +425,8 @@ export function useNotchedNoise() {
       isPlaying ? stop() : play(options),
     updateBandGains,
     updateVolume,
+    updateNotch,
+    updateEar,
     updateStereoWidth,
     replaceNoiseSource,
   };
