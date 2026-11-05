@@ -556,7 +556,9 @@ export default function TonalMasker() {
               role="radio"
               aria-checked={active}
               onClick={() => setModulationType(m.value)}
-              className={`group relative flex items-center gap-3.5 px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#efb079] sm:px-6 ${
+              // Dar ekranda çizim adın üstünde: yan yana durunca iki sütunlu
+              // telefon düzeninde ad yan karoya taşıyordu
+              className={`group relative flex min-w-0 flex-col items-start gap-2 px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#efb079] sm:px-6 lg:flex-row lg:items-center lg:gap-3.5 ${
                 active ? '' : 'hover:bg-white/[0.03]'
               }`}
               style={{ background: active ? '#43202f' : CONSOLE_BG }}
@@ -589,9 +591,9 @@ export default function TonalMasker() {
                   <path d={modeGlyphPath(m.value)} />
                 </svg>
               </span>
-              <span className="min-w-0">
+              <span className="min-w-0 max-w-full">
                 <span
-                  className={`block text-[15px] font-semibold leading-tight ${active ? 'text-[#fff4ea]' : 'text-[#fbeee3]/85'}`}
+                  className={`block break-words text-[15px] font-semibold leading-tight ${active ? 'text-[#fff4ea]' : 'text-[#fbeee3]/85'}`}
                 >
                   {t(`tonalMasker:${m.value}`)}
                 </span>
