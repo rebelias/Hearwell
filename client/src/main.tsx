@@ -20,4 +20,8 @@ if ('serviceWorker' in navigator) {
 const rootElement = document.getElementById('root');
 if (rootElement) {
   createRoot(rootElement).render(<App />);
+  // The prerendered English markup is gone now; show the app
+  requestAnimationFrame(() =>
+    document.documentElement.classList.remove('prerender-hide')
+  );
 }

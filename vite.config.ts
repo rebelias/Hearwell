@@ -15,6 +15,12 @@ export default defineConfig({
     },
   },
   root: path.resolve(__dirname, 'client'),
+  // Build-time prerendering (scripts/prerender.mjs) imports the SSR bundle in
+  // plain Node. Bundling every dependency avoids CommonJS/ESM import errors
+  // from packages such as react-helmet-async. The browser build is unaffected.
+  ssr: {
+    noExternal: true,
+  },
   build: {
     outDir: path.resolve(__dirname, 'dist/public'),
     emptyOutDir: true,

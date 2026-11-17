@@ -1,4 +1,7 @@
-# Cloudflare Pages SPA redirects
-# All routes redirect to index.html for client-side routing
-/*    /index.html   200
-
+# Cloudflare Pages
+# Every route is prerendered to its own file at build time (learn.html,
+# tonal-masker.html, ...), which Pages serves at /learn, /tonal-masker.
+# Unknown paths fall through to 404.html with a real 404 status. The old
+# catch-all rule (/* -> /index.html 200) answered every missing file and
+# address with the home page, which crawlers read as a real page and which
+# made a missing script arrive as HTML.

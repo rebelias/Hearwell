@@ -1,0 +1,28 @@
+# HearWell
+
+> Free, open-source sound tools for tinnitus and hearing that run entirely in the browser. No account, no server-side processing, no data collection. HearWell is not a medical device and does not diagnose.
+
+All sound is generated client-side with the Web Audio API; there is no API to call. Tools work best with headphones at a quiet, comfortable volume. The interface is available in English, Turkish, German, Spanish, French, Portuguese, Chinese, Japanese and Hindi. A pitch saved in Frequency Finder is reused by Tonal Masker and Notched Noise in the same browser.
+
+## Tools
+
+- [Frequency Finder](https://hearwell.life/frequency-finder): Find the pitch of your tinnitus by ear with a tone generator, fine-tune steps and six waveforms, then save it. URL parameters: `freq` (50-20000 Hz), `wave` (sine, square, triangle, sawtooth, filtered, noise), `ear` (left, both, right).
+- [Audiometer](https://hearwell.life/audiometer): Guided hearing test at 250, 500, 1000, 2000, 4000, 6000, 8000 and 10000 Hz, one tone and one question at a time, per ear. Results as an audiogram chart and a CSV download. Levels are relative to the listener's own device, not calibrated dB HL.
+- [Tonal Masker](https://hearwell.life/tonal-masker): Sound therapy around the tinnitus pitch: amplitude modulation, frequency modulation, both, or coordinated reset (four short tones around the pitch in random order, with rest periods and an optional hearing ceiling). URL parameters: `freq`, `modType` (am, fm, both, cr), `modRate` (0.1-10 Hz), `modDepth` (0-100), `vol` (0-100), `wave`, `ear`, `crToneDur` (50-1000 ms), `crGapDur` (0-500 ms), `crSpread` (1-50 %).
+- [Noise Generator](https://hearwell.life/noise-generator): White, pink, brown, violet, blue and grey noise with an 8-band equalizer, plus a 30-second WAV download.
+- [Notched Noise](https://hearwell.life/notched-noise): Noise with a band around the saved tinnitus pitch removed (notch width 0.25 to 2 octaves), with a 10-band equalizer, ear selection and a WAV download.
+
+## Learn
+
+- [Hearing and Tinnitus Information Center](https://hearwell.life/learn): When to seek urgent care, symptoms and what they can mean, common conditions, what helps, daily tactics and a glossary, with links to clinical sources.
+- [Medical and legal disclaimer](https://hearwell.life/disclaimer): Limits of browser-based hearing tools and conditions of use.
+
+## Project
+
+- [About](https://hearwell.life/about): Why HearWell exists and who builds it.
+- [Source code](https://github.com/rebelias/Hearwell): Open source under the MIT license.
+- [Feedback](https://hearwell.life/feedback): Anonymous feedback form.
+
+## Optional
+
+- [Sitemap](https://hearwell.life/sitemap.xml)

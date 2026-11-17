@@ -38,9 +38,22 @@ function Router() {
   );
 }
 
-function App() {
+interface AppProps {
+  /**
+   * Set while pages are prerendered to static HTML at build time. The page
+   * is drawn as a visitor who has already accepted the disclaimer would see
+   * it, without the dialogs: crawlers and agents that do not run JavaScript
+   * read that HTML, and the dialogs open normally once the app starts.
+   */
+  prerender?: boolean;
+  /** Receives the page title and meta tags during prerendering */
+  helmetContext?: object;
+}
+
+function App({ prerender = false, helmetContext }: AppProps = {}) {
   // Initialize state from localStorage to avoid setState in useEffect
   const [showCalibration, setShowCalibration] = useState(() => {
+    if (prerender) return false;
     const hasAcceptedDisclaimer = localStorage.getItem(
       'hearwell-disclaimer-accepted'
     );
@@ -49,6 +62,7 @@ function App() {
   });
 
   const [disclaimerAccepted, setDisclaimerAccepted] = useState(() => {
+    if (prerender) return true;
     // Automatically accept in test mode
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (typeof window !== 'undefined' && (window as any).__TEST_MODE__) {
@@ -74,7 +88,7 @@ function App() {
   if (!disclaimerAccepted) {
     return (
       <ErrorBoundary>
-        <HelmetProvider>
+        <HelmetProvider context={helmetContext}>
           <TooltipProvider>
             <DisclaimerModal onAccept={handleDisclaimerAccept} />
             <div className="min-h-screen flex flex-col opacity-50 pointer-events-none select-none">
@@ -93,9 +107,9 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <HelmetProvider>
+      <HelmetProvider context={helmetContext}>
         <TooltipProvider>
-          <DisclaimerModal onAccept={handleDisclaimerAccept} />
+          {!prerender && <DisclaimerModal onAccept={handleDisclaimerAccept} />}
           {showCalibration && (
             <>
               <CalibrationModal

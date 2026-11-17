@@ -41,6 +41,21 @@
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; media-src 'self';" />
     
+    <!-- Sayfalar derlemede İngilizce olarak önceden çiziliyor (JavaScript
+         çalıştırmayan botlar için). Başka dil seçen ziyaretçi o metni bir an
+         görmesin: uygulama açılana kadar gizli kalır. JavaScript yoksa bu
+         satır çalışmaz ve metin görünür. -->
+    <style>html.prerender-hide #root{visibility:hidden}</style>
+    <script>
+      try {
+        var hwLang = localStorage.getItem('hearwell-language') || (navigator.language || 'en').slice(0, 2);
+        if (hwLang !== 'en') {
+          document.documentElement.classList.add('prerender-hide');
+          setTimeout(function () { document.documentElement.classList.remove('prerender-hide'); }, 4000);
+        }
+      } catch (e) {}
+    </script>
+
     <!-- Kayıtlı temayı boyamadan önce uygula: yenilemede koyu tema kaybolmasın -->
     <script>
       try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
