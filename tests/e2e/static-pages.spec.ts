@@ -100,6 +100,16 @@ test('her sayfa JavaScript olmadan başlık, tek H1 ve metinle geliyor', async (
     expect(html, route).toContain(
       `rel="canonical" href="https://hearwell.life${route === '/' ? '/' : route}"`
     );
+    if (route === '/') {
+      // Ajanların ölçtüğü içerik oranı: okunabilir metin / <body> işaretlemesi
+      const body = html.slice(html.indexOf('<body'));
+      expect(
+        readable(html).length / Buffer.byteLength(body)
+      ).toBeGreaterThanOrEqual(0.05);
+      expect(html).toMatch(
+        /<noscript>[\s\S]*About HearWell[\s\S]*\/llms\.txt[\s\S]*<\/noscript>/
+      );
+    }
   }
 });
 
@@ -129,6 +139,9 @@ test('llms.txt standarda uyuyor ve bağlantıları gerçek sayfalara gidiyor', a
   expect(lines.find(l => l.trim())).toBe('# HearWell');
   expect(txt).toMatch(/\n> .+/); // özet alıntı bloğu
   expect(txt.match(/^# /gm)).toHaveLength(1);
+  expect(txt).toMatch(/^## When to use HearWell$/m);
+  expect(txt).toMatch(/tonal-masker\?freq=\d+/); // aracı belli bir perdeyle açma örneği
+  expect(txt).toMatch(/Do not use HearWell to diagnose/);
   const links = [...txt.matchAll(/\]\((https:\/\/hearwell\.life[^)]*)\)/g)].map(
     m => new URL(m[1]).pathname
   );
@@ -147,6 +160,11 @@ test('JavaScript kapalıyken içerik görünür', async ({ browser }) => {
     /Tonal Masker/
   );
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  // JavaScript'siz okuyucuya ana sayfada kısa özet
+  await page.goto(base + '/');
+  await expect(
+    page.getByRole('heading', { name: 'About HearWell' })
+  ).toBeVisible();
   await ctx.close();
 });
 
@@ -191,6 +209,11 @@ test('JavaScript açıkken uygulama hazır metnin yerine sorunsuz geçiyor', asy
       )
     ).toBe('visible');
     await expect(page.getByTestId('button-play-pause')).toBeVisible();
+    // JavaScript açık ziyaretçi botlar için yazılan özeti görmez
+    await page.goto(base + '/', { waitUntil: 'networkidle' });
+    await expect(
+      page.getByRole('heading', { name: 'About HearWell' })
+    ).toHaveCount(0);
     expect(errors.filter(e => !/favicon|manifest/i.test(e))).toEqual([]);
     await ctx.close();
   }

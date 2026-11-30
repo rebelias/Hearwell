@@ -78,6 +78,27 @@ const readableText = html =>
     .replace(/\s+/g, ' ')
     .trim();
 
+// A plain summary for readers that do not run JavaScript (crawlers, AI
+// agents). Visitors with JavaScript never see it: <noscript> is not rendered
+// when scripts run, so the visible design is unchanged. It also lifts the
+// homepage's text-to-markup ratio, which the decorative icons and styling
+// classes otherwise keep low.
+const HOME_SUMMARY = `
+    <noscript>
+      <section>
+        <h2>About HearWell</h2>
+        <p>HearWell is a free, open-source set of sound tools for people with tinnitus. Everything runs in your browser with the Web Audio API: there is no account, no server-side processing and no data collection. It is not a medical device and does not diagnose.</p>
+        <p>Start with the Frequency Finder to match the pitch of your tinnitus. Tonal Masker and Notched Noise then use that pitch: Tonal Masker plays therapy sound around it, including coordinated reset, and Notched Noise removes a band around it from background noise. The Audiometer measures how quietly you hear eight frequencies from 250 to 10000 Hz, and the Noise Generator plays coloured noise with an equalizer.</p>
+        <p>Playing sound requires JavaScript. A plain-text guide for AI agents is at <a href="/llms.txt">/llms.txt</a>.</p>
+      </section>
+    </noscript>`;
+
+/** Readable characters per byte of <body> markup: the "content ratio" agents score */
+const contentRatio = page => {
+  const body = page.slice(page.indexOf('<body'));
+  return readableText(page).length / Buffer.byteLength(body);
+};
+
 const problems = [];
 for (const [route, file, minChars] of ROUTES) {
   // The router reads the simulated window's address; point it at this route
@@ -89,7 +110,10 @@ for (const [route, file, minChars] of ROUTES) {
   if (file === '404.html') page = page.replace(/\s*<meta name="robots"[^>]*>/, '');
   page = page
     .replace('</head>', `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+    .replace(
+      '<div id="root"></div>',
+      `<div id="root">${html}</div>${route === '/' ? HOME_SUMMARY : ''}`
+    );
   writeFileSync(path.join(outDir, file), page);
 
   const text = readableText(page);
@@ -98,10 +122,18 @@ for (const [route, file, minChars] of ROUTES) {
   if (h1 !== 1) problems.push(`${file}: ${h1} h1 headings (expected 1)`);
   if (titles !== 1) problems.push(`${file}: ${titles} <title> tags (expected 1)`);
   if (text.length < minChars) problems.push(`${file}: ${text.length} readable characters (expected ${minChars}+)`);
-  console.log(`prerender ${route.padEnd(18)} -> ${file.padEnd(22)} ${text.length} chars`);
+  const ratio = contentRatio(page);
+  if (route === '/' && ratio < 0.06) problems.push(`index.html: content ratio ${(ratio * 100).toFixed(1)}% (expected 6%+)`);
+  console.log(
+    `prerender ${route.padEnd(18)} -> ${file.padEnd(22)} ${String(text.length).padStart(5)} chars  ratio ${(ratio * 100).toFixed(1)}%`
+  );
 }
 
-if (!existsSync(path.join(outDir, 'llms.txt'))) problems.push('llms.txt is missing');
+const llmsPath = path.join(outDir, 'llms.txt');
+if (!existsSync(llmsPath)) problems.push('llms.txt is missing');
+else if (!/^## When to use HearWell$/m.test(readFileSync(llmsPath, 'utf8'))) {
+  problems.push('llms.txt has no "When to use HearWell" section');
+}
 const redirects = path.join(outDir, '_redirects');
 if (existsSync(redirects) && /^\s*\/\*\s+\/index\.html\s+200/m.test(readFileSync(redirects, 'utf8'))) {
   problems.push('_redirects still sends every unknown path to index.html with status 200');
