@@ -22,7 +22,7 @@
   "waveform": "Forme d'Onde",
   "aboutTool": "À Propos de Cet Outil",
   "aboutToolText1": "Ce détecteur de fréquence vous aide à identifier le ton spécifique de votre tinnitus. La plupart des gens éprouvent un tinnitus dans la plage de 3,000-8,000 Hz, mais cela peut varier considérablement.",
-  "aboutToolText2": "Une fois que vous avez identifié votre fréquence, vous pouvez utiliser ces informations avec nos autres outils de traitement comme le Générateur de Bruit Entaillé ou en discuter avec votre professionnel de la santé.",
+  "aboutToolText2": "Une fois votre tonalité trouvée et enregistrée, le Masqueur Tonal et le Bruit Entaillé l'utilisent automatiquement. Vous pouvez aussi la montrer à votre médecin ou à votre audiologiste.",
   "howTo": "Appuyez sur lecture et déplacez le curseur jusqu'à ce que le son ressemble à votre acouphène. Terminez avec le réglage fin, puis enregistrez.",
   "volume": "Volume",
   "fineTune": "Réglage fin",

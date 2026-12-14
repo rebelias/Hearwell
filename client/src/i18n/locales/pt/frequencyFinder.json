@@ -22,7 +22,7 @@
   "waveform": "Forma de Onda",
   "aboutTool": "Sobre Esta Ferramenta",
   "aboutToolText1": "Este localizador de frequência ajuda você a identificar o tom específico do seu zumbido. A maioria das pessoas experimenta zumbido na faixa de 3.000-8.000 Hz, mas pode variar significativamente.",
-  "aboutToolText2": "Depois de identificar sua frequência, você pode usar essas informações com nossas outras ferramentas de tratamento, como o Gerador de Ruído com Entalhe, ou discutir com seu provedor de saúde.",
+  "aboutToolText2": "Depois de encontrar e salvar o seu tom, o Mascarador Tonal e o Ruído com Entalhe passam a usá-lo automaticamente. Você também pode mostrá-lo ao seu médico ou audiologista.",
   "howTo": "Toque e mova o controle até o som parecer com o seu zumbido. Termine com o ajuste fino e salve.",
   "volume": "Volume",
   "fineTune": "Ajuste fino",

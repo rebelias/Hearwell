@@ -22,7 +22,7 @@
   "waveform": "Waveform",
   "aboutTool": "About This Tool",
   "aboutToolText1": "This frequency finder helps you identify the specific pitch of your tinnitus. Most people experience tinnitus in the range of 3,000-8,000 Hz, but it can vary significantly.",
-  "aboutToolText2": "Once you've identified your frequency, you can use this information with our other treatment tools like the Notched Noise Generator or discuss it with your healthcare provider.",
+  "aboutToolText2": "Once you have found your pitch and saved it, Tonal Masker and Notched Noise use it automatically. You can also share it with your doctor or audiologist.",
   "howTo": "Press play and move the slider until the tone sounds like your tinnitus. Finish with the fine-tune buttons, then save.",
   "volume": "Volume",
   "fineTune": "Fine tune",

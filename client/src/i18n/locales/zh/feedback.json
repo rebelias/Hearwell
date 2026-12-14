@@ -7,7 +7,7 @@
   "formDescription": "分享HearWell如何帮助您，或让我们知道如何改进。每一个声音都很重要。",
   "privacyNotice": "表单只通过 Formspree 表单服务发送你写的文字。它不要求姓名或电子邮件地址，HearWell 也不使用 Cookie。",
   "messageLabel": "您的反馈",
-  "messagePlaceholder": "示例：\"HearWell帮助我识别了我的耳鸣频率并开始声音治疗。免费的听力计在我看医生之前给了我见解...\"",
+  "messagePlaceholder": "例如：\"频率查找器帮我找到了耳鸣的音调。如果听力计能保存多个结果就好了...\"",
   "submit": "发送反馈",
   "submitting": "发送中...",
   "successMessage": "谢谢！您的反馈已收到，将有助于改进HearWell。",

@@ -1,295 +1,109 @@
-# HearWell 🎧
+# HearWell
 
-> **Free, open-source hearing health toolkit. No ads, no tracking, no accounts required.**
+**Free, open-source sound tools for tinnitus and hearing that run in your browser.**
+No account, no ads, no cookies. Not a medical device.
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live-hearwell.life-blue?style=for-the-badge)](https://hearwell.life)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue.svg?style=flat-square)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18.3-blue.svg?style=flat-square)](https://react.dev/)
-[![GitHub issues](https://img.shields.io/github/issues/rebelias/Hearwell?style=flat-square)](https://github.com/rebelias/Hearwell/issues)
-[![GitHub pull requests](https://img.shields.io/github/issues-pr/rebelias/Hearwell?style=flat-square)](https://github.com/rebelias/Hearwell/pulls)
+[hearwell.life](https://hearwell.life) · [Product Hunt](https://www.producthunt.com/products/hearwell-free-hearing-health-tools) · MIT license
 
-## 🌟 Featured On
+![HearWell home page: a band of light columns, one per frequency, behind the HearWell name](docs/screenshots/home.png)
 
-<!-- This section will be updated as HearWell gets mentioned in various platforms -->
+## Why it exists
 
-- 🚀 Product Hunt - https://www.producthunt.com/products/hearwell-free-hearing-health-tools
-- 🔥 Hacker News - Coming soon!
-- 📰 Dev.to - Coming soon!
+I have lived with chronic tinnitus for about 8 years. The tools that help you understand it, such as finding its pitch, checking your hearing or playing sound around it, are often paid apps, ask for an account, or exist in one language.
 
----
+HearWell puts them in one place, free, in the browser and in 9 languages. Everything runs on your device.
 
-## 🌟 Why HearWell?
+## The tools
 
-I've been living with chronic tinnitus for 8 years. During this time, I've discovered that the tools needed to manage tinnitus and monitor hearing health are either:
+**[Frequency Finder](https://hearwell.life/frequency-finder)**
+Find the pitch of your tinnitus by ear, from 50 to 20,000 Hz, with 6 waveforms and fine-tune steps. Save it once and the other tools use it.
 
-- Locked behind expensive paywalls ($50-200 per app)
-- Require creating accounts and sharing personal data
-- Not accessible in multiple languages
-- Lack proper scientific backing
+**[Audiometer](https://hearwell.life/audiometer)**
+A guided hearing check at 8 frequencies (250 to 10,000 Hz), one tone and one question at a time, for each ear. Shows the result as an audiogram chart and downloads it as CSV. Levels are relative to your own headphones and device, not calibrated dB HL, so this is not a clinical audiogram.
 
-**HearWell exists to fix this.** It's completely free, runs entirely in your browser, and respects your privacy. No data collection, no accounts, no barriers—just tools that help.
+**[Tonal Masker](https://hearwell.life/tonal-masker)**
+Plays sound around your tinnitus pitch in 4 ways: a pulsing tone (AM), a gliding pitch (FM), both together, or coordinated reset (4 short tones around your pitch in random order). Coordinated reset has rest periods and an optional hearing ceiling that keeps every tone below the highest pitch you can hear. You can add white or pink noise, or the sound of cicadas, birds, ocean or rain.
 
----
+**[Noise Generator](https://hearwell.life/noise-generator)**
+White, pink, brown, violet, blue and grey noise with an 8-band equalizer and a 30-second WAV download.
 
-## ✨ Features
+**[Notched Noise](https://hearwell.life/notched-noise)**
+Noise with a band around your saved pitch removed, 0.25 to 2 octaves wide, with a 10-band equalizer, a left, both or right ear choice and a WAV download.
 
-### 🎵 **Online Audiometer**
+**[Learn](https://hearwell.life/learn)**
+Symptoms and what they can mean, when to seek urgent care, common conditions, daily tactics and a glossary, with links to clinical sources.
 
-Professional-grade hearing test with real-time audiogram visualization. Test frequencies from 250Hz to 10kHz across 12 volume levels. Export comprehensive CSV reports for your records or to share with your audiologist.
+![Tonal Masker in coordinated reset mode: the four tones around 6000 Hz are lit in the band above the controls](docs/screenshots/tonal-masker.png)
 
-### 🔍 **Tinnitus Frequency Finder**
+Any tool can be opened at a pitch from a link, for example
+`https://hearwell.life/tonal-masker?freq=6000&modType=cr&crSpread=25`.
+[llms.txt](https://hearwell.life/llms.txt) lists every parameter.
 
-Pinpoint the exact frequency of your tinnitus (50Hz - 20kHz) using multiple waveforms. Essential first step for personalized sound therapy.
+Use headphones at a quiet, comfortable volume.
 
-### 🎼 **Tonal Masker (14 Modes)**
+## Privacy
 
-Advanced neuromodulation therapy using:
+- **Nothing to sign up for.** There is no account and no backend; the site is static files.
+- **No third-party requests when you visit.** Fonts are served from hearwell.life itself. There is no analytics, no ads and no tracking script. The page's Content Security Policy allows only the site itself, plus [Formspree](https://formspree.io) for the feedback form.
+- **No cookies.**
+- **Your settings stay in your browser.** HearWell keeps these in localStorage: your saved pitch, volume and ear choices, notch width, hearing ceiling, calibration, theme, language and whether you accepted the disclaimer. Clearing your site data removes them.
+- **Audiometer results are not stored.** Download the CSV if you want to keep them.
+- **The feedback form** sends only the text you write, through Formspree. It does not ask for your name or email address.
 
-- **Amplitude Modulation (AM)** - Varying intensity
-- **Frequency Modulation (FM)** - Wobbling tones
-- **Coordinated Reset (CR)** - Randomized sequences to prevent neural adaptation
-- **Background Sounds** - Nature sounds (rain, ocean, birds, cicadas)
+The site is hosted on Cloudflare Pages, which, like any web host, handles the requests your browser makes.
 
-### 🌊 **Noise Generators**
+## Not a medical device
 
-- **Colored Noise** - White, pink, brown, violet, blue, grey with 8-band EQ
-- **Notched Noise** - Advanced therapy with 10-band EQ and precise frequency control
+HearWell is for information and self-exploration. It does not diagnose or treat anything and does not replace a hearing test by an audiologist.
 
-### 🌍 **9 Languages**
+See a doctor first, not HearWell, if you have sudden hearing loss in one ear, tinnitus that beats in time with your heart, ear pain or discharge, dizziness, or new neurological symptoms. These warning signs are listed on the [Learn page](https://hearwell.life/learn).
 
-English, Spanish, French, German, Portuguese, Turkish, Chinese, Hindi, Japanese
+Read the full [medical and legal disclaimer](https://hearwell.life/disclaimer).
 
----
+## Languages
 
-## 🚀 Quick Start
+English, Turkish, German, Spanish, French, Portuguese, Chinese, Japanese and Hindi.
+A language can be opened directly with `?lang=`, for example `https://hearwell.life/learn?lang=tr`.
 
-**🌐 Use it online:** [hearwell.life](https://hearwell.life) - No installation needed!
+## Run it locally
 
-**💻 Run locally:**
+Use Node 20 and npm 10. CI and Cloudflare Pages run `npm ci` with npm 10, which rejects a `package-lock.json` written by npm 11.
 
 ```bash
 git clone https://github.com/rebelias/Hearwell.git
 cd Hearwell
 npm install
-npm run dev
+npm run dev        # http://localhost:5000
 ```
-
-Open `http://localhost:5000` in your browser.
-
----
-
-## 🔒 Privacy First
-
-- ✅ **100% Client-Side** - All processing happens in your browser
-- ✅ **No Data Collection** - Zero tracking, zero analytics
-- ✅ **No Accounts / No Backend** - Static site; nothing to sign up for
-- ✅ **No Third-Party Scripts** - Your data stays yours (no analytics/ads)
-- ✅ **GDPR Compliant** - Privacy by design
-
-Your hearing test results never leave your device unless you choose to export them.
-
-### What data is stored locally?
-
-- **LocalStorage only** (on your device) for:
-  - Disclaimer acceptance (`hearwell-disclaimer-accepted`)
-  - Calibration settings (`audiometer-calibration`, `audiometer-calibrated`)
-  - UI preferences (theme, language, and some tool settings)
-  - Optional local error logs for debugging (`hearwell_errors`)
-
-### Third-party requests
-
-- **Google Fonts** are loaded from `fonts.googleapis.com` / `fonts.gstatic.com` for typography. This makes a network request to Google’s CDN (no analytics scripts are used).
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend:** React 18 + TypeScript 5.6 + Vite 5
-- **Styling:** Tailwind CSS + Shadcn/ui
-- **Audio:** Web Audio API (native browser API)
-- **i18n:** react-i18next (9 languages)
-- **Testing:** Vitest + Playwright
-- **CI/CD:** GitHub Actions + Cloudflare Pages
-
----
-
-## 🎯 Use Cases
-
-- 🩺 **For Individuals:** Monitor your hearing health, manage tinnitus
-- 🏥 **For Clinics:** Free screening tool for resource-limited settings
-- 🎓 **For Students:** Learn about audiology and Web Audio API
-- 🔬 **For Researchers:** Collect hearing data in studies (with consent)
-- 🌍 **For Communities:** Accessible hearing health in any language
-
----
-
-## 📖 Documentation
-
-- **[Technical Documentation](./Hearwell%20Project.md)** - 1400+ line architecture guide
-- **[Design Guidelines](./design_guidelines.md)** - UI/UX specifications
-- **[Contributing Guide](./CONTRIBUTING.md)** - How to contribute
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Whether you're fixing bugs, adding features, or translating to new languages:
-
-1. Fork the repo
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-**Ideas for contributions:**
-
-- 🌐 Add translations (more languages needed!)
-- 🎨 Improve UI/UX
-- 🐛 Fix bugs
-- 📚 Improve documentation
-- ✨ Add new therapeutic sound modes
-
----
-
-## 🧪 Testing
 
 ```bash
-npm run test              # Unit tests
-npm run test:coverage     # Coverage report
-npm run test:e2e          # End-to-end tests (requires: npx playwright install)
-npm run lint              # Linting
+npm run build      # Vite build, then every page is prerendered to static HTML
+npm start          # serve the build
 ```
 
-Target: 80%+ code coverage
+The build prerenders each route so that search engines and AI agents that do not run JavaScript see real content, and it fails if a page loses its heading, title or text.
 
----
-
-## 🌐 Browser Support
-
-| Browser     | Status            |
-| ----------- | ----------------- |
-| Chrome/Edge | ✅ Full support   |
-| Firefox     | ✅ Full support   |
-| Safari      | ✅ Full support\* |
-| Mobile      | ✅ Supported\*    |
-
-\*May require user interaction to start audio (browser security policy)
-
----
-
-## 📦 Building for Production
+## Tests
 
 ```bash
-npm run build   # Creates optimized production build
-npm start       # Serves production build
+npm run lint
+npm run type-check
+npm test                 # unit tests (Vitest)
+npm run test:e2e         # browser tests (Playwright; run `npx playwright install` first)
 ```
 
-Deploy to any static hosting (Cloudflare Pages, Vercel, Netlify, GitHub Pages).
+The browser tests read the audio graph itself, not just the screen: they check the frequency, ear, level, coordinated reset timing and the measured response of the notch. Other tests check the prerendered pages, a 360 px phone layout in Turkish and German, and that no page loads anything from a third party.
 
----
+## Built with
 
-## ⚠️ Medical Disclaimer
+React 18, TypeScript, Vite, Tailwind CSS, Radix UI, wouter, react-i18next and the Web Audio API. Hosted on Cloudflare Pages.
 
-**HearWell is an educational tool, NOT a medical device.**
+## Contributing
 
-- ❌ Not a replacement for professional audiological evaluation
-- ❌ Not FDA approved or medically certified
-- ❌ Not for diagnosis or treatment decisions
+Bug reports, fixes and translations are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), then open an [issue](https://github.com/rebelias/Hearwell/issues) or a pull request. Security reports: [SECURITY.md](.github/SECURITY.md).
 
-**Always consult qualified healthcare professionals for:**
+You can also leave anonymous feedback at [hearwell.life/feedback](https://hearwell.life/feedback).
 
-- Professional hearing assessments
-- Medical diagnosis
-- Treatment recommendations
-- Any concerns about your hearing health
+## License
 
-**Audio Safety:** Use headphones at safe volumes. Stop immediately if you experience discomfort.
-
-By using HearWell, you agree to use it at your own risk. See full [LICENSE](LICENSE) for details.
-
----
-
-## 🙏 Acknowledgments
-
-Built with love by someone who knows what it's like to live with tinnitus.
-
-Special thanks to:
-
-- The open-source community
-- Web Audio API contributors
-- Everyone who suggested features and reported bugs
-
----
-
-## 📬 Support
-
-- 🐛 **Bug Reports:** [Open an issue](https://github.com/rebelias/Hearwell/issues)
-- 💡 **Feature Requests:** [Start a discussion](https://github.com/rebelias/Hearwell/discussions)
-- 💬 **Share Your Experience:** [Leave feedback](https://hearwell.life/feedback)
-- 🌟 **Star the repo** if HearWell helps you!
-- 💬 **Spread the word** to anyone who might benefit
-
-**For medical questions, please consult a healthcare professional.**
-
----
-
-## 🏆 Recognition
-
-- ⭐ GitHub Stars: ![GitHub stars](https://img.shields.io/github/stars/rebelias/Hearwell?style=social)
-- 🍴 Forks: ![GitHub forks](https://img.shields.io/github/forks/rebelias/Hearwell?style=social)
-- 🌍 Available in **9 languages**
-- 🎯 **100% privacy-focused** - No tracking, no data collection
-
-## ⭐ Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=rebelias/Hearwell&type=Date)](https://star-history.com/#rebelias/Hearwell&Date)
-
----
-
-## 🔗 Links & Resources
-
-- 🌐 **Live Application:** [hearwell.life](https://hearwell.life)
-- 📦 **GitHub Repository:** [github.com/rebelias/Hearwell](https://github.com/rebelias/Hearwell)
-- 💬 **Discussions:** [GitHub Discussions](https://github.com/rebelias/Hearwell/discussions)
-- 🐛 **Bug Reports:** [GitHub Issues](https://github.com/rebelias/Hearwell/issues)
-- 🔒 **Security Policy:** [SECURITY.md](https://github.com/rebelias/Hearwell/blob/main/.github/SECURITY.md)
-- 🤝 **Contributing Guide:** [CONTRIBUTING.md](https://github.com/rebelias/Hearwell/blob/main/CONTRIBUTING.md)
-
-## 🔍 Keywords & Search Terms
-
-**For SEO and discoverability:**
-
-tinnitus relief tools, online hearing test, free audiometer, tinnitus frequency finder, sound therapy, hearing loss test, notched noise therapy, coordinated reset, tinnitus management, hearing health, web-based audiometer, browser hearing test, tinnitus masking, acoustic neuromodulation, hearing assessment, tinnitus treatment, sound masking, white noise generator, pink noise, brown noise, hearing test app, audiogram online, pure tone audiometry, hearing conservation, tinnitus therapy, open source medical tools
-
----
-
-## 📄 License
-
-MIT License - see [LICENSE](LICENSE) file for details.
-
-**TL;DR:** Free to use, modify, and distribute. Just don't sue us. 😊
-
----
-
-## 🌱 Roadmap
-
-- [ ] Add more therapeutic sound modes
-- [ ] Implement frequency-specific volume testing
-- [ ] Add data export options (JSON, PDF)
-- [ ] Create mobile apps (React Native)
-- [ ] Add more languages (Arabic, Korean, Italian, etc.)
-- [ ] Implement sound quality presets
-- [ ] Add calibration for different headphone types
-
-Want to help? Pick an item and open a PR!
-
----
-
-<div align="center">
-
-**Made with ❤️ by someone who lives with tinnitus, for everyone who does.**
-
-[⭐ Star this repo](https://github.com/rebelias/Hearwell) • [🌐 Try it now](https://hearwell.life) • [📣 Share with others](https://twitter.com/intent/tweet?text=Check%20out%20HearWell%20-%20free%20hearing%20health%20tools!&url=https://hearwell.life)
-
-</div>
+[MIT](LICENSE). Made by someone who lives with tinnitus, for everyone who does.

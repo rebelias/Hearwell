@@ -7,7 +7,7 @@
   "formDescription": "Share how HearWell has helped you, or let us know how we can improve. Every voice matters.",
   "privacyNotice": "The form sends only the text you write, through the Formspree form service. It does not ask for your name or email address, and HearWell sets no cookies.",
   "messageLabel": "Your Feedback",
-  "messagePlaceholder": "Example: \"HearWell helped me identify my tinnitus frequency and start sound therapy. The free audiometer gave me insights before my doctor visit...\"",
+  "messagePlaceholder": "Example: \"Frequency Finder helped me find my tinnitus pitch. It would help if the Audiometer could keep more than one result...\"",
   "submit": "Send Feedback",
   "submitting": "Sending...",
   "successMessage": "Thank you! Your feedback has been received and will help improve HearWell.",

@@ -22,7 +22,7 @@
   "waveform": "Forma de Onda",
   "aboutTool": "Acerca de Esta Herramienta",
   "aboutToolText1": "Este buscador de frecuencia te ayuda a identificar el tono específico de tu tinnitus. La mayoría de las personas experimentan tinnitus en el rango de 3,000-8,000 Hz, pero puede variar significativamente.",
-  "aboutToolText2": "Una vez que hayas identificado tu frecuencia, puedes usar esta información con nuestras otras herramientas de tratamiento como el Generador de Ruido con Muesca o discutirlo con tu proveedor de atención médica.",
+  "aboutToolText2": "Cuando encuentres tu tono y lo guardes, el Enmascarador Tonal y el Ruido con Muesca lo usarán automáticamente. También puedes enseñárselo a tu médico o audiólogo.",
   "howTo": "Pulsa reproducir y mueve el control hasta que el tono suene como tu tinnitus. Termina con el ajuste fino y guarda.",
   "volume": "Volumen",
   "fineTune": "Ajuste fino",

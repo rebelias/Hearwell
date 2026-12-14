@@ -22,7 +22,7 @@
   "waveform": "Dalga Formu",
   "aboutTool": "Bu Araç Hakkında",
   "aboutToolText1": "Bu frekans bulucu, tinnitus'unuzun belirli perdesini belirlemenize yardımcı olur. Çoğu insan tinnitus'u 3,000-8,000 Hz aralığında yaşar, ancak bu önemli ölçüde değişebilir.",
-  "aboutToolText2": "Frekansınızı belirledikten sonra, bu bilgiyi Çentikli Gürültü Üreticisi gibi diğer tedavi araçlarımızla kullanabilir veya sağlık hizmeti sağlayıcınızla görüşebilirsiniz.",
+  "aboutToolText2": "Perdeni bulup kaydettiğinde Ton Maskesi ve Çentikli Gürültü onu kendiliğinden kullanır. İstersen doktoruna ya da odyoloğuna da gösterebilirsin.",
   "howTo": "Çal'a bas, kaydırıcıyı ses çınlamana benzeyene kadar oynat. İnce ayar düğmeleriyle bitir, sonra kaydet.",
   "volume": "Ses",
   "fineTune": "İnce ayar",

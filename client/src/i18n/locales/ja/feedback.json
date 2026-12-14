@@ -7,7 +7,7 @@
   "formDescription": "HearWellがどのように役立ったかを共有するか、改善方法を教えてください。すべての声が重要です。",
   "privacyNotice": "フォームは入力したテキストだけを、フォームサービスFormspreeを通じて送信します。名前やメールアドレスは求めず、HearWellはCookieを使用しません。",
   "messageLabel": "あなたのフィードバック",
-  "messagePlaceholder": "例：「HearWellは耳鳴りの周波数を特定し、音響療法を始めるのに役立ちました。無料の聴力計は医師の診察前に洞察を与えてくれました...」",
+  "messagePlaceholder": "例: \"周波数ファインダーで耳鳴りの高さが分かりました。オーディオメーターで複数の結果を保存できると助かります...\"",
   "submit": "フィードバックを送信",
   "submitting": "送信中...",
   "successMessage": "ありがとうございます！あなたのフィードバックは受信され、HearWellの改善に役立ちます。",
