@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Complete User Journey', () => {
-  test('new user flow: disclaimer → frequency finder → audiometer → therapy', async ({
+  test('new user flow: disclaimer → frequency finder → audiometer → tonal masker', async ({
     page,
   }) => {
     // Accept disclaimer before test
@@ -63,16 +63,16 @@ test.describe('Complete User Journey', () => {
       .click();
     await expect(page).toHaveURL(/tonal-masker/);
 
-    // Step 9: Start therapy
-    const therapyPlayButton = page.getByTestId('button-play-pause');
-    await therapyPlayButton.click();
+    // Step 9: Play Tonal Masker
+    const maskerPlayButton = page.getByTestId('button-play-pause');
+    await maskerPlayButton.click();
     await page.waitForTimeout(1000);
 
-    // Stop therapy
-    await therapyPlayButton.click();
+    // Stop it
+    await maskerPlayButton.click();
 
     // Journey complete - no crashes!
-    await expect(page).toHaveTitle(/Tonal Masker|Neuromodulation/i);
+    await expect(page).toHaveTitle(/Tonal Masker/i);
   });
 
   test('language switching persists across pages', async ({ page }) => {

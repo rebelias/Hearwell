@@ -246,7 +246,7 @@
     <div class="eyebrow">HearWell</div>
     <h1>Tinnitus perde ve erişim testi</h1>
     <p class="lede">
-      Önce çınlamanın perdesini birlikte buluruz, sonra her terapi tonu için
+      Önce çınlamanın perdesini birlikte buluruz, sonra her maske tonu için
       <b>duyabildiğin en kısık seviyeyi</b> ölçeriz. Odyometrideki yöntemin
       aynısı: sabit bir seviyede değil, eşiği arayarak. Böylece sonuç ses
       ayarından bağımsız çıkar. Her adımda tek bir soruya cevap verirsin.
@@ -293,17 +293,17 @@
     </div>
 
     <!-- Bu artık testin seviyesi DEĞİL. Test kendi seviyesini eşiği arayarak
-         kendi bulur. Bu değer yalnızca "terapin bu tonları yeterince duyulur
+         kendi bulur. Bu değer yalnızca "Ton Maskesi bu tonları yeterince duyulur
          çalıyor mu" karşılaştırması için referans çizgisi. -->
     <div class="field">
       <div class="field-label">
-        <span>Terapide kullandığın ana ses</span>
+        <span>Ton Maskesi'nde kullandığın ana ses</span>
         <span class="val" id="volVal">30%</span>
       </div>
       <input type="range" id="vol" min="1" max="100" step="1" value="30" />
       <div class="hint" id="volHint">
         Ton Maskesi'ndeki ses seviyesiyle aynı olmalı. Test bunu çalmaz;
-        eşiğini kendi arar ve sonunda terapinin bu seviyede yeterli olup
+        eşiğini kendi arar ve sonunda Ton Maskesi'nin bu seviyede yeterli olup
         olmadığını söyler.
       </div>
     </div>
@@ -431,7 +431,7 @@
 (() => {
   'use strict';
 
-  // Tek ve nihai çıkış tavanı. Testin bunun altında kalması, terapinin daha
+  // Tek ve nihai çıkış tavanı. Testin bunun altında kalması, Ton Maskesi'nin daha
   // yüksek çaldığı tonlarda "duyulmadı" sonucunu anlamsız kılıyordu: test o
   // seviyeye hiç çıkmamış oluyordu. Tek bir tavan var, hepsi buna uyuyor.
   const HARD_CAP_GAIN = 0.7;
@@ -741,9 +741,9 @@
   // yüzden eşiği arar: duyduysa 10 dB in, duymadıysa 5 dB çık; yukarı doğru
   // gelen sunumların 3'te 2'sinde duyulan en kısık seviye eşiktir. Böyle
   // ölçülen eşik, ses ayarından bağımsız bir kulak özelliğidir.
-  // Testin tavanı terapinin çaldığı seviyeden AŞAĞIDA olamaz. Aşağıda olursa
+  // Testin tavanı Ton Maskesi'nin çaldığı seviyeden AŞAĞIDA olamaz. Aşağıda olursa
   // "en yüksek seviyede bile duyulmadı" cümlesi hiçbir şey kanıtlamaz: test
-  // terapinin çıktığı yere hiç çıkmamıştır. Tavan bu yüzden terapi seviyesinden
+  // Ton Maskesi'nin çıktığı yere hiç çıkmamıştır. Tavan bu yüzden maske seviyesinden
   // türetiliyor, sabit değil.
   const DB_FLOOR = -66;
   const DB_START = -21;
@@ -751,16 +751,16 @@
   const MAX_TRIALS_PER_FREQ = 16;
   const CATCH_RATE = 0.15;
   const MIN_CATCHES = 3;        // güvenilirlik için en az bu kadar sessiz deneme
-  const MARGIN_MIN = 5;         // terapi tonu eşiğin bu kadar üstünde olmalı
+  const MARGIN_MIN = 5;         // maske tonu eşiğin bu kadar üstünde olmalı
 
   const dbToGain = db => Math.min(10 ** (db / 20), HARD_CAP_GAIN);
   const gainToDb = g => 20 * Math.log10(g);
 
   const beginReach = () => {
-    // Tavanı terapinin en yüksek ton seviyesine göre belirle, 3 dB pay bırak.
-    const therapyMaxDb = Math.max(...S.tones.map(f => gainToDb(crPeak(f))));
-    S.dbCeiling = Math.min(gainToDb(HARD_CAP_GAIN), Math.max(-9, therapyMaxDb + 3));
-    S.therapyAboveCap = therapyMaxDb > gainToDb(HARD_CAP_GAIN);
+    // Tavanı Ton Maskesi'nin en yüksek ton seviyesine göre belirle, 3 dB pay bırak.
+    const maskerMaxDb = Math.max(...S.tones.map(f => gainToDb(crPeak(f))));
+    S.dbCeiling = Math.min(gainToDb(HARD_CAP_GAIN), Math.max(-9, maskerMaxDb + 3));
+    S.maskerAboveCap = maskerMaxDb > gainToDb(HARD_CAP_GAIN);
 
     // Düşükten yükseğe: kolay olanla başlamak cevapları oturtuyor
     S.stairs = [...S.tones].sort((a, b) => a - b).map(freq => ({
@@ -828,10 +828,10 @@
   };
 
   const stairMargins = () => (S.stairs || []).map(s => {
-    const therapyDb = gainToDb(crPeak(s.freq));
-    const margin = s.noResponse || s.threshold === null ? null : therapyDb - s.threshold;
+    const maskerDb = gainToDb(crPeak(s.freq));
+    const margin = s.noResponse || s.threshold === null ? null : maskerDb - s.threshold;
     return { freq: s.freq, threshold: s.threshold, noResponse: s.noResponse,
-             floored: s.floored, therapyDb, margin };
+             floored: s.floored, maskerDb, margin };
   });
 
   // ---------- Kenar arama ----------
@@ -839,8 +839,8 @@
   // üstteki duyulmuyor, kenar arada bir yerde. Aralığın ortasını tahmin etmek
   // sanal dinleyici testinde tavanı gerçek kenarın 400 Hz altına, perdenin
   // bile altına koydu. Onun yerine aralığı birkaç kısa soruyla ikiye bölerek
-  // kenarı doğrudan buluyoruz. Ses, terapinin o frekansı çalacağı seviyenin
-  // 5 dB altında: orada duyuluyorsa terapi tonu da orada güvenle duyulur.
+  // kenarı doğrudan buluyoruz. Ses, Ton Maskesi'nin o frekansı çalacağı seviyenin
+  // 5 dB altında: orada duyuluyorsa maske tonu da orada güvenle duyulur.
   const isOk = m => m.margin !== null && m.margin >= MARGIN_MIN;
 
   const startEdge = () => {
@@ -980,14 +980,14 @@
       $('pitchBig').innerHTML = S.ft + ' <span class="unit">Hz</span>';
     }
 
-    // Eşik ile terapinin o tonu çaldığı seviye arasındaki fark. Karar artık
+    // Eşik ile Ton Maskesi'nin o tonu çaldığı seviye arasındaki fark. Karar artık
     // sabit seviyede geçti/kaldı değil, iki ölçülmüş sayının farkı.
     const measured = stairMargins();
 
     const earWord = S.ear === 'right' ? 'Sağ kulak'
       : S.ear === 'left' ? 'Sol kulak' : 'İki kulak birden';
     $('resultContext').textContent =
-      `${earWord} · terapi ana ses %${Math.round(S.vol * 100)}` +
+      `${earWord} · maske ana ses %${Math.round(S.vol * 100)}` +
       (S.dbCeiling != null ? ` · test tavanı ${Math.round(S.dbCeiling)} dB` : '');
 
     const ok = measured.filter(m => m.margin !== null && m.margin >= MARGIN_MIN);
@@ -997,7 +997,7 @@
 
     let html = '';
     if (measured.length) {
-      html += '<tr><th>Ton</th><th>Eşik</th><th>Terapi seviyesi</th></tr>';
+      html += '<tr><th>Ton</th><th>Eşik</th><th>Maske seviyesi</th></tr>';
       measured.forEach(m => {
         const cls = m.margin === null ? 'miss'
           : m.margin >= MARGIN_MIN ? 'ok' : m.margin >= 0 ? 'warnt' : 'miss';
@@ -1019,9 +1019,9 @@
     }
     $('resultTable').innerHTML = html;
 
-    // Tavan: eşik eğrisinin terapi seviyesini kestiği frekans, iki ölçülmüş
+    // Tavan: eşik eğrisinin maske seviyesini kestiği frekans, iki ölçülmüş
     // nokta arasında log-frekansta ara değerle bulunuyor.
-    // Kenar arandıysa doğrudan onu kullan: alt sınır her zaman terapi
+    // Kenar arandıysa doğrudan onu kullan: alt sınır her zaman maske
     // seviyesinin 5 dB altında duyulmuş bir frekans. Arama yarıda kesildiyse
     // bile bu sınır geçerli, sadece daha temkinli.
     let suggested = null;
@@ -1033,7 +1033,7 @@
       if (first) {
         // Tavanda bile duyulmadıysa eşik tavanın üstünde bir yerde. Tavanın
         // 10 dB üstünü varsayıyoruz; bu, tahmini temkinli tarafa çeker.
-        const mHi = first.margin === null ? first.therapyDb - S.dbCeiling - 10 : first.margin;
+        const mHi = first.margin === null ? first.maskerDb - S.dbCeiling - 10 : first.margin;
         const t = Math.max(0, Math.min(1, (last.margin - MARGIN_MIN) / (last.margin - mHi)));
         const f = Math.exp(Math.log(last.freq) + (Math.log(first.freq) - Math.log(last.freq)) * t);
         suggested = Math.max(200, Math.floor(f / 50) * 50);
@@ -1058,7 +1058,7 @@
     } else if (falseAlarms > 1) {
       headline = 'Sessiz denemelerde de ses duyduğun için ölçüm güvenilir değil. Daha sessiz bir ortamda tekrarla.';
     } else if (!notReached) {
-      headline = 'Dört tonun dördü de eşiğinin belirgin üstünde. Terapin eksiksiz çalışıyor, ' +
+      headline = 'Dört tonun dördü de eşiğinin belirgin üstünde. Ton Maskesi eksiksiz çalışıyor, ' +
         'bir sınır ayarlamana gerek yok.';
     } else {
       const dead = measured.filter(m => m.margin === null).map(m => m.freq + ' Hz');
@@ -1073,8 +1073,8 @@
       caveats.push(`Yalnızca ${catchTotal} sessiz deneme düştü, bu güvenilirlik ` +
         'kontrolü için az. Sonucu tek başına kesin sayma.');
     }
-    if (S.therapyAboveCap) {
-      caveats.push('Terapi seviyen, testin güvenli sayıp çıkabildiği tavanın üstünde. ' +
+    if (S.maskerAboveCap) {
+      caveats.push('Maske seviyen, testin güvenli sayıp çıkabildiği tavanın üstünde. ' +
         'Duyulmayan tonlar için sonuç kesin değil, ve bu seviye kendi başına gözden geçirmeye değer.');
     }
     if (measured.some(m => m.floored)) {
@@ -1110,7 +1110,7 @@
     }
     const earTr = S.ear === 'right' ? 'SAG' : S.ear === 'left' ? 'SOL' : 'IKI KULAK';
     lines.push('', `KULAK: ${earTr}`,
-      `Ayarlar: yayilim %${S.spread} | terapi ana ses %${Math.round(S.vol * 100)}` +
+      `Ayarlar: yayilim %${S.spread} | maske ana ses %${Math.round(S.vol * 100)}` +
       (S.dbCeiling != null ? ` | test tavani ${Math.round(S.dbCeiling)} dB` : ''));
     if (measured.length) {
       lines.push('', 'ESIK OLCUMU (Hughson-Westlake: duyduysa -10 dB, duymadiysa +5 dB, 3te 2 kurali)',
@@ -1123,8 +1123,8 @@
           const sign = m.margin >= 0 ? '+' : '';
           const pre = m.floored ? '<=' : '';
           const note = m.floored ? ' (olcum alt sinirina dayandi, gercek esik daha asagida)' : '';
-          return `${m.freq} Hz  ->  esik ${pre}${Math.round(m.threshold)} dB | terapi ` +
-                 `${Math.round(m.therapyDb)} dB | fark ${sign}${Math.round(m.margin)} dB${note}`;
+          return `${m.freq} Hz  ->  esik ${pre}${Math.round(m.threshold)} dB | maske ` +
+                 `${Math.round(m.maskerDb)} dB | fark ${sign}${Math.round(m.margin)} dB${note}`;
         }),
         `Sessiz tuzak: ${falseAlarms}/${catchTotal} yanlis alarm`);
       (S.stairs || []).forEach(s => {
@@ -1134,7 +1134,7 @@
       });
     }
     if (S.edge && S.edge.log.length) {
-      lines.push('', `KENAR ARAMA (terapi seviyesinin ${MARGIN_MIN} dB altinda)`,
+      lines.push('', `KENAR ARAMA (maske seviyesinin ${MARGIN_MIN} dB altinda)`,
         ...S.edge.log.map(x => `${x.freq} Hz: ${x.heard ? 'duydu' : 'duymadi'}`),
         `Kenar ${S.edge.lo} ile ${S.edge.hi} Hz arasinda`);
     }
@@ -1195,7 +1195,7 @@
     S.ft = saved; $('ft').value = saved; $('ftVal').textContent = saved + ' Hz';
   }
 
-  // Terapi seviyesini Ton Maskesi'nden oku. Elle eşitlemeye bırakıldığında
+  // Maske seviyesini Ton Maskesi'nden oku. Elle eşitlemeye bırakıldığında
   // üst üste yanlış girildi ve karşılaştırmalar kullanılmayan bir seviyeye
   // göre yapıldı.
   const savedVol = parseInt(localStorage.getItem('tonal-masker-volume') || '', 10);

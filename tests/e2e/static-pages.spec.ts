@@ -142,6 +142,17 @@ test('olmayan adres ve olmayan dosya gerçek 404 dönüyor', async ({
   const asset = await request.get(base + '/assets/index-eskidosya.js');
   expect(asset.status()).toBe(404); // eskiden ana sayfa 200 dönüyordu
   expect((await request.get(base + '/openapi.json')).status()).toBe(404);
+  // Deney sayfaları yayına girmiyor (lab/ klasöründe duruyorlar)
+  for (const lab of [
+    '/therapy-reach-test',
+    '/therapy-reach-test.html',
+    '/neuromod-lab.html',
+    '/noise-check.html',
+    '/reach-test.html',
+    '/modulation-lab.html',
+  ]) {
+    expect((await request.get(base + lab)).status(), lab).toBe(404);
+  }
 });
 
 test('llms.txt standarda uyuyor ve bağlantıları gerçek sayfalara gidiyor', async ({

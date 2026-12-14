@@ -292,7 +292,7 @@ export default function TonalMasker() {
   const [modulationType, setModulationType] = useState<ModulationType>('am');
   const [modulationRate, setModulationRate] = useState(1);
   const [modulationDepth, setModulationDepth] = useState(50);
-  // Kaydediliyor çünkü bu değer terapinin gerçekte hangi seviyede çaldığını
+  // Kaydediliyor çünkü bu değer sesin gerçekte hangi seviyede çaldığını
   // belirliyor, ve erişim/eşik testinin bunu bilmesi gerekiyor. Elle eşitlemeye
   // bırakıldığında tutarlı biçimde yanlış giriliyordu.
   const [volume, setVolume] = useState(() => {
@@ -1141,7 +1141,7 @@ export default function TonalMasker() {
         {/* Arka plan bilgisi: ayar değil, okuma. Kapalı duruyor. */}
         <details className="group mt-14 border-t pt-6">
           <summary className="flex cursor-pointer list-none items-center justify-between font-display text-xl font-semibold tracking-tight">
-            {t('tonalMasker:aboutNeuromodulation')}
+            {t('tonalMasker:aboutSounds')}
             <ChevronRight
               className="h-5 w-5 transition-transform group-open:rotate-90"
               aria-hidden="true"
@@ -1149,7 +1149,7 @@ export default function TonalMasker() {
           </summary>
           <div className="mt-5 max-w-3xl space-y-5 text-[15px] leading-relaxed text-muted-foreground">
             <p>{t('tonalMasker:description')}</p>
-            <p>{t('tonalMasker:aboutNeuromodulationText')}</p>
+            <p>{t('tonalMasker:aboutSoundsText')}</p>
             <div>
               <h3 className="mb-2 font-semibold text-foreground">
                 {t('tonalMasker:usageTipsTitle')}

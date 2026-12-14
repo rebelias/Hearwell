@@ -529,7 +529,7 @@ export default function NotchedNoise() {
 
         <details className="group mt-14 border-t pt-6">
           <summary className="flex cursor-pointer list-none items-center justify-between font-display text-xl font-semibold tracking-tight">
-            {t('notchedNoise:treatmentGuidelines')}
+            {t('notchedNoise:howToListen')}
             <ChevronRight
               className="h-5 w-5 transition-transform group-open:rotate-90"
               aria-hidden="true"
@@ -537,16 +537,14 @@ export default function NotchedNoise() {
           </summary>
           <div className="mt-5 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground">
             <p>{t('notchedNoise:description')}</p>
-            <p>{t('notchedNoise:treatmentGuidelinesText1')}</p>
+            <p>{t('notchedNoise:howToListenText1')}</p>
             <ul className="list-disc space-y-1 pl-5">
               <li>{t('notchedNoise:usageTip1')}</li>
               <li>{t('notchedNoise:usageTip2')}</li>
               <li>{t('notchedNoise:usageTip3')}</li>
               <li>{t('notchedNoise:usageTip4')}</li>
             </ul>
-            <p className="text-sm">
-              {t('notchedNoise:treatmentGuidelinesText2')}
-            </p>
+            <p className="text-sm">{t('notchedNoise:howToListenText2')}</p>
           </div>
         </details>
       </div>

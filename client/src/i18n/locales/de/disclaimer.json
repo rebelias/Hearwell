@@ -7,7 +7,7 @@
   "notMedicalAdviceTitle": "Keine Medizinische Beratung",
   "notMedicalAdviceText": "Diese Software bietet keine medizinische Diagnose, Behandlung oder professionelle audiologische Dienstleistungen. Die bereitgestellten Tools dienen nur zu Bildungs- und Informationszwecken.",
   "notFdaApproved": "Nicht von der FDA Zugelassen",
-  "notFdaApprovedText": "Diese Software ist nicht von der US-amerikanischen Food and Drug Administration (FDA) oder einer anderen medizinischen Geräteregulierungsbehörde genehmigt, freigegeben oder reguliert. Sie ist nicht für diagnostische oder therapeutische Zwecke bestimmt.",
+  "notFdaApprovedText": "Diese Software ist nicht von der US-amerikanischen Food and Drug Administration (FDA) oder einer anderen medizinischen Geräteregulierungsbehörde genehmigt, freigegeben oder reguliert. Sie ist nicht für Diagnose oder Behandlung bestimmt.",
   "consultHealthcare": "Gesundheitsdienstleister Konsultieren",
   "consultHealthcareText": "Konsultieren Sie immer qualifizierte Gesundheitsdienstleister, Audiologen oder Hals-Nasen-Ohren-Ärzte für:",
   "consultItem1": "Professionelle Hörtests",

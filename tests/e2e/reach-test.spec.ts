@@ -56,13 +56,13 @@ const edgeEar =
 /** Terapi seviyesinin 5 dB altında duyulan en yüksek frekans: doğru tavan */
 function trueCeiling(
   l: Listener,
-  therapyDbAt: (f: number) => number,
+  maskerDbAt: (f: number) => number,
   lo: number,
   hi: number
 ) {
   let best = lo;
   for (let f = lo; f <= hi; f += 5)
-    if (therapyDbAt(f) - 5 >= l.threshold('right', f)) best = f;
+    if (maskerDbAt(f) - 5 >= l.threshold('right', f)) best = f;
   return best;
 }
 const flat = (db: number) => () => db;
@@ -153,7 +153,12 @@ async function open(page: Page, seed: number, storage: Record<string, string>) {
     },
     { seed, storage }
   );
-  await page.goto('/therapy-reach-test.html');
+  // The lab pages are not deployed; serve the file from lab/ on the app's
+  // origin so localStorage behaves as it would on the site.
+  await page.route('**/lab/reach-test.html', route =>
+    route.fulfill({ path: 'lab/reach-test.html', contentType: 'text/html' })
+  );
+  await page.goto('/lab/reach-test.html');
 }
 
 const BOXES = [
