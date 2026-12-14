@@ -31,7 +31,8 @@ const languageToLocale: Record<string, string> = {
 
 export default function SEO({ pageName, path }: SEOProps) {
   const { t, i18n } = useTranslation('seo');
-  const currentLanguage = i18n.language || 'en';
+  // 'tr-TR' from the browser resolves to 'tr'
+  const currentLanguage = i18n.resolvedLanguage || i18n.language || 'en';
 
   const baseUrl = 'https://hearwell.life';
   const defaultOgImage = `${baseUrl}/og-image.png`;
@@ -42,8 +43,14 @@ export default function SEO({ pageName, path }: SEOProps) {
   const description = t(`${pageName}.description`);
   const keywords = t(`${pageName}.keywords`);
 
-  // Construct canonical URL
-  const canonical = `${baseUrl}${path}`;
+  // Each language version is its own page: English at the plain address,
+  // the others at ?lang=xx. The canonical points to the version shown, and
+  // the hreflang list below uses the same addresses, so the two agree.
+  const urlFor = (lang: string) =>
+    lang === 'en' ? `${baseUrl}${path}` : `${baseUrl}${path}?lang=${lang}`;
+  const canonical = urlFor(
+    languageToLocale[currentLanguage] ? currentLanguage : 'en'
+  );
 
   // Available languages
   const languages = ['en', 'es', 'fr', 'de', 'pt', 'tr', 'zh', 'hi', 'ja'];
@@ -59,14 +66,9 @@ export default function SEO({ pageName, path }: SEOProps) {
 
       {/* Language Alternatives (hreflang) */}
       {languages.map(lang => (
-        <link
-          key={lang}
-          rel="alternate"
-          hrefLang={lang}
-          href={`${baseUrl}${path}?lang=${lang}`}
-        />
+        <link key={lang} rel="alternate" hrefLang={lang} href={urlFor(lang)} />
       ))}
-      <link rel="alternate" hrefLang="x-default" href={canonical} />
+      <link rel="alternate" hrefLang="x-default" href={urlFor('en')} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content="website" />

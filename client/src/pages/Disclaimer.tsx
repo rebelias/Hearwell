@@ -1,12 +1,22 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { AlertTriangle, ShieldAlert } from 'lucide-react';
+import { Ear, Scale, ShieldAlert, Stethoscope } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
 import PageHeader, { PageSheet } from '@/components/PageHeader';
+import {
+  DocCallout,
+  DocItem,
+  DocPoints,
+  DocSection,
+} from '@/components/DocBlocks';
 
+/*
+ * The full disclaimer. Same blocks as the first-visit window, so the two read
+ * as one document; the legal text is unchanged.
+ */
 export default function Disclaimer() {
   const { t } = useTranslation(['disclaimer', 'common']);
+  const list = (prefix: string, n: number) =>
+    Array.from({ length: n }, (_, i) => t(`disclaimer:${prefix}${i + 1}`));
 
   return (
     <>
@@ -17,202 +27,71 @@ export default function Disclaimer() {
         seed={5}
       />
       <PageSheet>
-        <Alert variant="destructive" className="mb-6 sm:mb-8">
-          <AlertTriangle className="h-5 w-5" />
-          <AlertDescription className="font-semibold">
-            {t('disclaimer:notMedicalAdvice')}
-          </AlertDescription>
-        </Alert>
+        <div className="space-y-7 text-[15px] leading-relaxed text-foreground/80 sm:text-[16px]">
+          <DocCallout>{t('disclaimer:notMedicalAdvice')}</DocCallout>
 
-        {/* Medical Disclaimer Section */}
-        <Card className="mb-6 sm:mb-8">
-          <CardHeader>
-            <CardTitle className="text-xl sm:text-2xl flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
-              {t('disclaimer:medicalDisclaimer')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-sm sm:text-base">
-            <p className="text-muted-foreground">
-              {t('disclaimer:medicalDisclaimerText')}
-            </p>
+          <DocSection
+            icon={Stethoscope}
+            title={t('disclaimer:medicalDisclaimer')}
+          >
+            <p>{t('disclaimer:medicalDisclaimerText')}</p>
+            <DocItem title={t('disclaimer:notMedicalAdviceTitle')}>
+              <p>{t('disclaimer:notMedicalAdviceText')}</p>
+            </DocItem>
+            <DocItem title={t('disclaimer:notFdaApproved')}>
+              <p>{t('disclaimer:notFdaApprovedText')}</p>
+            </DocItem>
+            <DocItem title={t('disclaimer:consultHealthcare')}>
+              <p>{t('disclaimer:consultHealthcareText')}</p>
+              <DocPoints items={list('consultItem', 5)} />
+            </DocItem>
+            <DocItem title={t('disclaimer:accuracyLimitations')}>
+              <p>{t('disclaimer:accuracyLimitationsText')}</p>
+            </DocItem>
+            <DocItem title={t('disclaimer:doNotSelfDiagnose')}>
+              <p>{t('disclaimer:doNotSelfDiagnoseText')}</p>
+            </DocItem>
+          </DocSection>
 
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:notMedicalAdviceTitle')}
-              </h3>
-              <p className="text-muted-foreground mb-3">
-                {t('disclaimer:notMedicalAdviceText')}
-              </p>
-            </div>
+          <DocSection icon={Scale} title={t('disclaimer:legalDisclaimer')}>
+            <DocCallout icon={null}>{t('disclaimer:byUsing')}</DocCallout>
+            <DocItem title={t('disclaimer:noWarranty')}>
+              <p>{t('disclaimer:noWarrantyText')}</p>
+            </DocItem>
+            <DocItem title={t('disclaimer:noLiability')}>
+              <p>{t('disclaimer:noLiabilityText')}</p>
+            </DocItem>
+            <DocItem title={t('disclaimer:noMedicalLiability')}>
+              <p>{t('disclaimer:noMedicalLiabilityText')}</p>
+              <DocPoints items={list('noMedicalLiabilityItem', 5)} />
+            </DocItem>
+            <DocItem title={t('disclaimer:userResponsibility')}>
+              <p>{t('disclaimer:userResponsibilityText')}</p>
+              <DocPoints items={list('userResponsibilityItem', 4)} />
+            </DocItem>
+            <DocItem title={t('disclaimer:indemnification')}>
+              <p>{t('disclaimer:indemnificationText')}</p>
+            </DocItem>
+            <DocItem title={t('disclaimer:noGuarantees')}>
+              <p>{t('disclaimer:noGuaranteesText')}</p>
+            </DocItem>
+          </DocSection>
 
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:notFdaApproved')}
-              </h3>
-              <p className="text-muted-foreground mb-3">
-                {t('disclaimer:notFdaApprovedText')}
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:consultHealthcare')}
-              </h3>
-              <p className="text-muted-foreground mb-2">
-                {t('disclaimer:consultHealthcareText')}
-              </p>
-              <ul className="list-disc list-inside space-y-1 ml-2 text-muted-foreground">
-                <li>{t('disclaimer:consultItem1')}</li>
-                <li>{t('disclaimer:consultItem2')}</li>
-                <li>{t('disclaimer:consultItem3')}</li>
-                <li>{t('disclaimer:consultItem4')}</li>
-                <li>{t('disclaimer:consultItem5')}</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:accuracyLimitations')}
-              </h3>
-              <p className="text-muted-foreground">
-                {t('disclaimer:accuracyLimitationsText')}
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:doNotSelfDiagnose')}
-              </h3>
-              <p className="text-muted-foreground">
-                {t('disclaimer:doNotSelfDiagnoseText')}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Legal Disclaimer Section */}
-        <Card className="mb-6 sm:mb-8">
-          <CardHeader>
-            <CardTitle className="text-xl sm:text-2xl flex items-center gap-2">
-              <ShieldAlert className="h-5 w-5 text-destructive" />
-              {t('disclaimer:legalDisclaimer')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-sm sm:text-base">
-            <Alert variant="destructive" className="mb-4">
-              <ShieldAlert className="h-4 w-4" />
-              <AlertDescription>
-                <strong>{t('disclaimer:byUsing')}</strong>
-              </AlertDescription>
-            </Alert>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:noWarranty')}
-              </h3>
-              <p className="text-muted-foreground mb-3">
-                {t('disclaimer:noWarrantyText')}
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:noLiability')}
-              </h3>
-              <p className="text-muted-foreground mb-2">
-                {t('disclaimer:noLiabilityText')}
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:noMedicalLiability')}
-              </h3>
-              <p className="text-muted-foreground mb-2">
-                {t('disclaimer:noMedicalLiabilityText')}
-              </p>
-              <ul className="list-disc list-inside space-y-1 ml-2 text-muted-foreground">
-                <li>{t('disclaimer:noMedicalLiabilityItem1')}</li>
-                <li>{t('disclaimer:noMedicalLiabilityItem2')}</li>
-                <li>{t('disclaimer:noMedicalLiabilityItem3')}</li>
-                <li>{t('disclaimer:noMedicalLiabilityItem4')}</li>
-                <li>{t('disclaimer:noMedicalLiabilityItem5')}</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:userResponsibility')}
-              </h3>
-              <p className="text-muted-foreground mb-2">
-                {t('disclaimer:userResponsibilityText')}
-              </p>
-              <ul className="list-disc list-inside space-y-1 ml-2 text-muted-foreground">
-                <li>{t('disclaimer:userResponsibilityItem1')}</li>
-                <li>{t('disclaimer:userResponsibilityItem2')}</li>
-                <li>{t('disclaimer:userResponsibilityItem3')}</li>
-                <li>{t('disclaimer:userResponsibilityItem4')}</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:indemnification')}
-              </h3>
-              <p className="text-muted-foreground">
-                {t('disclaimer:indemnificationText')}
-              </p>
-            </div>
-
-            <div>
-              <h3 className="font-semibold mb-2">
-                {t('disclaimer:noGuarantees')}
-              </h3>
-              <p className="text-muted-foreground">
-                {t('disclaimer:noGuaranteesText')}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Audio Safety Warning */}
-        <Card className="mb-6 sm:mb-8 border-destructive/50">
-          <CardHeader>
-            <CardTitle className="text-xl sm:text-2xl text-destructive">
-              {t('disclaimer:audioSafetyWarning')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm sm:text-base">
-            <p className="text-muted-foreground font-semibold mb-2">
+          <DocSection icon={Ear} title={t('disclaimer:audioSafetyWarning')}>
+            <p className="font-semibold text-foreground">
               {t('disclaimer:audioSafetyWarningText1')}
             </p>
-            <p className="text-muted-foreground">
-              {t('disclaimer:audioSafetyWarningText2')}
-            </p>
-          </CardContent>
-        </Card>
+            <p>{t('disclaimer:audioSafetyWarningText2')}</p>
+          </DocSection>
 
-        {/* Use at Your Own Risk */}
-        <Card className="mb-6 sm:mb-8">
-          <CardHeader>
-            <CardTitle className="text-xl sm:text-2xl">
-              {t('disclaimer:useAtOwnRisk')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm sm:text-base">
-            <p className="text-muted-foreground">
-              {t('disclaimer:useAtOwnRiskText')}
-            </p>
-          </CardContent>
-        </Card>
+          <DocSection icon={ShieldAlert} title={t('disclaimer:useAtOwnRisk')}>
+            <p>{t('disclaimer:useAtOwnRiskText')}</p>
+          </DocSection>
 
-        {/* Acceptance */}
-        <Alert className="bg-muted/50">
-          <AlertDescription className="text-sm sm:text-base">
-            <strong>{t('disclaimer:acceptance')}</strong>
-          </AlertDescription>
-        </Alert>
+          <p className="rounded-lg border border-border bg-muted/40 px-4 py-3 font-semibold text-foreground">
+            {t('disclaimer:acceptance')}
+          </p>
+        </div>
       </PageSheet>
     </>
   );

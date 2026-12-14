@@ -2,10 +2,10 @@
   "seoTitle": "Teilen Sie Ihr Feedback - HearWell",
   "seoDescription": "Helfen Sie uns, HearWell zu verbessern, indem Sie Ihre Erfahrungen teilen. Alle Rückmeldungen sind anonym und helfen, Hörgesundheitstools für alle zu verbessern.",
   "title": "Teilen Sie Ihre Erfahrung",
-  "subtitle": "Ihr Feedback hilft, HearWell für alle zu verbessern. Vollständig anonym, keine persönlichen Daten erfasst.",
+  "subtitle": "Dein Feedback hilft, HearWell zu verbessern. Das Formular fragt nur nach deiner Nachricht.",
   "formTitle": "Erzählen Sie Uns Ihre Geschichte",
   "formDescription": "Teilen Sie mit, wie HearWell Ihnen geholfen hat, oder lassen Sie uns wissen, wie wir uns verbessern können. Jede Stimme zählt.",
-  "privacyNotice": "Dieses Formular erfasst KEINE persönlichen Informationen. Ihr Feedback ist vollständig anonym. Wir speichern keine IP-Adressen, Cookies oder identifizierende Daten.",
+  "privacyNotice": "Das Formular sendet nur den Text, den du schreibst, über den Formulardienst Formspree. Es fragt nicht nach Name oder E-Mail-Adresse, und HearWell setzt keine Cookies.",
   "messageLabel": "Ihr Feedback",
   "messagePlaceholder": "Beispiel: \"HearWell hat mir geholfen, die Frequenz meines Tinnitus zu identifizieren und eine Klangtherapie zu beginnen. Das kostenlose Audiometer gab mir Einblicke vor meinem Arztbesuch...\"",
   "submit": "Feedback Senden",
@@ -16,5 +16,5 @@
   "benefit1": "Hilft uns, Funktionen zu priorisieren, die Benutzern am wichtigsten sind",
   "benefit2": "Identifiziert Fehler und Usability-Probleme, die wir möglicherweise übersehen haben",
   "benefit3": "Inspiriert andere mit Tinnitus, HearWell auszuprobieren",
-  "benefit4": "Vollständig anonym - wir fragen nie nach persönlichen Informationen"
+  "benefit4": "Kein Name und keine E-Mail-Adresse nötig"
 }

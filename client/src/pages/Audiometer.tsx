@@ -46,6 +46,13 @@ export default function Audiometer() {
     const calibrated = localStorage.getItem('audiometer-calibrated');
     return calibrated === null; // First time user
   });
+  // On a first visit straight to this page the disclaimer is still open;
+  // ask for calibration only after it has been accepted. Read on every
+  // render: accepting it re-renders the whole app, including this page.
+  const disclaimerAccepted =
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (typeof window !== 'undefined' && (window as any).__TEST_MODE__) ||
+    localStorage.getItem('hearwell-disclaimer-accepted') === 'true';
 
   const [calibrationOffset, setCalibrationOffset] = useState(() => {
     const savedCalibration = localStorage.getItem('audiometer-calibration');
@@ -583,7 +590,7 @@ export default function Audiometer() {
     <>
       <SEO pageName="audiometer" path="/audiometer" />
       <CalibrationModal
-        open={showCalibration}
+        open={showCalibration && disclaimerAccepted}
         onCalibrationComplete={handleCalibrationComplete}
       />
 

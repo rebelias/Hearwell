@@ -1,52 +1,52 @@
 {
   "home": {
-    "title": "HearWell - Testes Auditivos Gratuitos Online",
-    "description": "Ferramentas profissionais de saúde auditiva gratuitas. Audiômetro online, localizador de frequência de zumbido e geradores de som terapêutico. 100% privado, baseado em navegador, sem conta necessária.",
-    "keywords": "teste auditivo, audiômetro online, localizador de frequência de zumbido, terapia sonora, perda auditiva, alívio do zumbido"
+    "title": "HearWell - Ferramentas gratuitas para zumbido e audição",
+    "description": "Encontre o tom do seu zumbido, veja o quão baixo você ouve 8 frequências e toque um som suave ao redor do seu tom. Grátis e de código aberto, sem conta e sem anúncios. Não é um dispositivo médico.",
+    "keywords": "zumbido, tinnitus, frequência do zumbido, tom do zumbido, verificação auditiva, ruído com entalhe, ruído branco, HearWell"
   },
   "audiometer": {
-    "title": "Audiômetro Online - Teste Sua Audição",
-    "description": "Teste auditivo profissional online com visualização de audiograma em tempo real. Teste frequências de 250Hz a 10kHz. Audiômetro gratuito, privado e baseado em navegador.",
-    "keywords": "audiômetro, teste auditivo, audiograma, perda auditiva, avaliação auditiva, audiometria de tom puro"
+    "title": "Audiômetro - O quão baixo você ouve cada frequência? | HearWell",
+    "description": "Encontre o tom mais baixo que você ouve em 8 frequências de 250 a 10000 Hz, um ouvido e uma pergunta por vez. Os níveis dependem dos seus fones; não é um teste auditivo clínico.",
+    "keywords": "audiômetro, verificação auditiva, audiograma, limiar auditivo"
   },
   "frequencyFinder": {
-    "title": "Localizador de Frequência de Zumbido",
-    "description": "Encontre a frequência do seu zumbido ajustando tons de 50Hz a 20kHz. Várias formas de onda disponíveis. Ferramenta gratuita de correspondência de zumbido.",
-    "keywords": "frequência de zumbido, tom de zumbido, correspondência de zumbido, som de zumbido, frequência auditiva, gerador de frequência"
+    "title": "Localizador de Frequência - Encontre o tom do seu zumbido | HearWell",
+    "description": "Iguale de ouvido o tom do seu zumbido com um tom de 50 a 20000 Hz e salve. O Mascarador Tonal e o Ruído com Entalhe usam o tom salvo.",
+    "keywords": "frequência do zumbido, tom do zumbido, gerador de tom"
   },
   "tonalMasker": {
-    "title": "Mascarador Tonal - Terapia de Neuromodulação Acústica",
-    "description": "Neuromodulação acústica para zumbido usando modulação AM/FM e terapia de Reinicialização Coordenada. Sequências de tons aleatórias com sons de fundo.",
-    "keywords": "mascarador tonal, neuromodulação acústica, reinicialização coordenada, terapia de zumbido, modulação AM FM, tratamento de zumbido"
+    "title": "Mascarador Tonal - Som ao redor do tom do seu zumbido | HearWell",
+    "description": "Toca tons ao redor do tom do seu zumbido: tom pulsante, tom deslizante, os dois juntos ou reinício coordenado (4 tons curtos em ordem aleatória). Mantenha o volume baixo e confortável.",
+    "keywords": "mascarador tonal, reinício coordenado, coordinated reset, som para zumbido"
   },
   "noiseGenerator": {
-    "title": "Gerador de Ruído - Ruído Colorido Personalizado",
-    "description": "Crie ruído colorido personalizado com equalizador de 8 bandas. Predefinições de ruído branco, rosa, marrom, violeta, azul e cinza. Ferramenta gratuita de terapia sonora.",
-    "keywords": "gerador de ruído, ruído branco, ruído rosa, ruído marrom, ruído colorido, terapia sonora, sons de relaxamento, equalizador"
+    "title": "Gerador de Ruído - Ruído branco, rosa e marrom | HearWell",
+    "description": "Ruído branco, rosa, marrom, violeta, azul e cinza para ouvir ao fundo. Ajuste graves e agudos com um equalizador de 8 bandas e baixe 30 segundos como arquivo WAV.",
+    "keywords": "gerador de ruído, ruído branco, ruído rosa, ruído marrom, ruído de fundo"
   },
   "notchedNoise": {
-    "title": "Gerador de Ruído com Entalhe - Terapia de Zumbido",
-    "description": "Gerador de ruído terapêutico avançado com equalizador de 10 bandas para alívio do zumbido. Vários tipos de ruído, controle de largura estéreo e entalhe específico de frequência.",
-    "keywords": "ruído com entalhe, terapia de zumbido, ruído terapêutico, entalhe de frequência, alívio do zumbido, terapia sonora"
+    "title": "Ruído com Entalhe - Ruído sem o tom do seu zumbido | HearWell",
+    "description": "Ruído do qual foi retirada uma faixa ao redor do tom do seu zumbido, de 0,25 a 2 oitavas de largura. Escolha o ouvido e ajuste o som com um equalizador de 10 bandas. Para ouvir por muito tempo, em volume baixo.",
+    "keywords": "ruído com entalhe, tom do zumbido, ruído de fundo"
   },
   "learn": {
-    "title": "Aprenda Sobre Saúde Auditiva e Zumbido",
-    "description": "Guia completo sobre saúde auditiva, causas, sintomas e tratamentos do zumbido. Recursos educacionais para entender a perda auditiva e o gerenciamento do zumbido.",
-    "keywords": "saúde auditiva, educação sobre zumbido, perda auditiva, causas do zumbido, tratamento do zumbido, audiometria, proteção auditiva"
+    "title": "Centro de informações sobre audição e zumbido | HearWell",
+    "description": "Quando procurar atendimento urgente, o que os sintomas podem significar, condições comuns, o que ajuda e dicas para o dia a dia, com links para fontes clínicas.",
+    "keywords": "zumbido, perda auditiva, causas do zumbido, quando ir ao médico"
   },
   "about": {
-    "title": "Sobre HearWell",
-    "description": "Conheça o HearWell, nossa missão de fornecer ferramentas de saúde auditiva gratuitas e acessíveis. Projeto de código aberto dedicado a melhorar a conscientização sobre saúde auditiva.",
-    "keywords": "sobre hearwell, missão de saúde auditiva, ferramentas auditivas de código aberto, acessibilidade"
+    "title": "Sobre o HearWell",
+    "description": "Por que o HearWell existe e quem o faz. Ferramentas de som gratuitas e de código aberto para zumbido, sob a licença MIT.",
+    "keywords": "sobre hearwell, código aberto, ferramentas para zumbido"
   },
   "disclaimer": {
-    "title": "Aviso Médico e Termos Legais",
-    "description": "Aviso médico importante e termos legais para usar o HearWell. Não é um dispositivo médico, não aprovado pela FDA. Apenas para fins educacionais e informativos.",
-    "keywords": "aviso médico, termos legais, responsabilidade, aviso de teste auditivo, aviso de zumbido"
+    "title": "Aviso médico e legal | HearWell",
+    "description": "O HearWell não é um dispositivo médico e não faz diagnósticos. Os limites das ferramentas auditivas no navegador e as condições de uso.",
+    "keywords": "aviso médico, condições de uso, hearwell"
   },
   "feedback": {
-    "title": "Compartilhe Seu Feedback - HearWell",
-    "description": "Ajude-nos a melhorar o HearWell compartilhando sua experiência. Todos os comentários são anônimos e ajudam a melhorar as ferramentas de saúde auditiva para todos.",
-    "keywords": "feedback, depoimentos, experiência do usuário, feedback hearwell, avaliação app zumbido"
+    "title": "Feedback | HearWell",
+    "description": "Conte o que funciona e o que não funciona. O formulário pede apenas a sua mensagem, sem nome nem e-mail.",
+    "keywords": "hearwell feedback"
   }
 }

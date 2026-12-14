@@ -29,7 +29,7 @@
   "steps": {
     "find": "Trouver la tonalité",
     "measure": "Mesurer l'audition",
-    "play": "Jouer le son de thérapie",
+    "play": "Jouer un son à votre tonalité",
     "rest": "Se reposer avec du bruit"
   },
   "ctaFind": "Trouver la tonalité",

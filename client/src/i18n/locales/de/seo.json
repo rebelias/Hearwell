@@ -1,52 +1,52 @@
 {
   "home": {
-    "title": "HearWell - Kostenlose Online-Hörtests & Tinnitus-Tools",
-    "description": "Kostenlose, professionelle Hörgesundheitstools. Online-Audiometer, Tinnitus-Frequenzfinder und therapeutische Klangerzeuger. 100% privat, browserbasiert, kein Konto erforderlich.",
-    "keywords": "Hörtest, Online-Audiometer, Tinnitus-Frequenzfinder, Klangtherapie, Hörverlust, Tinnitus-Linderung"
+    "title": "HearWell - Kostenlose Tinnitus- und Hörwerkzeuge im Browser",
+    "description": "Finde die Tonhöhe deines Tinnitus, prüfe, wie leise du 8 Frequenzen hörst, und spiel leisen Klang rund um deine Tonhöhe. Kostenlos und Open Source, kein Konto, keine Werbung. Kein Medizinprodukt.",
+    "keywords": "Tinnitus, Tinnitus-Frequenz, Tinnitus-Tonhöhe, Hörcheck, Kerbenrauschen, weißes Rauschen, HearWell"
   },
   "audiometer": {
-    "title": "Online-Audiometer - Testen Sie Ihr Gehör",
-    "description": "Professioneller Online-Hörtest mit Echtzeit-Audiogramm-Visualisierung. Testen Sie Frequenzen von 250Hz bis 10kHz. Kostenloses, privates, browserbasiertes Audiometer.",
-    "keywords": "Audiometer, Hörtest, Audiogramm, Hörverlust, Hörbewertung, Reintonaudiometrie"
+    "title": "Audiometer - Wie leise hörst du jede Frequenz? | HearWell",
+    "description": "Finde den leisesten Ton, den du bei 8 Frequenzen von 250 bis 10000 Hz hörst, ein Ohr und eine Frage nach der anderen. Die Pegel beziehen sich auf deine Kopfhörer; das ist kein klinischer Hörtest.",
+    "keywords": "Audiometer, Hörcheck, Audiogramm, Hörschwelle"
   },
   "frequencyFinder": {
-    "title": "Tinnitus-Frequenzfinder",
-    "description": "Finden Sie Ihre Tinnitus-Frequenz durch Anpassen von Tönen von 50Hz bis 20kHz. Mehrere Wellenformen verfügbar. Kostenloses Tinnitus-Matching-Tool.",
-    "keywords": "Tinnitus-Frequenz, Tinnitus-Tonhöhe, Tinnitus-Abgleich, Tinnitus-Klang, Hörfrequenz, Frequenzgenerator"
+    "title": "Frequenzfinder - Finde die Tonhöhe deines Tinnitus | HearWell",
+    "description": "Gleiche die Tonhöhe deines Tinnitus nach Gehör mit einem Ton von 50 bis 20000 Hz ab und speichere sie. Ton-Maskierer und Kerbenrauschen nutzen die gespeicherte Tonhöhe.",
+    "keywords": "Tinnitus-Frequenz, Tinnitus-Tonhöhe, Tonhöhenabgleich, Tongenerator"
   },
   "tonalMasker": {
-    "title": "Tonal-Maskierer - Akustische Neuromodulationstherapie",
-    "description": "Akustische Neuromodulation für Tinnitus mit AM/FM-Modulation und koordinierter Reset-Therapie. Randomisierte Tonfolgen mit Hintergrundgeräuschen.",
-    "keywords": "Tonal-Maskierer, akustische Neuromodulation, koordinierter Reset, Tinnitus-Therapie, AM FM Modulation, Tinnitus-Behandlung"
+    "title": "Ton-Maskierer - Klang rund um deine Tinnitus-Tonhöhe | HearWell",
+    "description": "Spielt Töne rund um die Tonhöhe deines Tinnitus: pulsierender Ton, gleitende Tonhöhe, beides zusammen oder Coordinated Reset (4 kurze Töne in zufälliger Reihenfolge). Halte die Lautstärke leise und angenehm.",
+    "keywords": "Ton-Maskierer, Coordinated Reset, Tinnitus-Klang, pulsierender Ton"
   },
   "noiseGenerator": {
-    "title": "Rauschgenerator - Benutzerdefiniertes Farbiges Rauschen",
-    "description": "Erstellen Sie benutzerdefiniertes farbiges Rauschen mit 8-Band-Equalizer. Weißes, rosa, braunes, violettes, blaues und graues Rauschen. Kostenloses Klangtherapie-Tool.",
-    "keywords": "Rauschgenerator, weißes Rauschen, rosa Rauschen, braunes Rauschen, farbiges Rauschen, Klangtherapie, Entspannungsklänge, Equalizer"
+    "title": "Rauschgenerator - Weißes, rosa und braunes Rauschen | HearWell",
+    "description": "Weißes, rosa, braunes, violettes, blaues und graues Rauschen zum Hören im Hintergrund. Forme Tiefen und Höhen mit einem 8-Band-Equalizer und lade 30 Sekunden als WAV-Datei herunter.",
+    "keywords": "Rauschgenerator, weißes Rauschen, rosa Rauschen, braunes Rauschen, Hintergrundrauschen"
   },
   "notchedNoise": {
-    "title": "Gekerbter Rauschgenerator - Tinnitus-Therapie",
-    "description": "Fortgeschrittener therapeutischer Rauschgenerator mit 10-Band-Equalizer für Tinnitus-Linderung. Mehrere Rauschtypen, Stereobreitenkontrolle und frequenzspezifisches Kerben.",
-    "keywords": "gekerbtes Rauschen, Tinnitus-Therapie, therapeutisches Rauschen, Frequenzkerben, Tinnitus-Linderung, Klangtherapie"
+    "title": "Kerbenrauschen - Rauschen ohne deine Tinnitus-Tonhöhe | HearWell",
+    "description": "Rauschen, aus dem ein Band rund um deine Tinnitus-Tonhöhe entfernt ist, 0,25 bis 2 Oktaven breit. Wähle das Ohr und forme den Klang mit einem 10-Band-Equalizer. Für langes, leises Hören.",
+    "keywords": "Kerbenrauschen, Tinnitus-Tonhöhe, Hintergrundrauschen"
   },
   "learn": {
-    "title": "Lernen Sie über Hörgesundheit & Tinnitus",
-    "description": "Umfassender Leitfaden zu Hörgesundheit, Tinnitus-Ursachen, Symptomen und Behandlungen. Bildungsressourcen zum Verständnis von Hörverlust und Tinnitus-Management.",
-    "keywords": "Hörgesundheit, Tinnitus-Bildung, Hörverlust, Tinnitus-Ursachen, Tinnitus-Behandlung, Audiometrie, Hörschutz"
+    "title": "Informationszentrum für Hören und Tinnitus | HearWell",
+    "description": "Wann du sofort ärztliche Hilfe brauchst, was Symptome bedeuten können, häufige Erkrankungen, was hilft und Tipps für den Alltag, mit Links zu klinischen Quellen.",
+    "keywords": "Tinnitus, Hörverlust, Tinnitus-Ursachen, wann zum Arzt"
   },
   "about": {
     "title": "Über HearWell",
-    "description": "Erfahren Sie mehr über HearWell, unsere Mission, kostenlose, zugängliche Hörgesundheitstools bereitzustellen. Open-Source-Projekt zur Verbesserung des Bewusstseins für Hörgesundheit.",
-    "keywords": "über hearwell, Hörgesundheitsmission, Open-Source-Hörtools, Barrierefreiheit"
+    "description": "Warum es HearWell gibt und wer es baut. Kostenlose Open-Source-Klangwerkzeuge für Tinnitus unter der MIT-Lizenz.",
+    "keywords": "über hearwell, Open Source, Tinnitus-Werkzeuge"
   },
   "disclaimer": {
-    "title": "Medizinischer Haftungsausschluss & Rechtliche Bedingungen",
-    "description": "Wichtiger medizinischer Haftungsausschluss und rechtliche Bedingungen für die Nutzung von HearWell. Kein medizinisches Gerät, nicht FDA-zugelassen. Nur für Bildungs- und Informationszwecke.",
-    "keywords": "medizinischer Haftungsausschluss, rechtliche Bedingungen, Haftung, Hörtest-Haftungsausschluss, Tinnitus-Haftungsausschluss"
+    "title": "Medizinischer und rechtlicher Haftungsausschluss | HearWell",
+    "description": "HearWell ist kein Medizinprodukt und stellt keine Diagnosen. Die Grenzen browserbasierter Hörwerkzeuge und die Nutzungsbedingungen.",
+    "keywords": "Haftungsausschluss, Nutzungsbedingungen, hearwell"
   },
   "feedback": {
-    "title": "Teilen Sie Ihr Feedback - HearWell",
-    "description": "Helfen Sie uns, HearWell zu verbessern, indem Sie Ihre Erfahrungen teilen. Alle Rückmeldungen sind anonym und helfen, Hörgesundheitstools für alle zu verbessern.",
-    "keywords": "feedback, erfahrungsberichte, benutzererfahrung, hearwell feedback, tinnitus app bewertung"
+    "title": "Feedback | HearWell",
+    "description": "Schreib uns, was funktioniert und was nicht. Das Formular fragt nur nach deiner Nachricht, nicht nach Name oder E-Mail-Adresse.",
+    "keywords": "hearwell Feedback"
   }
 }

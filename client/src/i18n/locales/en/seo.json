@@ -1,52 +1,52 @@
 {
   "home": {
-    "title": "HearWell - Free Online Hearing Tests & Tinnitus Tools",
-    "description": "Free, professional-grade hearing health tools. Online audiometer, tinnitus frequency finder, and therapeutic sound generators. 100% private, browser-based, no account required.",
-    "keywords": "hearing test, online audiometer, tinnitus frequency finder, sound therapy, hearing loss, tinnitus relief"
+    "title": "HearWell - Free tinnitus and hearing tools in your browser",
+    "description": "Find the pitch of your tinnitus, check how quietly you hear 8 frequencies and play quiet sound around your pitch. Free and open source, no account, no ads. Not a medical device.",
+    "keywords": "tinnitus, tinnitus pitch, tinnitus frequency, hearing check, notched noise, white noise, sound for tinnitus, HearWell"
   },
   "audiometer": {
-    "title": "Online Audiometer - Test Your Hearing",
-    "description": "Professional online hearing test with real-time audiogram visualization. Test frequencies from 250Hz to 10kHz. Free, private, browser-based audiometer.",
-    "keywords": "audiometer, hearing test, audiogram, hearing loss, hearing assessment, pure tone audiometry"
+    "title": "Audiometer - How quietly do you hear each frequency? | HearWell",
+    "description": "Find the quietest tone you can hear at 8 frequencies from 250 to 10000 Hz, one ear and one question at a time. Levels are relative to your headphones; this is not a clinical hearing test.",
+    "keywords": "audiometer, hearing check, audiogram, hearing thresholds, online hearing check"
   },
   "frequencyFinder": {
-    "title": "Tinnitus Frequency Finder",
-    "description": "Find your tinnitus frequency by adjusting tones from 50Hz to 20kHz. Multiple waveforms available. Free, private, browser-based tinnitus matching tool.",
-    "keywords": "tinnitus frequency, tinnitus pitch, tinnitus matching, tinnitus sound, hearing frequency, frequency generator"
+    "title": "Frequency Finder - Find the pitch of your tinnitus | HearWell",
+    "description": "Match the pitch of your tinnitus by ear with a tone from 50 to 20000 Hz and save it. Tonal Masker and Notched Noise use the saved pitch.",
+    "keywords": "tinnitus frequency, tinnitus pitch, tinnitus pitch matching, tone generator"
   },
   "tonalMasker": {
-    "title": "Tonal Masker - Acoustic Neuromodulation Therapy",
-    "description": "Acoustic neuromodulation for tinnitus using AM/FM modulation and Coordinated Reset therapy. Randomized tone sequences with background sounds.",
-    "keywords": "tonal masker, acoustic neuromodulation, coordinated reset, tinnitus therapy, AM FM modulation, tinnitus treatment"
+    "title": "Tonal Masker - Sound around your tinnitus pitch | HearWell",
+    "description": "Plays tones around the pitch of your tinnitus: a pulsing tone, a gliding pitch, both together, or coordinated reset (4 short tones in random order). Keep it quiet and comfortable.",
+    "keywords": "tonal masker, coordinated reset, tinnitus sound, pulsing tone, tinnitus pitch"
   },
   "noiseGenerator": {
-    "title": "Noise Generator - Custom Colored Noise",
-    "description": "Create custom colored noise with 8-band equalizer. White, pink, brown, violet, blue, and grey noise presets. Free sound therapy and relaxation tool.",
-    "keywords": "noise generator, white noise, pink noise, brown noise, colored noise, sound therapy, relaxation sounds, equalizer"
+    "title": "Noise Generator - White, pink and brown noise | HearWell",
+    "description": "White, pink, brown, violet, blue and grey noise for background listening. Shape the lows and highs with an 8-band equalizer and download 30 seconds as a WAV file.",
+    "keywords": "noise generator, white noise, pink noise, brown noise, background noise, equalizer"
   },
   "notchedNoise": {
-    "title": "Notched Noise Generator - Tinnitus Therapy",
-    "description": "Advanced therapeutic noise generator with 10-band equalizer for tinnitus relief. Multiple noise types, stereo width control, and frequency-specific notching.",
-    "keywords": "notched noise, tinnitus therapy, therapeutic noise, frequency notching, tinnitus relief, sound therapy"
+    "title": "Notched Noise - Noise with your tinnitus pitch removed | HearWell",
+    "description": "Noise with a band around your tinnitus pitch removed, 0.25 to 2 octaves wide. Choose the ear and shape the sound with a 10-band equalizer. For long, quiet listening.",
+    "keywords": "notched noise, tinnitus pitch, background noise, equalizer"
   },
   "learn": {
-    "title": "Learn About Hearing Health & Tinnitus",
-    "description": "Comprehensive guide to hearing health, tinnitus causes, symptoms, and treatments. Educational resources for understanding hearing loss and tinnitus management.",
-    "keywords": "hearing health, tinnitus education, hearing loss, tinnitus causes, tinnitus treatment, audiometry, hearing protection"
+    "title": "Hearing and Tinnitus Info Hub | HearWell",
+    "description": "When to seek urgent care, what symptoms can mean, common conditions, what helps and daily tactics, with links to clinical sources.",
+    "keywords": "tinnitus, hearing loss, tinnitus causes, when to see a doctor, hearing protection"
   },
   "about": {
     "title": "About HearWell",
-    "description": "Learn about HearWell, our mission to provide free, accessible hearing health tools. Open-source project dedicated to improving hearing health awareness.",
-    "keywords": "about hearwell, hearing health mission, open source hearing tools, accessibility"
+    "description": "Why HearWell exists and who builds it. Free, open-source sound tools for tinnitus under the MIT license.",
+    "keywords": "about hearwell, open source, tinnitus tools"
   },
   "disclaimer": {
-    "title": "Medical Disclaimer & Legal Terms",
-    "description": "Important medical disclaimer and legal terms for using HearWell. Not a medical device, not FDA approved. Educational and informational purposes only.",
-    "keywords": "medical disclaimer, legal terms, liability, hearing test disclaimer, tinnitus disclaimer"
+    "title": "Medical and legal disclaimer | HearWell",
+    "description": "HearWell is not a medical device and does not diagnose. The limits of browser-based hearing tools and the conditions of use.",
+    "keywords": "medical disclaimer, legal terms, hearwell"
   },
   "feedback": {
-    "title": "Share Your Feedback - HearWell",
-    "description": "Help us improve HearWell by sharing your experience. All feedback is anonymous and helps make hearing health tools better for everyone.",
-    "keywords": "feedback, testimonials, user experience, hearwell feedback, tinnitus app review"
+    "title": "Feedback | HearWell",
+    "description": "Tell us what works and what does not. The form asks only for your message, no name or email address.",
+    "keywords": "hearwell feedback"
   }
 }

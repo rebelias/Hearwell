@@ -13,7 +13,7 @@ test.describe('Frequency Finder', () => {
   });
 
   test('should load the frequency finder page', async ({ page }) => {
-    await expect(page).toHaveTitle(/Tinnitus Frequency Finder/i);
+    await expect(page).toHaveTitle(/Frequency Finder - .*tinnitus/i);
   });
 
   test('should have play/pause button', async ({ page }) => {

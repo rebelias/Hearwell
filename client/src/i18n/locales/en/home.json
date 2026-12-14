@@ -29,7 +29,7 @@
   "steps": {
     "find": "Find your pitch",
     "measure": "Measure your hearing",
-    "play": "Play therapy sound",
+    "play": "Play sound at your pitch",
     "rest": "Rest with noise"
   },
   "ctaFind": "Find your pitch",

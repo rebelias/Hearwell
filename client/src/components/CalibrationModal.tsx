@@ -3,14 +3,23 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Slider } from '@/components/ui/slider';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Info, Volume2 } from 'lucide-react';
+import { Headphones, Play, Square, Volume2 } from 'lucide-react';
 import { useAudiometerEngine } from '@/hooks/useAudiometerEngine';
+import { useTranslation } from 'react-i18next';
+import SpectrumBand, {
+  shortHz,
+  type SpectrumColumn,
+} from '@/components/SpectrumBand';
+import {
+  CONSOLE_BG,
+  ConsoleSlider,
+  Module,
+  Unit,
+} from '@/components/ConsoleControls';
+
+const BAND_HZ = [125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 
 interface CalibrationModalProps {
   open: boolean;
@@ -21,6 +30,7 @@ export default function CalibrationModal({
   open,
   onCalibrationComplete,
 }: CalibrationModalProps) {
+  const { t } = useTranslation();
   // Initialize volume from localStorage
   const [volume, setVolume] = useState(() => {
     const saved = localStorage.getItem('audiometer-calibration');
@@ -194,10 +204,6 @@ export default function CalibrationModal({
     setIsPlaying(prev => !prev);
   };
 
-  const handleVolumeChange = (value: number[]) => {
-    setVolume(value[0]);
-  };
-
   const handleSaveCalibration = () => {
     stopPlayback();
     localStorage.setItem('audiometer-calibration', volume.toString());
@@ -210,6 +216,15 @@ export default function CalibrationModal({
     localStorage.setItem('audiometer-calibrated', 'false');
     onCalibrationComplete(1.0); // Default calibration offset
   };
+
+  // The tool pages' band: one column per octave, the reference tone lit,
+  // beating while it plays
+  const band: SpectrumColumn[] = BAND_HZ.map((hz, k) => ({
+    start: hz === 1000 ? 30 : Math.round(56 + 6 * Math.sin(k * 1.3)),
+    label: shortHz(hz),
+    state: hz === 1000 ? (isPlaying ? 'pulse' : 'tone') : 'muted',
+    pulseSec: hz === 1000 ? 1.2 : undefined,
+  }));
 
   return (
     <Dialog
@@ -224,79 +239,102 @@ export default function CalibrationModal({
       modal={true}
     >
       <DialogContent
-        className="sm:max-w-md z-[100]"
+        // Closes only through Skip or Save; the corner X is hidden because it
+        // did nothing. Looks like the tool pages' console.
+        overlayClassName="z-[99] bg-[#1f0e17]/75"
+        className="z-[100] w-[calc(100%-32px)] focus:outline-none max-h-[calc(100dvh-24px)] max-w-md gap-0 overflow-y-auto overflow-x-hidden rounded-2xl border-0 p-0 text-[#fbeee3] shadow-[0_30px_80px_-30px_rgba(31,14,23,0.85)] sm:rounded-2xl [&>button:last-child]:hidden"
+        style={{ background: CONSOLE_BG }}
         onPointerDownOutside={e => e.preventDefault()}
         onEscapeKeyDown={e => e.preventDefault()}
         onInteractOutside={e => e.preventDefault()}
+        // Focus the window itself, not the play button: an outlined play
+        // button on open read as already pressed
+        onOpenAutoFocus={e => {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement | null)?.focus();
+        }}
       >
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Volume2 className="h-5 w-5" />
-            Calibrate Your Headphones
+        <div className="px-5 pb-4 pt-5">
+          <DialogTitle className="flex items-center gap-2.5 text-[22px] font-semibold leading-tight tracking-tight text-[#fff4ea]">
+            <Headphones className="h-5 w-5 text-[#efb079]" strokeWidth={2} />
+            {t('calibration:title')}
           </DialogTitle>
-          <DialogDescription>
-            This quick calibration improves test accuracy by adjusting for your
-            headphones and environment.
+          <DialogDescription className="mt-1.5 text-[15px] leading-snug text-[#fbeee3]/75">
+            {t('calibration:description')}
           </DialogDescription>
-        </DialogHeader>
+        </div>
+        <SpectrumBand columns={band} className="h-[84px]" />
 
-        <Alert>
-          <Info className="h-4 w-4" />
-          <AlertDescription className="text-sm">
-            Put on your headphones. Click Play to hear a 1000 Hz reference tone.
-            Adjust the volume until it&apos;s{' '}
-            <strong>comfortable but clearly audible</strong> - not too loud, not
-            too soft.
-          </AlertDescription>
-        </Alert>
-
-        <div className="space-y-4 py-4">
-          <div className="flex justify-center">
-            <Button
-              size="lg"
-              variant={isPlaying ? 'destructive' : 'default'}
+        <div className="space-y-4 px-5 pb-4 pt-5">
+          <p className="text-[15px] leading-relaxed text-[#fbeee3]/80">
+            {t('calibration:instructions')}
+          </p>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
               onClick={handlePlay}
-              className="w-32"
+              aria-pressed={isPlaying}
+              className="flex items-center gap-3 rounded-full border border-[#fff0e6]/50 bg-[#fff0e6]/10 py-1.5 pl-1.5 pr-5 text-[15px] font-semibold text-[#fff4ea] transition-colors hover:bg-[#fff0e6]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efb079]"
               data-testid="button-calibration-play"
             >
-              {isPlaying ? 'Stop' : 'Play Tone'}
-            </Button>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-muted-foreground">
-                Volume Level
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-[#fff4ea] text-[#3a1c2a]">
+                {isPlaying ? (
+                  <Square className="h-4 w-4" fill="currentColor" />
+                ) : (
+                  <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
+                )}
               </span>
-              <span className="text-sm font-medium">{volume}%</span>
-            </div>
-            <Slider
-              value={[volume]}
-              onValueChange={handleVolumeChange}
-              min={10}
-              max={100}
-              step={1}
-              className="w-full"
-              disabled={!isPlaying}
-              data-testid="slider-calibration-volume"
-            />
+              {isPlaying ? t('calibration:stop') : t('calibration:play')}
+            </button>
+            <span className="tabular ml-auto text-[26px] font-semibold leading-none tracking-tight text-[#fff4ea]">
+              1000
+              <span className="ml-1 text-[15px] font-medium text-[#fbeee3]/70">
+                Hz
+              </span>
+            </span>
           </div>
         </div>
 
-        <div className="flex gap-2 justify-end">
-          <Button
-            variant="outline"
+        <div className="border-t border-[#fbeee3]/10">
+          <Module
+            label={t('calibration:volume')}
+            icon={Volume2}
+            value={
+              <>
+                {volume}
+                <Unit>%</Unit>
+              </>
+            }
+          >
+            <ConsoleSlider
+              value={volume}
+              onChange={setVolume}
+              min={10}
+              max={100}
+              step={1}
+              label={t('calibration:volume')}
+              testId="slider-calibration-volume"
+            />
+          </Module>
+        </div>
+
+        <div className="flex justify-end gap-2 border-t border-[#fbeee3]/10 px-5 py-4">
+          <button
+            type="button"
             onClick={handleSkip}
+            className="rounded-full border border-[#fbeee3]/25 px-5 py-2.5 text-[15px] font-medium text-[#fbeee3]/85 transition-colors hover:bg-[#fbeee3]/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efb079]"
             data-testid="button-calibration-skip"
           >
-            Skip Calibration
-          </Button>
-          <Button
+            {t('calibration:skip')}
+          </button>
+          <button
+            type="button"
             onClick={handleSaveCalibration}
+            className="rounded-full bg-gradient-to-r from-[#e27b5c] to-[#efb079] px-6 py-2.5 text-[15px] font-semibold text-[#2a1220] transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fff4ea]"
             data-testid="button-calibration-save"
           >
-            Save & Continue
-          </Button>
+            {t('calibration:save')}
+          </button>
         </div>
       </DialogContent>
     </Dialog>

@@ -1,52 +1,52 @@
 {
   "home": {
-    "title": "HearWell - Ücretsiz Online İşitme Testleri ve Tinnitus Araçları",
-    "description": "Ücretsiz, profesyonel düzeyde işitme sağlığı araçları. Online odyometre, tinnitus frekans bulucu ve terapötik ses üreticileri. %100 gizli, tarayıcı tabanlı, hesap gerektirmez.",
-    "keywords": "işitme testi, online odyometre, tinnitus frekans bulucu, ses terapisi, işitme kaybı, tinnitus rahatlaması"
+    "title": "HearWell - Kulak çınlaması (tinnitus) ve işitme için ücretsiz araçlar",
+    "description": "Çınlamanın perdesini bul, 8 frekansı ne kadar kısık duyduğuna bak ve perdenin etrafında kısık ses çal. Ücretsiz ve açık kaynak, hesap yok, reklam yok. Tıbbi cihaz değildir.",
+    "keywords": "kulak çınlaması, tinnitus, tinnitus frekansı, işitme kontrolü, çentikli gürültü, beyaz gürültü, HearWell"
   },
   "audiometer": {
-    "title": "Online Odyometre - İşitmenizi Test Edin",
-    "description": "Gerçek zamanlı odyogram görselleştirmeli profesyonel online işitme testi. 250Hz'den 10kHz'e kadar frekansları test edin. Ücretsiz, gizli, tarayıcı tabanlı odyometre.",
-    "keywords": "odyometre, işitme testi, odyogram, işitme kaybı, işitme değerlendirmesi, saf ton odyometrisi"
+    "title": "Odyometre - Her frekansı ne kadar kısık duyuyorsun? | HearWell",
+    "description": "250 ile 10000 Hz arasındaki 8 frekansta duyabildiğin en kısık sesi bul; her kulak ayrı, her seferinde tek soru. Düzeyler kulaklığına göredir, klinik işitme testi değildir.",
+    "keywords": "odyometre, işitme kontrolü, odyogram, işitme eşiği"
   },
   "frequencyFinder": {
-    "title": "Tinnitus Frekans Bulucu",
-    "description": "50Hz'den 20kHz'e kadar tonları ayarlayarak tinnitus frekansınızı bulun. Birden fazla dalga formu mevcuttur. Ücretsiz tinnitus eşleştirme aracı.",
-    "keywords": "tinnitus frekansı, tinnitus perdesi, tinnitus eşleştirmesi, tinnitus sesi, işitme frekansı, frekans üreteci"
+    "title": "Frekans Bulucu - Çınlamanın perdesini bul | HearWell",
+    "description": "Çınlamanın perdesini 50 ile 20000 Hz arasında bir tonla kulaktan eşleştir ve kaydet. Ton Maskesi ve Çentikli Gürültü kaydedilen perdeyi kullanır.",
+    "keywords": "tinnitus frekansı, çınlama perdesi, perde eşleştirme, ton üretici"
   },
   "tonalMasker": {
-    "title": "Tonal Maskeleyici - Akustik Nöromodülasyon Terapisi",
-    "description": "AM/FM modülasyonu ve Koordineli Sıfırlama terapisi kullanan tinnitus için akustik nöromodülasyon. Arka plan sesleriyle rastgele ton dizileri.",
-    "keywords": "tonal maskeleyici, akustik nöromodülasyon, koordineli sıfırlama, tinnitus terapisi, AM FM modülasyonu, tinnitus tedavisi"
+    "title": "Ton Maskesi - Çınlamanın perdesi etrafında ses | HearWell",
+    "description": "Çınlamanın perdesi etrafında ton çalar: dalgalanan ses, kayan perde, ikisi birden ya da koordineli sıfırlama (rastgele sırada 4 kısa ton). Sesi kısık ve rahat tut.",
+    "keywords": "ton maskesi, koordineli sıfırlama, coordinated reset, çınlama sesi, tinnitus"
   },
   "noiseGenerator": {
-    "title": "Gürültü Üreteci - Özel Renkli Gürültü",
-    "description": "8 bantlı ekolayzır ile özel renkli gürültü oluşturun. Beyaz, pembe, kahverengi, mor, mavi ve gri gürültü ön ayarları. Ücretsiz ses terapisi ve rahatlama aracı.",
-    "keywords": "gürültü üreteci, beyaz gürültü, pembe gürültü, kahverengi gürültü, renkli gürültü, ses terapisi, rahatlama sesleri, ekolayzır"
+    "title": "Gürültü Üretici - Beyaz, pembe ve kahverengi gürültü | HearWell",
+    "description": "Arka planda dinlemek için beyaz, pembe, kahverengi, mor, mavi ve gri gürültü. Pesleri ve tizleri 8 bantlı ekolayzırla ayarla, 30 saniyesini WAV olarak indir.",
+    "keywords": "gürültü üretici, beyaz gürültü, pembe gürültü, kahverengi gürültü, arka plan sesi"
   },
   "notchedNoise": {
-    "title": "Çentikli Gürültü Üreteci - Tinnitus Terapisi",
-    "description": "Tinnitus rahatlaması için 10 bantlı ekolayzırlı gelişmiş terapötik gürültü üreteci. Birden fazla gürültü türü, stereo genişlik kontrolü ve frekansa özgü çentikleme.",
-    "keywords": "çentikli gürültü, tinnitus terapisi, terapötik gürültü, frekans çentikleme, tinnitus rahatlaması, ses terapisi"
+    "title": "Çentikli Gürültü - Çınlamanın perdesi çıkarılmış gürültü | HearWell",
+    "description": "Çınlamanın perdesi etrafındaki 0,25 ile 2 oktav genişliğinde bir bandı çıkarılmış gürültü. Kulağı seç, sesi 10 bantlı ekolayzırla ayarla. Uzun ve kısık dinleme için.",
+    "keywords": "çentikli gürültü, çınlama perdesi, arka plan gürültüsü"
   },
   "learn": {
-    "title": "İşitme Sağlığı ve Tinnitus Hakkında Bilgi Edinin",
-    "description": "İşitme sağlığı, tinnitus nedenleri, semptomları ve tedavileri hakkında kapsamlı kılavuz. İşitme kaybını ve tinnitus yönetimini anlamak için eğitim kaynakları.",
-    "keywords": "işitme sağlığı, tinnitus eğitimi, işitme kaybı, tinnitus nedenleri, tinnitus tedavisi, odyometri, işitme koruması"
+    "title": "İşitme ve Tinnitus Bilgi Merkezi | HearWell",
+    "description": "Ne zaman hemen doktora gitmeli, belirtiler ne anlama gelebilir, sık görülen durumlar, neyin işe yaradığı ve günlük taktikler; klinik kaynak bağlantılarıyla.",
+    "keywords": "kulak çınlaması, işitme kaybı, tinnitus nedenleri, ne zaman doktora gitmeli"
   },
   "about": {
     "title": "HearWell Hakkında",
-    "description": "HearWell hakkında, ücretsiz, erişilebilir işitme sağlığı araçları sağlama misyonumuz hakkında bilgi edinin. İşitme sağlığı farkındalığını artırmaya adanmış açık kaynaklı proje.",
-    "keywords": "hearwell hakkında, işitme sağlığı misyonu, açık kaynak işitme araçları, erişilebilirlik"
+    "description": "HearWell neden var ve kim yapıyor. Kulak çınlaması için ücretsiz ve açık kaynak ses araçları, MIT lisanslı.",
+    "keywords": "hearwell hakkında, açık kaynak, tinnitus araçları"
   },
   "disclaimer": {
-    "title": "Tıbbi Sorumluluk Reddi ve Yasal Şartlar",
-    "description": "HearWell'i kullanmak için önemli tıbbi sorumluluk reddi ve yasal şartlar. Tıbbi cihaz değildir, FDA onaylı değildir. Yalnızca eğitim ve bilgilendirme amaçlıdır.",
-    "keywords": "tıbbi sorumluluk reddi, yasal şartlar, sorumluluk, işitme testi sorumluluk reddi, tinnitus sorumluluk reddi"
+    "title": "Tıbbi ve yasal sorumluluk reddi | HearWell",
+    "description": "HearWell tıbbi cihaz değildir ve teşhis koymaz. Tarayıcıda çalışan işitme araçlarının sınırları ve kullanım koşulları.",
+    "keywords": "tıbbi sorumluluk reddi, kullanım koşulları, hearwell"
   },
   "feedback": {
-    "title": "Geri Bildiriminizi Paylaşın - HearWell",
-    "description": "Deneyiminizi paylaşarak HearWell'i geliştirmemize yardımcı olun. Tüm geri bildirimler anonimdir ve işitme sağlığı araçlarını herkes için daha iyi hale getirmeye yardımcı olur.",
-    "keywords": "geri bildirim, görüşler, kullanıcı deneyimi, hearwell geri bildirim, tinnitus uygulama değerlendirme"
+    "title": "Geri Bildirim | HearWell",
+    "description": "Neyin işe yarayıp neyin yaramadığını yazın. Form yalnız mesajınızı ister; ad ya da e-posta adresi istemez.",
+    "keywords": "hearwell geri bildirim"
   }
 }

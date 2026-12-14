@@ -1,13 +1,10 @@
 {
-  "title": "Audio Calibration",
-  "description": "Calibrate your audio output for accurate hearing tests",
-  "instructions": "Instructions",
-  "instructionsText": "Adjust the slider until the tone is just barely audible. This calibrates the audiometer to your device and headphones. You can recalibrate anytime from the settings.",
-  "adjustVolume": "Adjust Volume",
-  "adjustVolumeDesc": "Move the slider until you can just barely hear the tone",
-  "playTone": "Play Tone",
-  "stopTone": "Stop Tone",
-  "calibrate": "Calibrate",
-  "calibrationComplete": "Calibration Complete",
-  "calibrationCompleteDesc": "Your audiometer is now calibrated for accurate testing"
+  "title": "Calibrate your headphones",
+  "description": "A quick step that adjusts the test tones to your headphones and your room.",
+  "instructions": "Put on your headphones and press \"Play tone\" to hear a 1000 Hz reference tone. Move the slider until the tone is comfortable but clearly audible: not too loud, not too soft.",
+  "play": "Play tone",
+  "stop": "Stop",
+  "volume": "Volume",
+  "skip": "Skip",
+  "save": "Save and continue"
 }

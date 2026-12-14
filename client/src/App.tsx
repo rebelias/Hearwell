@@ -7,7 +7,6 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import DisclaimerModal from '@/components/DisclaimerModal';
-import CalibrationModal from '@/components/CalibrationModal';
 import Home from '@/pages/Home';
 import FrequencyFinder from '@/pages/FrequencyFinder';
 import Audiometer from '@/pages/Audiometer';
@@ -51,16 +50,9 @@ interface AppProps {
 }
 
 function App({ prerender = false, helmetContext }: AppProps = {}) {
-  // Initialize state from localStorage to avoid setState in useEffect
-  const [showCalibration, setShowCalibration] = useState(() => {
-    if (prerender) return false;
-    const hasAcceptedDisclaimer = localStorage.getItem(
-      'hearwell-disclaimer-accepted'
-    );
-    const calibrated = localStorage.getItem('audiometer-calibrated');
-    return hasAcceptedDisclaimer === 'true' && calibrated === null;
-  });
-
+  // Headphone calibration is asked for by the Audiometer itself, the only
+  // tool that uses it; the rest of the site opens straight after the
+  // disclaimer.
   const [disclaimerAccepted, setDisclaimerAccepted] = useState(() => {
     if (prerender) return true;
     // Automatically accept in test mode
@@ -73,15 +65,6 @@ function App({ prerender = false, helmetContext }: AppProps = {}) {
 
   const handleDisclaimerAccept = () => {
     setDisclaimerAccepted(true);
-    // Show calibration modal after disclaimer is accepted
-    const calibrated = localStorage.getItem('audiometer-calibrated');
-    if (calibrated === null) {
-      setShowCalibration(true);
-    }
-  };
-
-  const handleCalibrationComplete = () => {
-    setShowCalibration(false);
   };
 
   // Block access if disclaimer not accepted
@@ -110,19 +93,7 @@ function App({ prerender = false, helmetContext }: AppProps = {}) {
       <HelmetProvider context={helmetContext}>
         <TooltipProvider>
           {!prerender && <DisclaimerModal onAccept={handleDisclaimerAccept} />}
-          {showCalibration && (
-            <>
-              <CalibrationModal
-                open={showCalibration}
-                onCalibrationComplete={handleCalibrationComplete}
-              />
-              {/* Block site interaction while calibration is open */}
-              <div className="fixed inset-0 z-[99] bg-background/80 pointer-events-auto" />
-            </>
-          )}
-          <div
-            className={`min-h-screen flex flex-col ${showCalibration ? 'opacity-50 pointer-events-none select-none' : ''}`}
-          >
+          <div className="min-h-screen flex flex-col">
             <Navigation />
             <main className="flex-1">
               <Router />

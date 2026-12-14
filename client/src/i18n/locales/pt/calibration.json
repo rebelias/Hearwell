@@ -1,13 +1,10 @@
 {
-  "title": "Calibração de Áudio",
-  "description": "Calibre sua saída de áudio para testes auditivos precisos",
-  "instructions": "Instruções",
-  "instructionsText": "Ajuste o controle deslizante até que o tom seja apenas audível. Isso calibra o audiômetro ao seu dispositivo e fones de ouvido. Você pode recalibrar a qualquer momento nas configurações.",
-  "adjustVolume": "Ajustar Volume",
-  "adjustVolumeDesc": "Mova o controle deslizante até que você possa apenas ouvir o tom",
-  "playTone": "Reproduzir Tom",
-  "stopTone": "Parar Tom",
-  "calibrate": "Calibrar",
-  "calibrationComplete": "Calibração Completa",
-  "calibrationCompleteDesc": "Seu audiômetro agora está calibrado para testes precisos"
+  "title": "Ajuste seus fones de ouvido",
+  "description": "Um passo rápido que adapta os tons do teste aos seus fones e ao seu ambiente.",
+  "instructions": "Coloque os fones e toque em \"Tocar tom\" para ouvir um tom de referência de 1000 Hz. Mova o controle até o tom ficar confortável, mas claramente audível: nem alto demais, nem baixo demais.",
+  "play": "Tocar tom",
+  "stop": "Parar",
+  "volume": "Volume",
+  "skip": "Pular",
+  "save": "Salvar e continuar"
 }

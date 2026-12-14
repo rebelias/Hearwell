@@ -29,7 +29,7 @@
   "steps": {
     "find": "Encuentra tu tono",
     "measure": "Mide tu audición",
-    "play": "Reproduce el sonido de terapia",
+    "play": "Reproduce sonido en tu tono",
     "rest": "Descansa con ruido"
   },
   "ctaFind": "Encuentra tu tono",

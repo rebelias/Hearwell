@@ -1,52 +1,52 @@
 {
   "home": {
-    "title": "HearWell - Tests Auditifs Gratuits en Ligne",
-    "description": "Outils de santé auditive professionnels gratuits. Audiomètre en ligne, détecteur de fréquence d'acouphènes et générateurs de sons thérapeutiques. 100% privé, basé sur navigateur, aucun compte requis.",
-    "keywords": "test auditif, audiomètre en ligne, détecteur de fréquence d'acouphènes, thérapie sonore, perte auditive, soulagement des acouphènes"
+    "title": "HearWell - Outils gratuits pour les acouphènes et l'audition",
+    "description": "Trouvez la tonalité de votre acouphène, vérifiez à quel niveau vous entendez 8 fréquences et jouez un son doux autour de votre tonalité. Gratuit et open source, sans compte, sans publicité. Pas un dispositif médical.",
+    "keywords": "acouphènes, fréquence des acouphènes, tonalité des acouphènes, contrôle auditif, bruit entaillé, bruit blanc, HearWell"
   },
   "audiometer": {
-    "title": "Audiomètre en Ligne - Testez Votre Audition",
-    "description": "Test auditif professionnel en ligne avec visualisation d'audiogramme en temps réel. Testez les fréquences de 250Hz à 10kHz. Audiomètre gratuit, privé et basé sur navigateur.",
-    "keywords": "audiomètre, test auditif, audiogramme, perte auditive, évaluation auditive, audiométrie tonale pure"
+    "title": "Audiomètre - À quel niveau entendez-vous chaque fréquence ? | HearWell",
+    "description": "Trouvez le son le plus faible que vous entendez sur 8 fréquences de 250 à 10000 Hz, une oreille et une question à la fois. Les niveaux dépendent de votre casque ; ce n'est pas un test auditif clinique.",
+    "keywords": "audiomètre, contrôle auditif, audiogramme, seuil auditif"
   },
   "frequencyFinder": {
-    "title": "Détecteur de Fréquence d'Acouphènes",
-    "description": "Trouvez la fréquence de vos acouphènes en ajustant les tons de 50Hz à 20kHz. Plusieurs formes d'onde disponibles. Outil gratuit de correspondance d'acouphènes.",
-    "keywords": "fréquence d'acouphènes, tonalité d'acouphènes, correspondance d'acouphènes, son d'acouphènes, fréquence auditive, générateur de fréquence"
+    "title": "Détecteur de Fréquence - Trouvez la tonalité de votre acouphène | HearWell",
+    "description": "Faites correspondre à l'oreille la tonalité de votre acouphène avec un son de 50 à 20000 Hz, puis enregistrez-la. Le Masqueur Tonal et le Bruit Entaillé utilisent la tonalité enregistrée.",
+    "keywords": "fréquence des acouphènes, tonalité des acouphènes, générateur de son"
   },
   "tonalMasker": {
-    "title": "Masque Tonal - Thérapie de Neuromodulation Acoustique",
-    "description": "Neuromodulation acoustique pour acouphènes utilisant la modulation AM/FM et la thérapie de Réinitialisation Coordonnée. Séquences de tons aléatoires avec sons d'ambiance.",
-    "keywords": "masque tonal, neuromodulation acoustique, réinitialisation coordonnée, thérapie d'acouphènes, modulation AM FM, traitement des acouphènes"
+    "title": "Masqueur Tonal - Un son autour de votre acouphène | HearWell",
+    "description": "Joue des sons autour de la tonalité de votre acouphène : son pulsé, tonalité glissante, les deux ensemble, ou réinitialisation coordonnée (4 sons courts dans un ordre aléatoire). Gardez un volume bas et confortable.",
+    "keywords": "masqueur tonal, réinitialisation coordonnée, coordinated reset, son pour acouphènes"
   },
   "noiseGenerator": {
-    "title": "Générateur de Bruit - Bruit Coloré Personnalisé",
-    "description": "Créez du bruit coloré personnalisé avec égaliseur 8 bandes. Préréglages de bruit blanc, rose, brun, violet, bleu et gris. Outil gratuit de thérapie sonore.",
-    "keywords": "générateur de bruit, bruit blanc, bruit rose, bruit brun, bruit coloré, thérapie sonore, sons de relaxation, égaliseur"
+    "title": "Générateur de Bruit - Bruit blanc, rose et brun | HearWell",
+    "description": "Bruit blanc, rose, brun, violet, bleu et gris pour une écoute de fond. Réglez les graves et les aigus avec un égaliseur à 8 bandes et téléchargez 30 secondes en fichier WAV.",
+    "keywords": "générateur de bruit, bruit blanc, bruit rose, bruit brun, bruit de fond"
   },
   "notchedNoise": {
-    "title": "Générateur de Bruit Encoche - Thérapie d'Acouphènes",
-    "description": "Générateur de bruit thérapeutique avancé avec égaliseur 10 bandes pour soulager les acouphènes. Plusieurs types de bruit, contrôle de largeur stéréo et encoche spécifique de fréquence.",
-    "keywords": "bruit encoche, thérapie d'acouphènes, bruit thérapeutique, encoche de fréquence, soulagement des acouphènes, thérapie sonore"
+    "title": "Bruit Entaillé - Un bruit sans la tonalité de votre acouphène | HearWell",
+    "description": "Un bruit dont on a retiré une bande autour de la tonalité de votre acouphène, de 0,25 à 2 octaves de large. Choisissez l'oreille et réglez le son avec un égaliseur à 10 bandes. Pour une écoute longue et douce.",
+    "keywords": "bruit entaillé, tonalité des acouphènes, bruit de fond"
   },
   "learn": {
-    "title": "Apprendre Sur la Santé Auditive et les Acouphènes",
-    "description": "Guide complet sur la santé auditive, les causes, symptômes et traitements des acouphènes. Ressources éducatives pour comprendre la perte auditive et la gestion des acouphènes.",
-    "keywords": "santé auditive, éducation sur les acouphènes, perte auditive, causes des acouphènes, traitement des acouphènes, audiométrie, protection auditive"
+    "title": "Centre d'information sur l'audition et les acouphènes | HearWell",
+    "description": "Quand consulter en urgence, ce que les symptômes peuvent signifier, les affections courantes, ce qui aide et les conseils du quotidien, avec des liens vers des sources cliniques.",
+    "keywords": "acouphènes, perte auditive, causes des acouphènes, quand consulter"
   },
   "about": {
-    "title": "À Propos de HearWell",
-    "description": "Découvrez HearWell, notre mission de fournir des outils de santé auditive gratuits et accessibles. Projet open source dédié à améliorer la sensibilisation à la santé auditive.",
-    "keywords": "à propos de hearwell, mission de santé auditive, outils auditifs open source, accessibilité"
+    "title": "À propos de HearWell",
+    "description": "Pourquoi HearWell existe et qui le fabrique. Des outils sonores gratuits et open source pour les acouphènes, sous licence MIT.",
+    "keywords": "à propos de hearwell, open source, outils pour acouphènes"
   },
   "disclaimer": {
-    "title": "Avertissement Médical et Conditions Légales",
-    "description": "Avertissement médical important et conditions légales pour utiliser HearWell. Pas un dispositif médical, pas approuvé par la FDA. À des fins éducatives et informatives uniquement.",
-    "keywords": "avertissement médical, conditions légales, responsabilité, avertissement de test auditif, avertissement d'acouphènes"
+    "title": "Avertissement médical et légal | HearWell",
+    "description": "HearWell n'est pas un dispositif médical et ne pose pas de diagnostic. Les limites des outils auditifs dans le navigateur et les conditions d'utilisation.",
+    "keywords": "avertissement médical, conditions d'utilisation, hearwell"
   },
   "feedback": {
-    "title": "Partagez Votre Avis - HearWell",
-    "description": "Aidez-nous à améliorer HearWell en partageant votre expérience. Tous les commentaires sont anonymes et aident à améliorer les outils de santé auditive pour tous.",
-    "keywords": "commentaires, témoignages, expérience utilisateur, avis hearwell, évaluation app acouphène"
+    "title": "Commentaires | HearWell",
+    "description": "Dites-nous ce qui fonctionne et ce qui ne fonctionne pas. Le formulaire ne demande que votre message, ni nom ni adresse e-mail.",
+    "keywords": "hearwell commentaires"
   }
 }

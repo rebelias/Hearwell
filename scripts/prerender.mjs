@@ -88,7 +88,7 @@ const HOME_SUMMARY = `
       <section>
         <h2>About HearWell</h2>
         <p>HearWell is a free, open-source set of sound tools for people with tinnitus. Everything runs in your browser with the Web Audio API: there is no account, no server-side processing and no data collection. It is not a medical device and does not diagnose.</p>
-        <p>Start with the Frequency Finder to match the pitch of your tinnitus. Tonal Masker and Notched Noise then use that pitch: Tonal Masker plays therapy sound around it, including coordinated reset, and Notched Noise removes a band around it from background noise. The Audiometer measures how quietly you hear eight frequencies from 250 to 10000 Hz, and the Noise Generator plays coloured noise with an equalizer.</p>
+        <p>Start with the Frequency Finder to match the pitch of your tinnitus. Tonal Masker and Notched Noise then use that pitch: Tonal Masker plays sound around it, including coordinated reset, and Notched Noise removes a band around it from background noise. The Audiometer measures how quietly you hear eight frequencies from 250 to 10000 Hz, and the Noise Generator plays coloured noise with an equalizer.</p>
         <p>Playing sound requires JavaScript. A plain-text guide for AI agents is at <a href="/llms.txt">/llms.txt</a>.</p>
       </section>
     </noscript>`;

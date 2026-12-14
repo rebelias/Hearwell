@@ -2,10 +2,10 @@
   "seoTitle": "Compartilhe Seu Feedback - HearWell",
   "seoDescription": "Ajude-nos a melhorar o HearWell compartilhando sua experiência. Todos os comentários são anônimos e ajudam a melhorar as ferramentas de saúde auditiva para todos.",
   "title": "Compartilhe Sua Experiência",
-  "subtitle": "Seu feedback ajuda a melhorar o HearWell para todos. Completamente anônimo, nenhum dado pessoal coletado.",
+  "subtitle": "Seu feedback ajuda a melhorar o HearWell. O formulário pede apenas a sua mensagem.",
   "formTitle": "Conte-nos Sua História",
   "formDescription": "Compartilhe como o HearWell te ajudou, ou nos diga como podemos melhorar. Cada voz importa.",
-  "privacyNotice": "Este formulário NÃO coleta informações pessoais. Seu feedback é completamente anônimo. Não armazenamos endereços IP, cookies ou dados identificadores.",
+  "privacyNotice": "O formulário envia apenas o texto que você escreve, pelo serviço de formulários Formspree. Ele não pede nome nem e-mail, e o HearWell não usa cookies.",
   "messageLabel": "Seu Feedback",
   "messagePlaceholder": "Exemplo: \"HearWell me ajudou a identificar a frequência do meu zumbido e iniciar terapia sonora. O audiômetro gratuito me deu insights antes da minha consulta médica...\"",
   "submit": "Enviar Feedback",
@@ -16,5 +16,5 @@
   "benefit1": "Ajuda-nos a priorizar recursos que mais importam aos usuários",
   "benefit2": "Identifica bugs e problemas de usabilidade que possamos ter perdido",
   "benefit3": "Inspira outras pessoas com zumbido a experimentar o HearWell",
-  "benefit4": "Completamente anônimo - nunca pedimos informações pessoais"
+  "benefit4": "Sem nome nem e-mail"
 }

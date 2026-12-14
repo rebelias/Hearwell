@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     
     <!-- Primary Meta Tags -->
-    <title>HearWell - Free Online Hearing Tests & Tinnitus Tools</title>
-    <meta name="title" content="HearWell - Free Online Hearing Tests & Tinnitus Tools">
-    <meta name="description" content="Free, professional-grade hearing health tools. Online audiometer, tinnitus frequency finder, and therapeutic sound generators. 100% private, browser-based, no account required.">
-    <meta name="keywords" content="hearing test, online audiometer, tinnitus frequency finder, sound therapy, hearing loss, tinnitus relief, notched noise, coordinated reset, neuromodulation, hearing health">
+    <title>HearWell - Free tinnitus and hearing tools in your browser</title>
+    <meta name="title" content="HearWell - Free tinnitus and hearing tools in your browser">
+    <meta name="description" content="Find the pitch of your tinnitus, check how quietly you hear 8 frequencies and play quiet sound around your pitch. Free and open source, no account, no ads. Not a medical device.">
+    <meta name="keywords" content="tinnitus, tinnitus pitch, tinnitus frequency, hearing check, notched noise, white noise, sound for tinnitus, HearWell">
     <meta name="author" content="HearWell">
     <meta name="theme-color" content="#4b2536">
     <meta name="robots" content="index, follow">
@@ -17,8 +17,8 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hearwell.life/">
-    <meta property="og:title" content="HearWell - Free Online Hearing Tests & Tinnitus Tools">
-    <meta property="og:description" content="Professional hearing health tools in your browser. Test your hearing, find tinnitus frequency, and access therapeutic sound generators. Completely free and private.">
+    <meta property="og:title" content="HearWell - Free tinnitus and hearing tools in your browser">
+    <meta property="og:description" content="Find the pitch of your tinnitus, check how quietly you hear 8 frequencies and play quiet sound around your pitch. Free and open source, no account, no ads. Not a medical device.">
     <meta property="og:image" content="https://hearwell.life/og-image.png">
     <meta property="og:site_name" content="HearWell">
     <meta property="og:locale" content="en_US">
@@ -26,8 +26,8 @@
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://hearwell.life/">
-    <meta name="twitter:title" content="HearWell - Free Online Hearing Tests & Tinnitus Tools">
-    <meta name="twitter:description" content="Professional hearing health tools in your browser. Test your hearing, find tinnitus frequency, and access therapeutic sound generators.">
+    <meta name="twitter:title" content="HearWell - Free tinnitus and hearing tools in your browser">
+    <meta name="twitter:description" content="Find the pitch of your tinnitus, check how quietly you hear 8 frequencies and play quiet sound around your pitch. Free and open source, no account, no ads. Not a medical device.">
     <meta name="twitter:image" content="https://hearwell.life/og-image.png">
     
     <!-- Additional Meta Tags -->
@@ -39,7 +39,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     
     <!-- Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; media-src 'self';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://formspree.io; media-src 'self';" />
+    <!-- Üçüncü taraf betik, yazı tipi ya da analitik yok. Cloudflare panelinde
+         Web Analytics açılırsa eklenen betiği de bu kural engeller. Tek dış
+         adres, yalnız gönder'e basılınca geri bildirim formu (Formspree). -->
     
     <!-- Sayfalar derlemede İngilizce olarak önceden çiziliyor (JavaScript
          çalıştırmayan botlar için). Başka dil seçen ziyaretçi o metni bir an
@@ -48,7 +51,7 @@
     <style>html.prerender-hide #root{visibility:hidden}</style>
     <script>
       try {
-        var hwLang = localStorage.getItem('hearwell-language') || (navigator.language || 'en').slice(0, 2);
+        var hwLang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('hearwell-language') || navigator.language || 'en').slice(0, 2);
         if (hwLang !== 'en') {
           document.documentElement.classList.add('prerender-hide');
           setTimeout(function () { document.documentElement.classList.remove('prerender-hide'); }, 4000);
@@ -68,13 +71,8 @@
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json" />
     
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
     <!-- SEO Enhancement - Additional Meta Tags -->
-    <meta name="classification" content="Health & Wellness, Medical Tools, Accessibility">
+    <meta name="classification" content="Health & Wellness, Accessibility">
     <meta name="coverage" content="Worldwide">
     <meta name="distribution" content="Global">
     <meta name="rating" content="General">
@@ -87,7 +85,7 @@
       "@type": "WebApplication",
       "name": "HearWell",
       "url": "https://hearwell.life",
-      "description": "Free, professional-grade hearing health tools. Online audiometer, tinnitus frequency finder, and therapeutic sound generators.",
+      "description": "Free, open-source sound tools for tinnitus and hearing that run in the browser. Not a medical device.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "Any (Web-based)",
       "offers": {
@@ -99,18 +97,14 @@
         "@type": "Person",
         "name": "Mehmet Kemal Ertuğ"
       },
-      "audience": {
-        "@type": "MedicalAudience",
-        "audienceType": ["Patient", "Healthcare Professional", "Student"]
-      },
       "featureList": [
-        "Online Audiometer",
-        "Tinnitus Frequency Finder",
-        "Tonal Masker (14 modes)",
-        "Noise Generators",
-        "Notched Noise Therapy",
-        "9 Languages Support",
-        "100% Privacy-Focused"
+        "Frequency Finder: match the pitch of your tinnitus",
+        "Audiometer: quietest tone heard at 8 frequencies, 250 to 10000 Hz",
+        "Tonal Masker: 4 ways to play sound around your pitch",
+        "Noise Generator: 6 noise colours with an 8-band equalizer",
+        "Notched Noise: noise with a band around your pitch removed",
+        "9 languages",
+        "No account, no cookies, no ads"
       ],
       "inLanguage": ["en", "es", "fr", "de", "pt", "tr", "zh", "hi", "ja"]
     }

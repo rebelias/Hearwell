@@ -181,8 +181,12 @@ i18n
     debug: process.env.NODE_ENV === 'development',
 
     // Language detection options
+    // A ?lang= address comes first: the pages announce ?lang=tr, ?lang=de ...
+    // to search engines as their language versions, so that address has to
+    // open in that language. It is then remembered like a manual choice.
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['querystring', 'localStorage', 'navigator'],
+      lookupQuerystring: 'lang',
       caches: ['localStorage'],
       lookupLocalStorage: 'hearwell-language',
     },

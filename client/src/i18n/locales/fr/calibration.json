@@ -1,13 +1,10 @@
 {
-  "title": "Calibration Audio",
-  "description": "Calibrez votre sortie audio pour des tests auditifs précis",
-  "instructions": "Instructions",
-  "instructionsText": "Ajustez le curseur jusqu'à ce que le ton soit à peine audible. Cela calibre l'audiomètre à votre appareil et vos écouteurs. Vous pouvez recalibrer à tout moment depuis les paramètres.",
-  "adjustVolume": "Ajuster le Volume",
-  "adjustVolumeDesc": "Déplacez le curseur jusqu'à ce que vous puissiez à peine entendre le ton",
-  "playTone": "Jouer le Ton",
-  "stopTone": "Arrêter le Ton",
-  "calibrate": "Calibrer",
-  "calibrationComplete": "Calibration Terminée",
-  "calibrationCompleteDesc": "Votre audiomètre est maintenant calibré pour des tests précis"
+  "title": "Réglez votre casque",
+  "description": "Une étape rapide qui adapte les sons du test à votre casque et à votre environnement.",
+  "instructions": "Mettez votre casque et appuyez sur « Jouer le son » pour entendre un son de référence à 1000 Hz. Déplacez le curseur jusqu'à ce que le son soit confortable mais bien audible : ni trop fort, ni trop faible.",
+  "play": "Jouer le son",
+  "stop": "Arrêter",
+  "volume": "Volume",
+  "skip": "Passer",
+  "save": "Enregistrer et continuer"
 }

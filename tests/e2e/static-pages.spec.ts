@@ -100,6 +100,23 @@ test('her sayfa JavaScript olmadan başlık, tek H1 ve metinle geliyor', async (
     expect(html, route).toContain(
       `rel="canonical" href="https://hearwell.life${route === '/' ? '/' : route}"`
     );
+    // Dil sürümleri: İngilizce sade adreste, diğerleri ?lang= ile
+    const plain = `https://hearwell.life${route}`;
+    expect(html, route).toMatch(
+      new RegExp(`hrefLang="en" href="${plain}"`, 'i')
+    );
+    expect(html, route).toMatch(
+      new RegExp(`hrefLang="tr" href="${plain}\\?lang=tr"`, 'i')
+    );
+    // Üçüncü taraf yok: yazı tipleri sitenin kendisinden, analitik izni yok
+    expect(html, route).not.toMatch(
+      /fonts\.googleapis|fonts\.gstatic|cloudflareinsights/
+    );
+    // Başlık ve açıklama sayfanın içi kadar temkinli
+    const head = html.slice(0, html.indexOf('</head>'));
+    expect(head, route).not.toMatch(
+      /professional|neuromodulation|therap|relief|treatment|14 modes|stereo width/i
+    );
     if (route === '/') {
       // Ajanların ölçtüğü içerik oranı: okunabilir metin / <body> işaretlemesi
       const body = html.slice(html.indexOf('<body'));
@@ -150,6 +167,30 @@ test('llms.txt standarda uyuyor ve bağlantıları gerçek sayfalara gidiyor', a
     const r = await request.get(base + p);
     expect(r.status(), `llms.txt bağlantısı ${p}`).toBe(200);
   }
+});
+
+test('?lang= adresi o dilde açılıyor ve asıl adres o sürümü gösteriyor', async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({ locale: 'en-US' });
+  await ctx.addInitScript(() =>
+    localStorage.setItem('hearwell-disclaimer-accepted', 'true')
+  );
+  const page = await ctx.newPage();
+  await page.goto(base + '/tonal-masker?lang=de', { waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    /Ton-Maskierer/i
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://hearwell.life/tonal-masker?lang=de'
+  );
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
+    'href',
+    'https://hearwell.life/tonal-masker'
+  );
+  await expect(page).toHaveTitle(/^Ton-Maskierer - .* \| HearWell$/);
+  await ctx.close();
 });
 
 test('JavaScript kapalıyken içerik görünür', async ({ browser }) => {

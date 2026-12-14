@@ -263,9 +263,43 @@ test.describe('site geneli', () => {
         localStorage.getItem('hearwell-disclaimer-accepted')
       )
     ).toBe('true');
-    // Ardından kalibrasyon penceresi; atlanabiliyor
+    // Kalibrasyon ana sayfada sorulmuyor: yalnız Odyometre kullanıyor
+    await page.waitForTimeout(300);
+    await expect(page.getByTestId('button-calibration-skip')).toHaveCount(0);
+    await page
+      .getByRole('link', { name: /audiometer/i })
+      .first()
+      .click();
+    await expect(page.getByTestId('button-calibration-skip')).toBeVisible();
     await page.getByTestId('button-calibration-skip').click();
     await expect(page.getByTestId('button-calibration-skip')).toBeHidden();
+  });
+
+  test('Odyometre ilk ziyaret: önce uyarı, sonra kalibrasyon, seçilen dilde', async ({
+    page,
+  }) => {
+    await open(page, '/audiometer', {
+      'hearwell-disclaimer-accepted': null,
+      'audiometer-calibrated': null,
+      'hearwell-language': 'tr',
+    });
+    // İki pencere üst üste açılmıyor
+    await expect(page.getByRole('dialog')).toHaveCount(1);
+    await expect(page.getByTestId('button-calibration-skip')).toHaveCount(0);
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Anladım ve Kabul/ })
+      .click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toHaveCount(1);
+    await expect(dialog).toContainText('Kulaklığını ayarla');
+    await expect(page.getByTestId('button-calibration-play')).toHaveText(
+      'Tonu çal'
+    );
+    await expect(page.getByTestId('button-calibration-save')).toHaveText(
+      'Kaydet ve devam et'
+    );
+    await expect(dialog).not.toContainText(/Calibrate|Skip|Volume/);
   });
 
   test('telefon menüsü açılıyor ve gezinti çalışıyor', async ({ page }) => {

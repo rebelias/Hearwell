@@ -1,13 +1,10 @@
 {
-  "title": "Ses Kalibrasyonu",
-  "description": "Doğru işitme testleri için ses çıkışınızı kalibre edin",
-  "instructions": "Talimatlar",
-  "instructionsText": "Tonu zar zor duyulabilir olana kadar kaydırıcıyı ayarlayın. Bu, odyometreyi cihazınıza ve kulaklıklarınıza kalibre eder. Ayarlardan istediğiniz zaman yeniden kalibre edebilirsiniz.",
-  "adjustVolume": "Sesi Ayarla",
-  "adjustVolumeDesc": "Tonu zar zor duyabileceğiniz noktaya kadar kaydırıcıyı hareket ettirin",
-  "playTone": "Ton Çal",
-  "stopTone": "Tonu Durdur",
-  "calibrate": "Kalibre Et",
-  "calibrationComplete": "Kalibrasyon Tamamlandı",
-  "calibrationCompleteDesc": "Odyometreniz artık doğru test için kalibre edildi"
+  "title": "Kulaklığını ayarla",
+  "description": "Test seslerini kulaklığına ve ortamına göre ayarlayan kısa bir adım.",
+  "instructions": "Kulaklığını tak ve \"Tonu çal\" düğmesine bas; 1000 Hz'lik bir referans ton duyacaksın. Ton rahat ama net duyulana kadar kaydırıcıyı oynat: ne çok yüksek ne çok kısık.",
+  "play": "Tonu çal",
+  "stop": "Durdur",
+  "volume": "Ses düzeyi",
+  "skip": "Atla",
+  "save": "Kaydet ve devam et"
 }
